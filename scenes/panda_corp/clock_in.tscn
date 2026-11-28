@@ -4,17 +4,17 @@
 [ext_resource type="Texture2D" uid="uid://dhui7wm267ocg" path="res://scenes/panda_corp/assets/graph_board.png" id="2_m4cbt"]
 [ext_resource type="SpriteFrames" uid="uid://ddgy2mwld3eew" path="res://scenes/panda_corp/assets/beast_chase.gif" id="3_8s4qr"]
 [ext_resource type="Script" uid="uid://cpill1ocutq1d" path="res://scenes/panda_corp/beast_chase.gd" id="3_jurgp"]
-[ext_resource type="Texture2D" uid="uid://dsenafu1m6qgg" path="res://scenes/panda_corp/assets/fence.png" id="3_qfqsj"]
 [ext_resource type="SpriteFrames" uid="uid://b4pa5rbh08tks" path="res://scenes/panda_corp/assets/elevator_frames.tres" id="4_jurgp"]
 [ext_resource type="Texture2D" uid="uid://3c6gyngqa47x" path="res://scenes/panda_corp/assets/rooJade.png" id="5_ag6eu"]
 [ext_resource type="Script" uid="uid://bk0nn067acjqp" path="res://scripts/path_queue/path_queue.gd" id="5_kh0sq"]
-[ext_resource type="SpriteFrames" uid="uid://dpooq4nji5f8k" path="res://scenes/panda_corp/assets/BG_V3.gif" id="5_qsxnq"]
 [ext_resource type="Script" uid="uid://cc1fd2d4ru0cq" path="res://scripts/path_queue/path_checkpoint.gd" id="6_knniy"]
+[ext_resource type="SpriteFrames" uid="uid://ceew3j7kdsdiw" path="res://scenes/panda_corp/assets/BG_XMas.gif" id="6_qsxnq"]
 [ext_resource type="Script" uid="uid://bg1dkxaucw4kg" path="res://scripts/path_queue/checkpoint_step.gd" id="7_m4cbt"]
 [ext_resource type="Script" uid="uid://b0tk6q0smjjb2" path="res://scripts/path_queue/group_checkpoint.gd" id="8_qsxnq"]
 [ext_resource type="Texture2D" uid="uid://rjf2pydlgn80" path="res://scenes/panda_corp/assets/gate.png" id="9_ag6eu"]
 [ext_resource type="SpriteFrames" uid="uid://ddewm3a8ehwye" path="res://scenes/panda_corp/assets/card_frames.tres" id="10_8aj4y"]
 [ext_resource type="Script" uid="uid://bbs7d7m766ovc" path="res://scenes/panda_corp/arrow_label.gd" id="13_jurgp"]
+[ext_resource type="Texture2D" uid="uid://deadyy27a2bbc" path="res://scenes/panda_corp/assets/Fence_XMas.png" id="14_ag6eu"]
 [ext_resource type="Script" uid="uid://vm3l11yof68m" path="res://scripts/line_graph.gd" id="14_kh0sq"]
 [ext_resource type="Script" uid="uid://duqca674401wn" path="res://scenes/panda_corp/graphs.gd" id="14_knniy"]
 
@@ -125,7 +125,7 @@ scroll_active = false
 
 [node name="Background" type="AnimatedSprite2D" parent="." unique_id=1200349466]
 position = Vector2(960, 540)
-sprite_frames = ExtResource("5_qsxnq")
+sprite_frames = ExtResource("6_qsxnq")
 autoplay = "default"
 
 [node name="BeastChase" type="Path2D" parent="." unique_id=737303046]
@@ -203,7 +203,7 @@ metadata/_custom_type_script = "uid://bg1dkxaucw4kg"
 
 [node name="Fence" type="Sprite2D" parent="." unique_id=133460768]
 position = Vector2(960, 540)
-texture = ExtResource("3_qfqsj")
+texture = ExtResource("14_ag6eu")
 
 [node name="Gate" type="Sprite2D" parent="." unique_id=864183510]
 position = Vector2(1022, 839)

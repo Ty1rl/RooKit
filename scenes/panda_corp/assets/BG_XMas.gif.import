@@ -1,0 +1,14 @@
+[remap]
+
+importer="gif.animated.texture.plugin"
+type="SpriteFrames"
+uid="uid://ceew3j7kdsdiw"
+path="res://.godot/imported/BG_XMas.gif-56100a0b332614b61cc5567bad409532.res"
+
+[deps]
+
+source_file="res://scenes/panda_corp/assets/BG_XMas.gif"
+dest_files=["res://.godot/imported/BG_XMas.gif-56100a0b332614b61cc5567bad409532.res"]
+
+[params]
+
