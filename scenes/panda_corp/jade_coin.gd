@@ -32,6 +32,9 @@ func _update() -> void:
 	gained += step * punch_clock.count
 	total += step * punch_clock.count
 	
+	gained = snappedf(gained, 0.01)
+	total = snappedf(total, 0.01)
+	
 	history.append(Vector2(Time.get_ticks_msec() / (1000.0 * rate), total))
 	if history.size() > MAX_HISTORY:
 		history.remove_at(0)
@@ -57,3 +60,4 @@ func _load_config() -> void:
 	
 	if error == OK:
 		total = config.get_value("jade_coin", "total", 0.0)
+		total = snappedf(total, 0.01)
