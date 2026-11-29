@@ -14,13 +14,15 @@ signal grabbed
 @onready var ground_ray: RayCast2D = $GroundRay
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
-@onready var user_label: RichTextLabel = $UserLabel
+@onready var user_label: RichTextLabel = %UserLabel
+@onready var coin_label: RichTextLabel = %CoinLabel
 @onready var _sprite_effect := SpriteFrameEffect.new()
 
 enum States {FOLLOWING, GRABBED, FREE}
 
 var state := States.FOLLOWING
 var username := ""
+var balance := 0.0
 var size := 1.0
 var run_direction := 1
 
@@ -32,6 +34,7 @@ var _mouse_velocity := Vector2.ZERO
 func _ready() -> void:
 	user_label.install_effect(_sprite_effect)
 	user_label.text = _sprite_effect.prepare_message("[b]" + username + "[/b]", user_label)
+	coin_label.text = "[img=20]res://scenes/panda_corp/assets/rooJade.png[/img][b] " + str(balance) + "[/b]"
 	
 	# Rigidbodies lose their own scale when unfrozen, so scale the children instead.
 	var factor := scale * size
@@ -114,6 +117,7 @@ func _grab() -> void:
 func _on_animated_sprite_2d_animation_changed() -> void:
 	if animated_sprite.animation == "enter":
 		user_label.visible = false
+		coin_label.visible = false
 
 
 func _on_grab_area_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:

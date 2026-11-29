@@ -27,8 +27,8 @@ func _ready() -> void:
 	jade_coin_gain.text = "[b] + " + str(jade_coin.gained) + "[/b]"
 
 
-func _on_clock_in(username: String, count: String):
-	path_queue.enqueue(panda_scene, 0, {"username": username})
+func _on_clock_in(user_id: String, username: String, count: String):
+	path_queue.enqueue(panda_scene, 0, {"username": username, "balance": jade_coin.get_user_balance(user_id)})
 	count_label.text = count
 
 func _on_jade_coin_updated(gained: float, total: float):

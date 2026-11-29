@@ -25,7 +25,7 @@ func _on_jade_coin_updated(gained: float, total: float) -> void:
 	jade_coin_total_label.text = "Total: " + str(total)
 
 
-func _on_clock_in(_username: String, _count: String) -> void:
+func _on_clock_in(_user_id: String, _username: String, _count: String) -> void:
 	clockin_label.text = "Clocked In: " + str(punch_clock.count)
 
 

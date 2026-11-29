@@ -1,12 +1,12 @@
 class_name PunchClock
 extends Node
 
-signal clock_in(username: String, count: String)
+signal clock_in(user_id: String, username: String, count: String)
 
 @export var twitch_chat: TwitchChat
 @export var trigger_string: String = "rooSit"
 
-var seen_chatters: Dictionary[String, bool] = {} # user_id, filler
+var users_clocked_in: Dictionary[String, bool] = {} # user_id, filler
 
 var count: int = 0
 
@@ -28,14 +28,14 @@ func _ready() -> void:
 		#_time = 0.0
 		#count += 1
 		#var formated_count := format_count(count)
-		#clock_in.emit(_test_names.pick_random(), formated_count)
+		#clock_in.emit("0.0", _test_names.pick_random(), formated_count)
 
 
 func _on_chat_message_received(chat_message: TwitchChatMessage) -> void:
 	if trigger_string not in chat_message.message.text:
 		return
 	
-	if _seen(chat_message.chatter_user_id):
+	if _clocked_in(chat_message.chatter_user_id):
 		return
 	
 	count += 1
@@ -43,7 +43,7 @@ func _on_chat_message_received(chat_message: TwitchChatMessage) -> void:
 	var formated_count := format_count(count)
 	var formated_username := await format_username(chat_message)
 	
-	clock_in.emit(formated_username, formated_count)
+	clock_in.emit(chat_message.chatter_user_id, formated_username, formated_count)
 
 
 func format_count(value: int) -> String:
@@ -71,9 +71,9 @@ func format_username(chat_message: TwitchChatMessage) -> String:
 	return formated_username
 
 
-func _seen(user_id: String) -> bool:
-	if seen_chatters.has(user_id):
+func _clocked_in(user_id: String) -> bool:
+	if users_clocked_in.has(user_id):
 		return true
 	
-	seen_chatters[user_id] = true
+	users_clocked_in[user_id] = true
 	return false
