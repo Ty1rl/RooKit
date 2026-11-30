@@ -19,7 +19,7 @@ func _ready() -> void:
 	slide_out()
 
 
-func _on_clock_in(username: String, count: String):
+func _on_clock_in(_user_id: String, username: String, count: String):
 	path_queue.enqueue(panda_scene, 0, {"username": username, "size": 0.5})
 	count_label.text = count
 

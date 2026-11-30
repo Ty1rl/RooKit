@@ -7,12 +7,12 @@
 [ext_resource type="Script" uid="uid://bg1dkxaucw4kg" path="res://scripts/path_queue/checkpoint_step.gd" id="7_bt80t"]
 [ext_resource type="Texture2D" uid="uid://cvff2l5ly4cch" path="res://scenes/panda_corp/assets/gate_bg.png" id="7_gsdl6"]
 [ext_resource type="Script" uid="uid://b0tk6q0smjjb2" path="res://scripts/path_queue/group_checkpoint.gd" id="8_10r4x"]
-[ext_resource type="Texture2D" uid="uid://rjf2pydlgn80" path="res://scenes/panda_corp/assets/gate.png" id="9_5cpd1"]
-[ext_resource type="SpriteFrames" uid="uid://ddewm3a8ehwye" path="res://scenes/panda_corp/assets/card_frames.tres" id="10_bast6"]
+[ext_resource type="Texture2D" uid="uid://dy3r24jfi0xru" path="res://scenes/panda_corp/assets/gate_XMas.png" id="8_gsdl6"]
+[ext_resource type="SpriteFrames" uid="uid://jhdemexpuswv" path="res://scenes/panda_corp/assets/card_jade_frames.tres" id="9_gsdl6"]
 
 [sub_resource type="Curve2D" id="Curve2D_lb7td"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, -100, 1020, 0, 0, 0, 0, 2000, 1020)
+"points": PackedVector2Array(0, 0, 0, 0, -100, 1015, 0, 0, 0, 0, 2000, 1015)
 }
 point_count = 2
 
@@ -35,7 +35,7 @@ corner_radius_bottom_left = 8
 script = ExtResource("1_gsdl6")
 
 [node name="GateBG" type="Sprite2D" parent="." unique_id=73099905]
-position = Vector2(1002, 974.75)
+position = Vector2(1009, 959)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("7_gsdl6")
 
@@ -104,14 +104,14 @@ animation = &"closing"
 metadata/_custom_type_script = "uid://bg1dkxaucw4kg"
 
 [node name="Gate" type="Sprite2D" parent="." unique_id=864183510]
-position = Vector2(1015, 973.75)
+position = Vector2(1015, 959)
 scale = Vector2(0.5, 0.5)
-texture = ExtResource("9_5cpd1")
+texture = ExtResource("8_gsdl6")
 
 [node name="Card" type="AnimatedSprite2D" parent="." unique_id=935459322]
 position = Vector2(927, 983)
 scale = Vector2(0.5, 0.5)
-sprite_frames = ExtResource("10_bast6")
+sprite_frames = ExtResource("9_gsdl6")
 animation = &"gone"
 
 [node name="Floor" type="StaticBody2D" parent="." unique_id=1795473766]

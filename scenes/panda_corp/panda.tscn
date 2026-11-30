@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cf7g3u44tc1gq"]
 
 [ext_resource type="Script" uid="uid://ba0noporuxi5" path="res://scenes/panda_corp/panda.gd" id="1_nm6pj"]
-[ext_resource type="SpriteFrames" uid="uid://bc02x3uot5rr2" path="res://scenes/panda_corp/assets/panda/panda_frames.tres" id="2_ipbod"]
+[ext_resource type="SpriteFrames" uid="uid://d3663gkbas885" path="res://scenes/panda_corp/assets/panda/panda_xmas_frames.tres" id="2_opyow"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_207l3"]
 radius = 70.0
@@ -17,10 +17,6 @@ position = Vector2(18, 0)
 shape = SubResource("CapsuleShape2D_207l3")
 disabled = true
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1207780915]
-sprite_frames = ExtResource("2_ipbod")
-animation = &"walk"
-
 [node name="GroundRay" type="RayCast2D" parent="." unique_id=716347451]
 position = Vector2(18, 118)
 
@@ -32,6 +28,11 @@ shape = SubResource("CapsuleShape2D_207l3")
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1657234142]
 rect = Rect2(-53, -136, 142, 272)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1207780915]
+position = Vector2(0, -27)
+sprite_frames = ExtResource("2_opyow")
+animation = &"idle"
 
 [node name="UserLabel" type="RichTextLabel" parent="." unique_id=1472380485]
 unique_name_in_owner = true
@@ -81,6 +82,6 @@ scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 2
 
-[connection signal="animation_changed" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_changed"]
 [connection signal="input_event" from="GrabArea" to="." method="_on_grab_area_input_event"]
 [connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_screen_exited"]
+[connection signal="animation_changed" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_changed"]
