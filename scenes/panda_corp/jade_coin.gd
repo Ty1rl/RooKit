@@ -38,11 +38,13 @@ func _poll_loop() -> void:
 
 
 func _update() -> void:
-	gained += snappedf(step * punch_clock.count, 0.01)
-	total += gained
+	var tick_gain := snappedf(step * punch_clock.count, step)
+	gained += snappedf(tick_gain, step)
+	total += snappedf(tick_gain, step)
 	
 	for user_id in punch_clock.users_clocked_in:
-		user_balances[user_id] = user_balances.get(user_id, 0.0) + gained
+		var balance = user_balances.get(user_id, 0.0) 
+		user_balances[user_id] = snappedf(balance + tick_gain, step)
 	
 	history.append(Vector2(Time.get_ticks_msec(), total))
 	if history.size() > MAX_HISTORY:
@@ -95,18 +97,18 @@ func _load() -> void:
 			push_error("JadeCoin: Invalid save version.")
 			return
 		
-		total = snappedf(float(data.get("total", 0.0)), 0.01)
+		total = snappedf(float(data.get("total", 0.0)), step)
 		
 		var saved_users: Variant = data.get("user_balances", {})
 		
 		if saved_users is Dictionary:
 			for user_id in saved_users:
-				user_balances[str(user_id)] = float(saved_users[user_id])
+				user_balances[str(user_id)] = snappedf(float(saved_users[user_id]), step)
 		
 		return
 	
 	# Migrate the old ConfigFile if no binary save exists.
 	var config := ConfigFile.new()
 	if config.load(CONFIG_PATH) == OK:
-		total = snappedf(float(config.get_value("jade_coin", "total", 0.0)), 0.01)
+		total = snappedf(float(config.get_value("jade_coin", "total", 0.0)), step)
 		_save()
