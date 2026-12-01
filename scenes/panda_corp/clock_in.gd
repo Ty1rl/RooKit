@@ -13,12 +13,6 @@ extends Node2D
 const panda_scene: PackedScene = preload("uid://cf7g3u44tc1gq")
 
 
-func _enter_tree() -> void:
-	var graphs: Control = %Graphs
-	graphs.stream_status = stream_status
-	graphs.jade_coin = jade_coin
-
-
 func _ready() -> void:
 	jade_coin.updated.connect(_on_jade_coin_updated)
 	punch_clock.clock_in.connect(_on_clock_in)
