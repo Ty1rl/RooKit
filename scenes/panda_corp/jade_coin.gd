@@ -5,7 +5,7 @@ signal updated(gained: float, total: float)
 
 @export var stream_status: StreamStatus
 @export var punch_clock: PunchClock
-@export var step: float = 0.01
+@export var step: int = 1
 @export var rate: int = 60
 
 const CONFIG_PATH = "user://jade_coin.cfg"
@@ -15,15 +15,21 @@ const TEMP_SAVE_PATH = "user://jade_coin.tmp"
 const SAVE_VERSION = 1
 const MAX_HISTORY := 60
 
-var gained: float = 0
-var total: float = 0
+var gained: int = 0
+var total: int = 0
 
-var user_balances: Dictionary[String, float] = {} # Twitch ID -> coins
+var user_balances: Dictionary[String, int] = {} # Twitch ID -> coins
 var history := PackedVector2Array()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		_save()
 
 
 func _ready() -> void:
 	_load()
+	punch_clock.clock_in.connect(_on_clock_in)
 	_poll_loop.call_deferred()
 
 
@@ -31,20 +37,33 @@ func get_user_balance(user_id: String) -> float:
 	return user_balances.get(user_id, 0.0)
 
 
+func _on_clock_in(user_id: String, _username: String, subscribed: bool, _count: String) -> void:
+	var balance = user_balances.get(user_id, 0.0) 
+	user_balances[user_id] = balance + (step * 2 if subscribed else step)
+	
+	gained += step
+	total += step
+	
+	updated.emit(gained, total)
+
+
 func _poll_loop() -> void:
 	while is_inside_tree():
-		_update()
 		await get_tree().create_timer(rate).timeout
+		_update()
 
 
 func _update() -> void:
-	var tick_gain := snappedf(step * punch_clock.count, step)
-	gained += snappedf(tick_gain, step)
-	total += snappedf(tick_gain, step)
+	@warning_ignore("integer_division")
+	var tick_gain := step + ((punch_clock.count / 100) % 10) # +1 per 100 clocked in
+	
+	gained += tick_gain
+	total += tick_gain
 	
 	for user_id in punch_clock.users_clocked_in:
-		var balance = user_balances.get(user_id, 0.0) 
-		user_balances[user_id] = snappedf(balance + tick_gain, step)
+		var subscribed = punch_clock.users_clocked_in.get(user_id)
+		var balance = user_balances.get(user_id, 0.0)
+		user_balances[user_id] = balance + (tick_gain * 2 if subscribed else tick_gain)
 	
 	history.append(Vector2(Time.get_ticks_msec(), total))
 	if history.size() > MAX_HISTORY:
@@ -97,18 +116,18 @@ func _load() -> void:
 			push_error("JadeCoin: Invalid save version.")
 			return
 		
-		total = snappedf(float(data.get("total", 0.0)), step)
+		total = int(data.get("total", 0.0))
 		
 		var saved_users: Variant = data.get("user_balances", {})
 		
 		if saved_users is Dictionary:
 			for user_id in saved_users:
-				user_balances[str(user_id)] = snappedf(float(saved_users[user_id]), step)
+				user_balances[str(user_id)] = int(saved_users[user_id])
 		
 		return
 	
 	# Migrate the old ConfigFile if no binary save exists.
 	var config := ConfigFile.new()
 	if config.load(CONFIG_PATH) == OK:
-		total = snappedf(float(config.get_value("jade_coin", "total", 0.0)), step)
+		total = int(config.get_value("jade_coin", "total", 0.0))
 		_save()

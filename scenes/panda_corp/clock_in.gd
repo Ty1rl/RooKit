@@ -23,14 +23,14 @@ func _ready() -> void:
 	jade_coin.updated.connect(_on_jade_coin_updated)
 	punch_clock.clock_in.connect(_on_clock_in)
 	count_label.text = punch_clock.format_count(punch_clock.count)
-	jade_coin_total.text = "[b]" + str(jade_coin.total) + "[/b]"
-	jade_coin_gain.text = "[b] + " + str(jade_coin.gained) + "[/b]"
+	jade_coin_total.text = "[b]%d[/b]" % jade_coin.total
+	jade_coin_gain.text = "[b]+ %d[/b]" % jade_coin.gained
 
 
-func _on_clock_in(user_id: String, username: String, count: String):
+func _on_clock_in(user_id: String, username: String, _subscribed: bool, count: String):
 	path_queue.enqueue(panda_scene, 0, {"username": username, "balance": jade_coin.get_user_balance(user_id)})
 	count_label.text = count
 
 func _on_jade_coin_updated(gained: float, total: float):
-	jade_coin_total.text = "[b]" + str(total) + "[/b]"
-	jade_coin_gain.text = "[b] + " + str(gained) + "[/b]"
+	jade_coin_total.text = "[b]%d[/b]" % total
+	jade_coin_gain.text = "[b]+ %d[/b]" % gained
