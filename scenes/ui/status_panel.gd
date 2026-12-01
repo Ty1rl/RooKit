@@ -20,7 +20,7 @@ func _ready() -> void:
 	jade_coin_total_label.text = "Total: " + str(jade_coin.total)
 
 
-func _on_jade_coin_updated(gained: float, total: float) -> void:
+func _on_jade_coin_updated(gained: int, total: int) -> void:
 	jade_coin_gain_label.text = "Gained: " + str(gained)
 	jade_coin_total_label.text = "Total: " + str(total)
 

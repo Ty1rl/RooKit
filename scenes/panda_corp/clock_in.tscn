@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dfgbs52nyx6h" path="res://scenes/panda_corp/clock_in.gd" id="1_fgdc2"]
 [ext_resource type="Texture2D" uid="uid://dhui7wm267ocg" path="res://scenes/panda_corp/assets/graph_board.png" id="2_m4cbt"]
 [ext_resource type="SpriteFrames" uid="uid://ddgy2mwld3eew" path="res://scenes/panda_corp/assets/beast_chase.gif" id="3_8s4qr"]
+[ext_resource type="Script" uid="uid://0qfbvntwgk5e" path="res://scenes/panda_corp/leaderboard.gd" id="3_ag6eu"]
 [ext_resource type="Script" uid="uid://cpill1ocutq1d" path="res://scenes/panda_corp/beast_chase.gd" id="3_jurgp"]
 [ext_resource type="SpriteFrames" uid="uid://b4pa5rbh08tks" path="res://scenes/panda_corp/assets/elevator_frames.tres" id="4_jurgp"]
 [ext_resource type="Texture2D" uid="uid://3c6gyngqa47x" path="res://scenes/panda_corp/assets/rooJade.png" id="5_ag6eu"]
@@ -44,6 +45,48 @@ script = ExtResource("1_fgdc2")
 [node name="GraphBoard" type="Sprite2D" parent="." unique_id=1882926480]
 position = Vector2(960, 540)
 texture = ExtResource("2_m4cbt")
+
+[node name="Leaderboard" type="Control" parent="." unique_id=1860870091]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+offset_left = 191.0
+offset_top = 53.0
+offset_right = 482.0
+offset_bottom = 279.0
+script = ExtResource("3_ag6eu")
+update_rate = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Leaderboard" unique_id=689870473]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="LeaderNames" type="RichTextLabel" parent="Leaderboard/HBoxContainer" unique_id=967399097]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/bold_font_size = 22
+bbcode_enabled = true
+text = "[b]Test Name[/b]"
+scroll_active = false
+horizontal_alignment = 2
+
+[node name="LeaderBalances" type="RichTextLabel" parent="Leaderboard/HBoxContainer" unique_id=473670634]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/default_color = Color(0, 1, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/bold_font_size = 22
+bbcode_enabled = true
+text = "[b]999[/b]"
+scroll_active = false
 
 [node name="Graphs" type="Control" parent="." unique_id=523241578]
 unique_name_in_owner = true

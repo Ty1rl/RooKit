@@ -1,7 +1,7 @@
 class_name JadeCoin
 extends Node
 
-signal updated(gained: float, total: float)
+signal updated(gained: int, total: int)
 
 @export var gift_subscription_event: TwitchEventListener
 @export var bits_used_event: TwitchEventListener
@@ -39,7 +39,7 @@ func _ready() -> void:
 	_poll_loop.call_deferred()
 
 
-func get_user_balance(user_id: String) -> float:
+func get_user_balance(user_id: String) -> int:
 	return user_balances.get(user_id, 0.0)
 
 
