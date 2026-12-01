@@ -6,7 +6,7 @@ signal clock_in(user_id: String, username: String, count: String)
 @export var twitch_chat: TwitchChat
 @export var trigger_string: String = "rooSit"
 
-var users_clocked_in: Dictionary[String, bool] = {} # user_id, filler
+var users_clocked_in: Dictionary[String, bool] = {} # user_id, subscribed
 
 var count: int = 0
 
@@ -35,7 +35,7 @@ func _on_chat_message_received(chat_message: TwitchChatMessage) -> void:
 	if trigger_string not in chat_message.message.text:
 		return
 	
-	if _clocked_in(chat_message.chatter_user_id):
+	if _clocked_in(chat_message):
 		return
 	
 	count += 1
@@ -71,9 +71,33 @@ func format_username(chat_message: TwitchChatMessage) -> String:
 	return formated_username
 
 
-func _clocked_in(user_id: String) -> bool:
+func _clocked_in(chat_message: TwitchChatMessage) -> bool:
+	var user_id: String = chat_message.chatter_user_id
 	if users_clocked_in.has(user_id):
 		return true
 	
-	users_clocked_in[user_id] = true
+	users_clocked_in[user_id] = _is_subed(chat_message)
 	return false
+
+
+func _is_subed(chat_message: TwitchChatMessage) -> bool:
+	for badge in chat_message.badges:
+		if badge.set_id == "subscriber" or badge.set_id == "founder":
+			return true
+	return false
+
+
+func _sub_teir(chat_message: TwitchChatMessage) -> int:
+	for badge in chat_message.badges:
+		if badge.set_id == "subscriber" or badge.set_id == "founder":
+			var sub_teir: String = badge.id
+			return int(sub_teir)
+	return 0
+
+
+func _sub_months(chat_message: TwitchChatMessage) -> int:
+	for badge in chat_message.badges:
+		if badge.set_id == "subscriber" or badge.set_id == "founder":
+			var sub_months: String = badge.info
+			return int(sub_months)
+	return 0
