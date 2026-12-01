@@ -1,7 +1,7 @@
 class_name TTSBot
 extends Node
 
-@export var subscription_message: TwitchEventListener
+@export var subscription_message_event: TwitchEventListener
 @export var queue: TTSQueue
 @export var display: TTSDisplay
 
@@ -12,20 +12,19 @@ extends Node
 	#"Betty Botter bought a bit of butter, but the butter Betty Botter bought was bitter."
 #]
 
+#func _process(_delta: float) -> void:
+	#queue.enqueue(TTSMessage.new("System", _test_messages.pick_random()))
+
 
 func _ready() -> void:
-	if not subscription_message:
+	if not subscription_message_event:
 		printerr("TTSBot: subscription_message not set")
 		return
 	
-	subscription_message.received.connect(_on_subscription_message)
+	subscription_message_event.received.connect(_on_subscription_message)
 	
 	queue.message_started.connect(display.show_message)
 	queue.message_finished.connect(_on_message_finished)
-
-
-#func _process(_delta: float) -> void:
-	#queue.enqueue(TTSMessage.new("System", _test_messages.pick_random()))
 
 
 func _on_subscription_message(data: Dictionary) -> void:

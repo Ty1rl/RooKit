@@ -3,6 +3,8 @@ extends Node
 
 signal updated(gained: float, total: float)
 
+@export var gift_subscription_event: TwitchEventListener
+@export var bits_used_event: TwitchEventListener
 @export var stream_status: StreamStatus
 @export var punch_clock: PunchClock
 @export var step: int = 1
@@ -29,12 +31,57 @@ func _notification(what: int) -> void:
 
 func _ready() -> void:
 	_load()
+	
+	gift_subscription_event.typed_data_received.connect(_on_gift_subscription)
+	bits_used_event.typed_data_received.connect(_on_bits_used)
 	punch_clock.clock_in.connect(_on_clock_in)
+	
 	_poll_loop.call_deferred()
 
 
 func get_user_balance(user_id: String) -> float:
 	return user_balances.get(user_id, 0.0)
+
+
+func is_subscribed(user_id: String) -> bool:
+	var broadcaster: TwitchUser = await TwitchService.instance.get_current_user()
+	
+	var opt := TwitchGetBroadcasterSubscriptions.Opt.new()
+	opt.user_id = [user_id]
+	
+	var response: TwitchGetBroadcasterSubscriptions.Response = await TwitchAPI.instance.get_broadcaster_subscriptions(opt, broadcaster.id)
+	
+	if response != null and not response.data.is_empty():
+		#var sub_info = response.data[0]
+		return true
+		
+	return false
+
+
+func _on_gift_subscription(data: Variant) -> void:
+	var event := data as TwitchESChannelSubscriptionGift.Event
+	if event.is_anonymous:
+		return
+	
+	var user_id: String = event.user_id
+	var subscribed: bool = await is_subscribed(user_id)
+	var balance = user_balances.get(user_id, 0.0)
+	
+	var gain := (5 * event.total) * (2 if subscribed else 1)
+	user_balances[user_id] = balance + gain
+
+
+func _on_bits_used(data: Variant) -> void:
+	var event := data as TwitchESChannelBitsUse.Event
+	
+	var user_id: String = event.user_id
+	var subscribed: bool = await is_subscribed(user_id)
+	var balance = user_balances.get(user_id, 0.0)
+	
+	@warning_ignore("integer_division")
+	var gain := (1 * ((event.bits / 100) % 10)) * (2 if subscribed else 1) # 1 per 100 bits
+	user_balances[user_id] = balance + gain
+	print(str(event.bits) + " " + str(gain))
 
 
 func _on_clock_in(user_id: String, _username: String, subscribed: bool, _count: String) -> void:
