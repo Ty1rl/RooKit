@@ -34,7 +34,7 @@ var _mouse_velocity := Vector2.ZERO
 func _ready() -> void:
 	user_label.install_effect(_sprite_effect)
 	user_label.text = _sprite_effect.prepare_message("[b]" + username + "[/b]", user_label)
-	coin_label.text = "[img=20]res://scenes/panda_corp/assets/rooJade.png[/img][b] " + str(balance) + "[/b]"
+	coin_label.text = "[img=20]res://scenes/panda_corp/assets/rooJade.png[/img][b]%d[/b]" % balance
 	
 	# Rigidbodies lose their own scale when unfrozen, so scale the children instead.
 	var factor := scale * size
