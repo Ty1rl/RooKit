@@ -1,0 +1,109 @@
+class_name GameDirector
+extends Node
+## Runs matchs on a GameBoard. The GameMode supplies the rules.
+
+signal round_started(round_number: int)
+signal round_ended(winner_team: int)  ## Unit.NO_TEAM for a draw
+signal match_ended(winner_team: int)
+signal scores_changed
+
+@export var board: GameBoard
+@export var mode: GameMode
+@export var autostart := true
+@export var seconds_per_tick := 1.0
+@export var seconds_between_rounds := 2.0
+## Scales everything. tweens, timers, physic, etc.
+@export_range(0.1, 8.0, 0.1) var play_speed := 1.0:
+	set(value):
+		play_speed = value
+		Engine.time_scale = value
+
+var round_number := 0
+var scores: Dictionary[int, int] = {}  ## team -> points
+
+var _tick_timer: Timer
+var _break_timer: Timer
+
+
+func _ready() -> void:
+	_tick_timer = _add_timer(_tick, false)
+	_break_timer = _add_timer(_next_round, true)
+	if autostart:
+		start()
+
+
+func _exit_tree() -> void:
+	Engine.time_scale = 1.0
+
+
+## Begins a new match from round 1.
+func start() -> void:
+	_break_timer.stop()
+	round_number = 0
+	scores.clear()
+	_next_round()
+
+
+## Stops the match and clears the board.
+func stop() -> void:
+	_tick_timer.stop()
+	_break_timer.stop()
+	board.clear()
+
+func pause() -> void:
+	get_tree().paused = true
+
+
+## Teams ordered by score, best first.
+func leaderboard() -> Array[int]:
+	var teams: Array[int] = []
+	teams.assign(scores.keys())
+	teams.sort_custom(func(a: int, b: int) -> bool: return scores[a] > scores[b])
+	return teams
+
+
+func _next_round() -> void:
+	board.clear()
+	round_number += 1
+	for unit in mode.spawn_units(board):
+		scores[unit.team] = scores.get(unit.team, 0)
+		unit.died.connect(_on_unit_died.bind(unit))
+	scores_changed.emit()
+	round_started.emit(round_number)
+	_tick_timer.start(seconds_per_tick)
+
+
+func _tick() -> void:
+	var alive := board.units()
+	if not mode.is_round_over(alive):
+		for unit in alive:
+			mode.act(unit)
+		return
+
+	_tick_timer.stop()
+	var winner := mode.winner(alive)
+	if winner != Unit.NO_TEAM:
+		_add_score(winner, mode.points_per_round_win)
+	round_ended.emit(winner)
+	if round_number < mode.rounds:
+		_break_timer.start(seconds_between_rounds)
+	else:
+		match_ended.emit(leaderboard()[0])
+
+
+func _on_unit_died(killer_team: int, victim: Unit) -> void:
+	if killer_team != Unit.NO_TEAM and killer_team != victim.team:
+		_add_score(killer_team, mode.points_per_kill)
+
+
+func _add_score(team: int, points: int) -> void:
+	scores[team] = scores.get(team, 0) + points
+	scores_changed.emit()
+
+
+func _add_timer(callback: Callable, one_shot: bool) -> Timer:
+	var timer := Timer.new()
+	timer.one_shot = one_shot
+	timer.timeout.connect(callback)
+	add_child(timer)
+	return timer

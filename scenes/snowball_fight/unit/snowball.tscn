@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://b11ntbgcgi8vw"]
+
+[ext_resource type="Script" uid="uid://bnpnsrbw4kpbg" path="res://scenes/snowball_fight/unit/projectile.gd" id="1_safk5"]
+[ext_resource type="Texture2D" uid="uid://d0f6loeh5tmu3" path="res://assets/icon.svg" id="2_8oqiv"]
+
+[node name="Snowball" type="Node3D" unique_id=2055163798]
+script = ExtResource("1_safk5")
+metadata/_custom_type_script = "uid://bnpnsrbw4kpbg"
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=246364045]
+pixel_size = 0.0025
+billboard = 1
+double_sided = false
+texture = ExtResource("2_8oqiv")

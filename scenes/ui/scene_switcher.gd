@@ -17,7 +17,8 @@ var scenes: Dictionary[StringName,String] = {
 	&"Blank" : "",
 	&"Clock-in" : "uid://b2fq8v2ed247x",
 	&"Clock-in Overlay" : "uid://brcxplrppn8u5",
-	&"Bongos" : "uid://0s23bgajhsy0"
+	&"Bongos" : "uid://0s23bgajhsy0",
+	&"Snowball Fight" : "uid://bqdtuu8fretua"
 }
 
 var active_scene: Node
