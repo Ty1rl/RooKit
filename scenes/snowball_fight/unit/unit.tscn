@@ -4,10 +4,18 @@
 [ext_resource type="SpriteFrames" uid="uid://bc02x3uot5rr2" path="res://scenes/panda_corp/assets/panda/panda_frames.tres" id="2_mhsey"]
 [ext_resource type="Script" uid="uid://bkfm03c2vmequ" path="res://scenes/snowball_fight/unit/ranged_attack.gd" id="3_pmc8d"]
 [ext_resource type="PackedScene" uid="uid://b11ntbgcgi8vw" path="res://scenes/snowball_fight/unit/snowball.tscn" id="4_wmh8d"]
+[ext_resource type="Script" uid="uid://d2mfsn3qleocy" path="res://scenes/snowball_fight/unit/melee_attack.gd" id="5_guvh1"]
 
-[node name="Unit" type="Node3D" unique_id=1645313987 node_paths=PackedStringArray("attack")]
+[sub_resource type="Curve" id="Curve_guvh1"]
+_limits = [0.0, 1.0, 0.0, 8.0]
+_data = [Vector2(0, 1), 0.0, -0.125, 0, 1, Vector2(8, 0), -0.125, 0.0, 1, 0]
+point_count = 2
+metadata/_snap_enabled = true
+
+[node name="Unit" type="Node3D" unique_id=1645313987 node_paths=PackedStringArray("attack", "melee")]
 script = ExtResource("1_3l7xi")
 attack = NodePath("RangedAttack")
+melee = NodePath("MeleeAttack")
 
 [node name="Sprite" type="AnimatedSprite3D" parent="." unique_id=1115531]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
@@ -16,6 +24,13 @@ double_sided = false
 sprite_frames = ExtResource("2_mhsey")
 animation = &"walk"
 
-[node name="RangedAttack" type="Node" parent="." unique_id=222550173]
+[node name="RangedAttack" type="Node" parent="." unique_id=2097113575]
 script = ExtResource("3_pmc8d")
 projectile_scene = ExtResource("4_wmh8d")
+hit_chance_percent = 100.0
+hit_chance_falloff = SubResource("Curve_guvh1")
+metadata/_custom_type_script = "uid://bkfm03c2vmequ"
+
+[node name="MeleeAttack" type="Node" parent="." unique_id=1665078591]
+script = ExtResource("5_guvh1")
+metadata/_custom_type_script = "uid://d2mfsn3qleocy"

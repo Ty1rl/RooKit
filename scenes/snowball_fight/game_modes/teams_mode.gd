@@ -1,7 +1,7 @@
 class_name TeamsMode
 extends GameMode
 ## Teams deploy on separate sides of the board and take turns, one unit at a time.
-## Each turn a unit throws at its nearest enemy, waits for the projectile to land, then hops toward its nearest enemy.
+## Each turn a unit attacks the nearest enemy, waits for the hit, then hops toward its nearest enemy.
 ## The next turn starts on the next director tick, so seconds_per_tick acts as a poll interval.
 
 enum DeployAxis {LEFT_RIGHT, TOP_BOTTOM}
@@ -10,8 +10,7 @@ enum TurnStyle {
 	VOLLEY ## Each team's units throw all at once.
 	}
 enum FirstTurn {FIXED, ALTERNATE, RANDOM}
-enum Phase {NONE, THROW, MOVE}
-
+enum Phase {NONE, ATTACK, MOVE}
 
 signal turn_started(unit: Unit, target: Unit)
 signal turn_ended(unit: Unit) ## unit is null if it died during its own turn.
@@ -20,7 +19,7 @@ signal first_team_chosen(team: int)
 
 @export var unit_scene: PackedScene
 @export_range(2, 4) var team_count := 2
-@export_range(1, 16) var units_per_team := 3
+@export_range(1, 16) var units_per_team := 8
 @export_group("Deployment")
 @export var deploy_axis := DeployAxis.LEFT_RIGHT
 @export_range(0, 4) var deploy_gap := 1
@@ -63,7 +62,7 @@ func spawn_units(board: GameBoard) -> Array[Unit]:
 
 
 func tick(alive: Array[Unit]) -> void:
-	if _phase != Phase.NONE: ## Wait till all units had a turn
+	if _phase != Phase.NONE:  # Wait till all units had a turn
 		return
 	
 	var unit := _next_unit(alive)
@@ -128,10 +127,12 @@ func _pick_first_team() -> int:
 func _zone_cells(board: GameBoard, team: int) -> Array[Vector2i]:
 	var left_right := deploy_axis == DeployAxis.LEFT_RIGHT
 	var length := board.grid.columns if left_right else board.grid.rows
+	
 	@warning_ignore("integer_division")
 	var low := length * team / team_count
 	@warning_ignore("integer_division")
 	var high := length * (team + 1) / team_count
+	
 	if team > 0:
 		low += deploy_gap
 	if team < team_count - 1:
@@ -189,7 +190,7 @@ func _refill_queue(alive: Array[Unit]) -> void:
 
 func _start_turn(unit: Unit) -> void:
 	_unit = unit
-	_phase = Phase.THROW
+	_phase = Phase.ATTACK
 	
 	if unit.team != _active_team:
 		_active_team = unit.team
@@ -199,10 +200,18 @@ func _start_turn(unit: Unit) -> void:
 	turn_started.emit(unit, target)
 	
 	unit.state_changed.connect(_on_unit_state_changed)
+	if not _attack(unit, target):
+		_advance()  # nothing to attack, so go straight to moving
+
+
+## Melee if an enemy is adjacent, otherwise throw. Returns false if neither was possible.
+func _attack(unit: Unit, target: Unit) -> bool:
+	if unit.melee and unit.melee.strike_adjacent():
+		return true
 	if target and unit.attack.throw_at(target.hex):
 		_impact_pending = true
-	else:
-		_advance()
+		return true
+	return false
 
 
 func _on_unit_state_changed(_from: Unit.State, to: Unit.State) -> void:
@@ -226,7 +235,7 @@ func _advance() -> void:
 		return
 	
 	match _phase:
-		Phase.THROW:
+		Phase.ATTACK:
 			if _impact_pending or not _unit.can_act():
 				return  # still waiting for the projectile or the recovery
 			_phase = Phase.MOVE

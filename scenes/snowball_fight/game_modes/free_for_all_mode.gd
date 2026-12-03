@@ -1,7 +1,8 @@
 class_name FreeForAllMode
 extends GameMode
 ## Every unit is its own team.
-## Each tick every unit throws at the nearest unit then hops to a random empty cell.
+## Each tick every unit attacks the nearest unit. Melee if it is adjacent otherwise a throw.
+## then hops to a random empty cell.
 ## Last unit standing wins the round.
 
 @export var unit_scene: PackedScene
@@ -27,13 +28,18 @@ func spawn_units(board: GameBoard) -> Array[Unit]:
 
 
 func act(unit: Unit) -> void:
-	_after(unit, randf_range(0.0, max_throw_delay), unit.attack.throw_at_nearest)
+	_after(unit, randf_range(0.0, max_throw_delay), _attack.bind(unit))
 	_after(unit, randf_range(0.0, max_move_delay), _move.bind(unit))
 
 
 ## Runs action after delay seconds.
 func _after(unit: Unit, delay: float, action: Callable) -> void:
 	unit.create_tween().tween_callback(action).set_delay(delay)
+
+
+func _attack(unit: Unit) -> void:
+	if unit.melee == null or not unit.melee.strike_adjacent():
+		unit.attack.throw_at_nearest()
 
 
 func _move(unit: Unit) -> void:

@@ -4,7 +4,7 @@ extends Node3D
 
 const NO_TEAM := -1
 
-enum State { IDLE, MOVING, THROWING, DEAD }
+enum State {IDLE, MOVING, THROWING, MELEEING, DEAD}
 
 signal state_changed(from: State, to: State)
 signal health_changed(current: int, maximum: int)
@@ -13,6 +13,7 @@ signal died(killer_team: int)  ## NO_TEAM if the killer is unknown
 @export var max_health := 100
 @export var seconds_per_hex := 0.2
 @export var attack: RangedAttack
+@export var melee: MeleeAttack  ## Optional.
 
 var board: GameBoard
 var team := NO_TEAM  ## Assigned by GameMode.
@@ -34,7 +35,7 @@ func _enter_tree() -> void:
 
 
 func is_standing() -> bool:
-	return state == State.IDLE or state == State.THROWING
+	return state == State.IDLE or state == State.THROWING or state == State.MELEEING
 
 
 func can_act() -> bool:
