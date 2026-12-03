@@ -27,7 +27,7 @@ point_count = 2
 
 [sub_resource type="Curve2D" id="Curve2D_lb7td"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, -100, 945, 0, 0, 0, 0, 1800, 945)
+"points": PackedVector2Array(0, 0, 0, 0, -100, 950, 0, 0, 0, 0, 2020, 950)
 }
 point_count = 2
 
@@ -195,7 +195,7 @@ script = ExtResource("5_kh0sq")
 metadata/_custom_type_script = "uid://bk0nn067acjqp"
 
 [node name="SwipeCheckpoint" type="Marker2D" parent="PathQueue" unique_id=1248502239]
-position = Vector2(788, 945)
+position = Vector2(780, 950)
 script = ExtResource("6_knniy")
 metadata/_custom_type_script = "uid://cc1fd2d4ru0cq"
 
@@ -212,7 +212,7 @@ wait = false
 metadata/_custom_type_script = "uid://bg1dkxaucw4kg"
 
 [node name="ElevatorCheckpoint" type="Marker2D" parent="PathQueue" unique_id=1953200224 node_paths=PackedStringArray("exit_point", "on_full", "per_follower", "on_done")]
-position = Vector2(1800, 945)
+position = Vector2(1850, 950)
 script = ExtResource("8_qsxnq")
 max_wait = 3.0
 one_at_a_time = false
@@ -225,7 +225,7 @@ despawns_character = true
 metadata/_custom_type_script = "uid://b0tk6q0smjjb2"
 
 [node name="ElevatorExit" type="Marker2D" parent="PathQueue/ElevatorCheckpoint" unique_id=470713406]
-position = Vector2(-140, 0)
+position = Vector2(-185, 0)
 
 [node name="DoorOpening" type="Node" parent="PathQueue/ElevatorCheckpoint" unique_id=642867327 node_paths=PackedStringArray("sprite")]
 script = ExtResource("7_m4cbt")

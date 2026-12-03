@@ -9,8 +9,8 @@ signal active_queue_emptied
 
 ## Most characters allowed on the path at once.
 @export var max_followers := 12
-@export var spacing := 148.0
-@export var default_speed := 148.0
+@export var spacing := 160.0
+@export var default_speed := 160.0
 @export var walk_animation: StringName = &"walk"
 @export var idle_animation: StringName = &"idle"
 

@@ -49,8 +49,8 @@ animation = &"closed"
 curve = SubResource("Curve2D_lb7td")
 script = ExtResource("5_nt3ty")
 max_followers = 24
-spacing = 74.0
-default_speed = 256.0
+spacing = 80.0
+default_speed = 240.0
 metadata/_custom_type_script = "uid://bk0nn067acjqp"
 
 [node name="SwipeCheckpoint" type="Marker2D" parent="PathQueue" unique_id=1248502239]

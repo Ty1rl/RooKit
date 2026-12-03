@@ -13,70 +13,64 @@ freeze = true
 script = ExtResource("1_nm6pj")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=863169662]
-position = Vector2(18, 0)
 shape = SubResource("CapsuleShape2D_207l3")
 disabled = true
 
 [node name="GroundRay" type="RayCast2D" parent="." unique_id=716347451]
-position = Vector2(18, 118)
+position = Vector2(0, 118)
 
 [node name="GrabArea" type="Area2D" parent="." unique_id=1469734164]
-position = Vector2(18, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="GrabArea" unique_id=1545136440]
 shape = SubResource("CapsuleShape2D_207l3")
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1657234142]
-rect = Rect2(-53, -136, 142, 272)
+rect = Rect2(-70, -135, 140, 270)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1207780915]
-position = Vector2(0, -27)
+position = Vector2(-13, -27)
 sprite_frames = ExtResource("2_opyow")
 animation = &"idle"
 
-[node name="UserLabel" type="RichTextLabel" parent="." unique_id=1472380485]
-unique_name_in_owner = true
+[node name="LabelsVBox" type="VBoxContainer" parent="." unique_id=638432257]
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -70.0
-offset_top = -170.0
-offset_right = 90.0
-offset_bottom = -139.0
+offset_left = -100.0
+offset_top = -200.0
+offset_right = 100.0
+offset_bottom = -106.0
 grow_horizontal = 2
 grow_vertical = 0
+size_flags_horizontal = 4
+size_flags_vertical = 8
+alignment = 2
+
+[node name="UserLabel" type="RichTextLabel" parent="LabelsVBox" unique_id=1472380485]
+unique_name_in_owner = true
+clip_contents = false
+layout_mode = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 8
 theme_override_font_sizes/bold_font_size = 22
 bbcode_enabled = true
-text = "[b]UserName[/b]"
+text = "[b]000_123456789_123456789_12345[/b]"
 fit_content = true
 scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 2
 
-[node name="CoinLabel" type="RichTextLabel" parent="." unique_id=1654681095]
+[node name="CoinLabel" type="RichTextLabel" parent="LabelsVBox" unique_id=1654681095]
 unique_name_in_owner = true
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -70.0
-offset_top = -140.0
-offset_right = 90.0
-offset_bottom = -117.0
-grow_horizontal = 2
-grow_vertical = 0
-size_flags_horizontal = 4
-size_flags_vertical = 4
+clip_contents = false
+layout_mode = 2
 theme_override_colors/default_color = Color(0, 1, 0, 1)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/bold_font_size = 20
 bbcode_enabled = true
-text = "[b]999.99[/b]"
+text = "[img=20]res://scenes/panda_corp/assets/rooJade.png[/img][b]999[/b]"
 fit_content = true
 scroll_active = false
 horizontal_alignment = 1
