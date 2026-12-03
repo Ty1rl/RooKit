@@ -15,6 +15,8 @@ signal died(killer_team: int)  ## NO_TEAM if the killer is unknown
 @export var attack: RangedAttack
 @export var melee: MeleeAttack  ## Optional.
 
+@onready var sprite: AnimatedSprite3D = %Sprite
+
 var board: GameBoard
 var team := NO_TEAM  ## Assigned by GameMode.
 var hex: Vector2i  ## Current cell or the reserved destination while MOVING. Written by GameBoard.
@@ -44,6 +46,7 @@ func can_act() -> bool:
 
 func rest() -> void:
 	state = State.IDLE
+	sprite.play("idle")
 
 
 ## Returns false if the unit is busy or the cell is taken.
@@ -56,6 +59,7 @@ func move_to(cell: Vector2i) -> bool:
 		return false
 	
 	state = State.MOVING
+	sprite.play("walk")
 	
 	var tween := create_tween()
 	tween.tween_property(self, "position", board.grid.hex_to_local(cell), board.grid.distance(from_cell, cell) * seconds_per_hex)

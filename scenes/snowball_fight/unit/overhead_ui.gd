@@ -1,7 +1,7 @@
 extends Sprite3D
 
 @onready var unit: Unit = $".."
-
+@onready var sprite: AnimatedSprite3D = %Sprite
 @onready var hit_label: RichTextLabel = %HitLabel
 @onready var username_label: RichTextLabel = %UsernameLabel
 @onready var health_bar: ProgressBar = %HealthBar
@@ -12,9 +12,13 @@ var _fill_style: StyleBoxFlat
 func _ready() -> void:
 	_fill_style = StyleBoxFlat.new()
 	_fill_style.set_corner_radius_all(8)
-	match unit.team:
-		0: _fill_style.bg_color = Color.BLUE
-		1: _fill_style.bg_color = Color.RED
+	
+	if unit.team == 0:
+		_fill_style.bg_color = Color.BLUE
+	else:
+		_fill_style.bg_color = Color.RED
+		sprite.flip_h = true
+	
 	health_bar.add_theme_stylebox_override("fill", _fill_style)
 
 

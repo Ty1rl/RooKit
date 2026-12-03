@@ -44,6 +44,7 @@ func throw_at(cell: Vector2i) -> bool:
 		cell = _unit.board.grid.neighbors(cell).pick_random()
 	
 	_unit.state = Unit.State.THROWING
+	_unit.sprite.play("swipe")
 	
 	var tween := create_tween()  # dies with the unit, cancelling the throw
 	tween.tween_interval(windup)

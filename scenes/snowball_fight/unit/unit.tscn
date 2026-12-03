@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b4261qhujyn3j"]
 
 [ext_resource type="Script" uid="uid://cmxaoxqo5nx5m" path="res://scenes/snowball_fight/unit/unit.gd" id="1_3l7xi"]
-[ext_resource type="SpriteFrames" uid="uid://bc02x3uot5rr2" path="res://scenes/panda_corp/assets/panda/panda_frames.tres" id="2_mhsey"]
+[ext_resource type="SpriteFrames" uid="uid://d3663gkbas885" path="res://scenes/panda_corp/assets/panda/panda_xmas_frames.tres" id="2_kaewt"]
 [ext_resource type="Script" uid="uid://bkfm03c2vmequ" path="res://scenes/snowball_fight/unit/ranged_attack.gd" id="3_pmc8d"]
 [ext_resource type="PackedScene" uid="uid://b11ntbgcgi8vw" path="res://scenes/snowball_fight/unit/snowball.tscn" id="4_wmh8d"]
 [ext_resource type="Script" uid="uid://d2mfsn3qleocy" path="res://scenes/snowball_fight/unit/melee_attack.gd" id="5_guvh1"]
@@ -9,7 +9,7 @@
 
 [sub_resource type="Curve" id="Curve_guvh1"]
 _limits = [0.0, 1.0, 0.0, 8.0]
-_data = [Vector2(0, 1), 0.0, -0.125, 0, 1, Vector2(8, 0), -0.125, 0.0, 1, 0]
+_data = [Vector2(0, 1), 0.0, -0.1, 0, 1, Vector2(8, 0.2), -0.1, 0.0, 1, 0]
 point_count = 2
 metadata/_snap_enabled = true
 
@@ -22,10 +22,11 @@ attack = NodePath("RangedAttack")
 melee = NodePath("MeleeAttack")
 
 [node name="Sprite" type="AnimatedSprite3D" parent="." unique_id=1115531]
+unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
-billboard = 2
+billboard = 1
 double_sided = false
-sprite_frames = ExtResource("2_mhsey")
+sprite_frames = ExtResource("2_kaewt")
 animation = &"walk"
 
 [node name="RangedAttack" type="Node" parent="." unique_id=2097113575]

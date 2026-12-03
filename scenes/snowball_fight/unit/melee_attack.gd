@@ -30,6 +30,7 @@ func strike(target: Unit) -> bool:
 		return false
 	
 	_unit.state = Unit.State.MELEEING
+	_unit.sprite.play("swipe")
 	
 	var tween := create_tween()  # dies with the unit, cancelling the strike
 	tween.tween_interval(windup)
