@@ -7,6 +7,8 @@ signal cell_hit(hex: Vector2i, occupant: Unit)
 
 @export var grid := HexGrid.new()
 
+var friendly_fire := true
+
 var _occupants: Dictionary[Vector2i, Unit] = {}
 
 
@@ -64,8 +66,8 @@ func clear() -> void:
 			child.free()
 
 
-## Nearest other standing unit by hex distance. Null if no othe units. Ties are broken randomly.
-func nearest_unit(to: Unit) -> Unit:
+## Nearest other standing unit by hex distance. Null if no other units. Ties are broken randomly.
+func nearest_unit(to: Unit, enemies_only := false) -> Unit:
 	var candidates := _occupants.values()
 	candidates.shuffle()
 	
@@ -75,6 +77,8 @@ func nearest_unit(to: Unit) -> Unit:
 	for unit: Unit in candidates:
 		if unit == to or not unit.is_standing():
 			continue
+		if enemies_only and unit.team == to.team:
+			continue
 		var d := grid.distance(to.hex, unit.hex)
 		if d < best:
 			nearest = unit
@@ -83,12 +87,19 @@ func nearest_unit(to: Unit) -> Unit:
 	return nearest
 
 
+## Nearest standing unit on a different team. Null if there are none.
+func nearest_enemy(to: Unit) -> Unit:
+	return nearest_unit(to, true)
+
+
 ## Damages whoever is standing on the cell right now if any and reports the hit.
 ## A unit still travelling to the cell has reserved it but is not hit.
 func hit_cell(hex: Vector2i, damage: int, attacker_team := Unit.NO_TEAM) -> void:
 	var occupant: Unit = _occupants.get(hex)
 	if occupant and not occupant.is_standing():
 		occupant = null
+	if occupant and not friendly_fire and occupant.team == attacker_team:
+		occupant = null  # lands harmlessly, reported as an empty cell
 	if occupant:
 		occupant.take_damage(damage, attacker_team)
 	cell_hit.emit(hex, occupant)

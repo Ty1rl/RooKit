@@ -11,7 +11,7 @@ signal scores_changed
 @export var mode: GameMode
 @export var autostart := true
 @export var seconds_per_tick := 1.0
-@export var seconds_between_rounds := 2.0
+@export var seconds_between_rounds := 1.0
 ## Scales everything. tweens, timers, physic, etc.
 @export_range(0.1, 8.0, 0.1) var play_speed := 1.0:
 	set(value):
@@ -76,10 +76,9 @@ func _next_round() -> void:
 func _tick() -> void:
 	var alive := board.units()
 	if not mode.is_round_over(alive):
-		for unit in alive:
-			mode.act(unit)
+		mode.tick(alive)
 		return
-
+	
 	_tick_timer.stop()
 	var winner := mode.winner(alive)
 	if winner != Unit.NO_TEAM:

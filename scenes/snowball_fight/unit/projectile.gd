@@ -3,7 +3,7 @@ extends Node3D
 ## Flies in an arc to a cell, damages whoever is standing there on arrival, then frees itself.
 ## Must be a child of the GameBoard and positioned at its launch point before calling launch().
 
-@export var speed := 6.0  ## world units per second
+@export var speed := 12.0  ## world units per second
 @export var arc_height := 2.5
 @export var impact_height := 0.5
 

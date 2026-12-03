@@ -3,8 +3,8 @@ extends Node
 ## Add as a child of a Unit.
 
 @export var projectile_scene: PackedScene
-@export_range(0.0, 100.0) var hit_chance_percent := 70.0
-@export var damage := 100
+@export_range(0.0, 100.0) var hit_chance_percent := 50.0
+@export var damage := 50
 @export var launch_height := 0.8 
 @export var windup := 0.2  ## seconds in THROWING before the projectile is released
 @export var recovery := 0.2  ## seconds in THROWING after the release

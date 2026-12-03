@@ -1,4 +1,4 @@
-class_name FreeForAll
+class_name FreeForAllMode
 extends GameMode
 ## Every unit is its own team.
 ## Each tick every unit throws at the nearest unit then hops to a random empty cell.

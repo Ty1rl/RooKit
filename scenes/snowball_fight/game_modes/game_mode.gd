@@ -18,6 +18,13 @@ func act(_unit: Unit) -> void:
 	pass
 
 
+## Called every tick with the living units while the round is running.
+## By default every unit acts at once. Override for turn-based rules.
+func tick(alive: Array[Unit]) -> void:
+	for unit in alive:
+		act(unit)
+
+
 func is_round_over(alive: Array[Unit]) -> bool:
 	return _teams_of(alive).size() <= 1
 

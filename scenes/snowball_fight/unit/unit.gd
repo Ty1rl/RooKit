@@ -11,7 +11,7 @@ signal health_changed(current: int, maximum: int)
 signal died(killer_team: int)  ## NO_TEAM if the killer is unknown
 
 @export var max_health := 100
-@export var seconds_per_hex := 0.25
+@export var seconds_per_hex := 0.2
 @export var attack: RangedAttack
 
 var board: GameBoard
