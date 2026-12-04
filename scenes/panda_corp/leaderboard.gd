@@ -29,14 +29,32 @@ func _update() -> void:
 	var i: int = 0
 	for user in top_five:
 		leader_names.text += "[b]%s[/b]\n" % display_names[i]
-		leader_balances.text += "[b]%s[/b]\n" % str(jade_coin.get_user_balance(user))
+		leader_balances.text += "[b]%s[/b]\n" % jade_coin.get_user_balance(user).to_metric_symbol(true)
 		i += 1
 
 
-func _get_top(num: int, dict: Dictionary) -> Array:
-	var keys := dict.keys()
-	keys.sort_custom(func(a, b): return dict[a] > dict[b])
-	return keys.slice(0, num)
+func _get_top(num: int, dict: Dictionary) -> Array[String]:
+	var top: Array[String] = []
+	if num <= 0:
+		return top
+	
+	for user_id: String in dict:
+		var balance: BigNumber = dict[user_id]
+		
+		# List is full and this isn't better than the last place.
+		if top.size() == num and not balance.is_greater_than(dict[top[-1]]):
+			continue
+		
+		# Find the insert position, walk up from the bottom.
+		var i := top.size()
+		while i > 0 and balance.is_greater_than(dict[top[i - 1]]):
+			i -= 1
+		top.insert(i, user_id)
+		
+		if top.size() > num:
+			top.pop_back()
+	
+	return top
 
 
 func _get_display_name(user_id: String) -> String:

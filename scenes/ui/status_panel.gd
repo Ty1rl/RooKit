@@ -20,9 +20,9 @@ func _ready() -> void:
 	jade_coin_total_label.text = "Total: " + str(jade_coin.total)
 
 
-func _on_jade_coin_updated(gained: int, total: int) -> void:
-	jade_coin_gain_label.text = "Gained: " + str(gained)
-	jade_coin_total_label.text = "Total: " + str(total)
+func _on_jade_coin_updated(gained: BigNumber, total: BigNumber) -> void:
+	jade_coin_gain_label.text = "Gained: " + gained.to_metric_symbol(true)
+	jade_coin_total_label.text = "Total: " + total.to_metric_symbol(true)
 
 
 func _on_clock_in(_user_id: String, _username: String, _subscribed: bool, _count: String) -> void:

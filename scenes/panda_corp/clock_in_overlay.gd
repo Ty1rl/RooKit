@@ -1,6 +1,7 @@
 extends Node2D
 
 @export var punch_clock: PunchClock
+@export var jade_coin: JadeCoin
 
 @onready var path_queue: PathQueue = $PathQueue
 @onready var count_label: RichTextLabel = %CountLabel
@@ -19,8 +20,8 @@ func _ready() -> void:
 	slide_out()
 
 
-func _on_clock_in(_user_id: String, username: String, _subscribed: bool, count: String):
-	path_queue.enqueue(panda_scene, 0, {"username": username, "size": 0.5})
+func _on_clock_in(user_id: String, username: String, _subscribed: bool, count: String):
+	path_queue.enqueue(panda_scene, 0, {"username": username, "size": 0.5, "balance": jade_coin.get_user_balance(user_id)})
 	count_label.text = count
 
 
