@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://bqdtuu8fretua"]
 
 [ext_resource type="Script" uid="uid://d072sc6a0y543" path="res://scenes/snowball_fight/game_director.gd" id="1_2mjsj"]
+[ext_resource type="Texture2D" uid="uid://dw4ib4jh3l0hn" path="res://scenes/snowball_fight/assets/eXAMPLE_Board.png" id="1_dmdvh"]
 [ext_resource type="Script" uid="uid://ck0lh2s1rgevo" path="res://scenes/snowball_fight/camera_pivot.gd" id="1_gu0y4"]
 [ext_resource type="Script" uid="uid://cufmc6dowllu" path="res://scenes/snowball_fight/game_board.gd" id="2_qbym8"]
 [ext_resource type="Script" uid="uid://2wx7w4e64kk1" path="res://scenes/snowball_fight/grid_lines.gd" id="3_a7frf"]
@@ -9,11 +10,13 @@
 [ext_resource type="Script" uid="uid://bi5css40kvsg5" path="res://scenes/snowball_fight/hex_grid.gd" id="3_qw5qk"]
 
 [sub_resource type="Environment" id="Environment_207l3"]
+background_mode = 1
 background_color = Color(0.7529412, 0.92156863, 1, 1)
 
 [sub_resource type="Resource" id="Resource_gu0y4"]
 script = ExtResource("3_gu0y4")
 unit_scene = ExtResource("3_jdf3f")
+deploy_axis = 1
 rounds = 300
 metadata/_custom_type_script = "uid://dkh5yig0nm3f5"
 
@@ -39,12 +42,19 @@ _surfaces = [{
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1968944470]
 environment = SubResource("Environment_207l3")
 
+[node name="BoardSprite" type="Sprite3D" parent="." unique_id=1058601170]
+transform = Transform3D(0.8, 0, 0, 0, 1, 0, 0, 0, 1, -0.063570976, 0, -0.57491136)
+axis = 1
+transparent = false
+double_sided = false
+texture = ExtResource("1_dmdvh")
+
 [node name="CameraPivot" type="Node3D" parent="." unique_id=1459209916]
-transform = Transform3D(1, 0, 0, 0, 0.9396926, 0.34202012, 0, -0.34202012, 0.9396926, 0, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 0.819152, 0.5735764, 0, -0.5735764, 0.819152, 0, 0, 0)
 script = ExtResource("1_gu0y4")
 
 [node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=1966276796]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 15)
 fov = 70.0
 far = 30.0
 
@@ -55,11 +65,13 @@ mode = SubResource("Resource_gu0y4")
 seconds_per_tick = 0.2
 
 [node name="GameBoard" type="Node3D" parent="." unique_id=435378556]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
 script = ExtResource("2_qbym8")
 grid = SubResource("Resource_bhpqk")
 metadata/_custom_type_script = "uid://cufmc6dowllu"
 
 [node name="GridLines" type="MeshInstance3D" parent="GameBoard" unique_id=2077533429]
+visible = false
 material_override = SubResource("StandardMaterial3D_jdf3f")
 mesh = SubResource("ArrayMesh_gu0y4")
 script = ExtResource("3_a7frf")
