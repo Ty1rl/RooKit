@@ -1,5 +1,10 @@
 class_name JadeCoin
 extends Node
+## 1 coin for clocking in
+## 1 coin per hour while clocked in, +1 per 100 clocked in
+## 5 coins per gifted sub
+## 1 coin per 100 bits given
+## Subs 2x all values. 5 year Subs get 3x, 10 Year 4x, 15 Year 5x, etc. 
 
 signal updated(gained: int, total: int)
 
@@ -21,7 +26,6 @@ var gained: int = 0
 var total: int = 0
 
 var user_balances: Dictionary[String, int] = {} # Twitch ID -> coins
-var history := PackedVector2Array()
 
 
 func _notification(what: int) -> void:
@@ -40,22 +44,7 @@ func _ready() -> void:
 
 
 func get_user_balance(user_id: String) -> int:
-	return user_balances.get(user_id, 0.0)
-
-
-func is_subscribed(user_id: String) -> bool:
-	var broadcaster: TwitchUser = await TwitchService.instance.get_current_user()
-	
-	var opt := TwitchGetBroadcasterSubscriptions.Opt.new()
-	opt.user_id = [user_id]
-	
-	var response: TwitchGetBroadcasterSubscriptions.Response = await TwitchAPI.instance.get_broadcaster_subscriptions(opt, broadcaster.id)
-	
-	if response != null and not response.data.is_empty():
-		#var sub_info = response.data[0]
-		return true
-		
-	return false
+	return user_balances.get(user_id, 0)
 
 
 func _on_gift_subscription(data: Variant) -> void:
@@ -64,29 +53,39 @@ func _on_gift_subscription(data: Variant) -> void:
 		return
 	
 	var user_id: String = event.user_id
-	var subscribed: bool = await is_subscribed(user_id)
-	var balance = user_balances.get(user_id, 0.0)
+	var balance = user_balances.get(user_id, 0)
+	var multiplier := _get_multiplier(user_id)
 	
-	var gain := (5 * event.total) * (2 if subscribed else 1)
-	user_balances[user_id] = balance + gain
+	var gain := (5 * event.total)
+	user_balances[user_id] = balance + (gain * multiplier)
+	
+	gained += gain
+	total += gain
+	
+	updated.emit(gained, total)
 
 
 func _on_bits_used(data: Variant) -> void:
 	var event := data as TwitchESChannelBitsUse.Event
 	
 	var user_id: String = event.user_id
-	var subscribed: bool = await is_subscribed(user_id)
-	var balance = user_balances.get(user_id, 0.0)
+	var balance = user_balances.get(user_id, 0)
+	var multiplier := _get_multiplier(user_id)
 	
 	@warning_ignore("integer_division")
-	var gain := (1 * ((event.bits / 100) % 10)) * (2 if subscribed else 1) # 1 per 100 bits
-	user_balances[user_id] = balance + gain
-	print(str(event.bits) + " " + str(gain))
+	var gain := event.bits / 100  # 1 per 100 bits
+	user_balances[user_id] = balance + (gain * multiplier)
+	
+	gained += gain
+	total += gain
+	
+	updated.emit(gained, total)
 
 
-func _on_clock_in(user_id: String, _username: String, subscribed: bool, _count: String) -> void:
-	var balance = user_balances.get(user_id, 0.0) 
-	user_balances[user_id] = balance + (step * 2 if subscribed else step)
+func _on_clock_in(user_id: String, _username: String, _subscribed: bool, _count: String) -> void:
+	var balance = user_balances.get(user_id, 0)
+	var multiplier := _get_multiplier(user_id)
+	user_balances[user_id] = balance + (step * multiplier)
 	
 	gained += step
 	total += step
@@ -102,22 +101,27 @@ func _poll_loop() -> void:
 
 func _update() -> void:
 	@warning_ignore("integer_division")
-	var tick_gain := step + ((punch_clock.count / 100) % 10) # +1 per 100 clocked in
+	var tick_gain := step + punch_clock.count / 100 # +1 per 100 clocked in
 	
 	gained += tick_gain
 	total += tick_gain
 	
 	for user_id in punch_clock.users_clocked_in:
-		var subscribed = punch_clock.users_clocked_in.get(user_id)
-		var balance = user_balances.get(user_id, 0.0)
-		user_balances[user_id] = balance + (tick_gain * 2 if subscribed else tick_gain)
-	
-	history.append(Vector2(Time.get_ticks_msec(), total))
-	if history.size() > MAX_HISTORY:
-		history.remove_at(0)
+		var balance = user_balances.get(user_id, 0)
+		var multiplier := _get_multiplier(user_id)
+		user_balances[user_id] = balance + (tick_gain * multiplier)
 	
 	updated.emit(gained, total)
 	_save()
+
+
+## Non-sub 1x, sub 2x, 5yr 3x, 10yr 4x, 15yr 5x...
+func _get_multiplier(user_id: String) -> int:
+	var months: int = punch_clock.users_clocked_in.get(user_id, -1)
+	if months < 0:
+		return 1
+	@warning_ignore("integer_division")
+	return 2 + months / 60
 
 
 func _save() -> void:
