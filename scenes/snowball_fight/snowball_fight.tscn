@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://bqdtuu8fretua"]
 
 [ext_resource type="Script" uid="uid://d072sc6a0y543" path="res://scenes/snowball_fight/game_director.gd" id="1_2mjsj"]
-[ext_resource type="Texture2D" uid="uid://bsysqye7j828q" path="res://scenes/snowball_fight/assets/example.png" id="1_bnvbf"]
+[ext_resource type="Script" uid="uid://ck0lh2s1rgevo" path="res://scenes/snowball_fight/camera_pivot.gd" id="1_gu0y4"]
 [ext_resource type="Script" uid="uid://cufmc6dowllu" path="res://scenes/snowball_fight/game_board.gd" id="2_qbym8"]
 [ext_resource type="Script" uid="uid://2wx7w4e64kk1" path="res://scenes/snowball_fight/grid_lines.gd" id="3_a7frf"]
 [ext_resource type="Script" uid="uid://dkh5yig0nm3f5" path="res://scenes/snowball_fight/game_modes/teams_mode.gd" id="3_gu0y4"]
@@ -39,22 +39,20 @@ _surfaces = [{
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1968944470]
 environment = SubResource("Environment_207l3")
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1966276796]
-transform = Transform3D(0.9999999, 0, 0, 0, 0.7660443, 0.6427875, 0, -0.6427875, 0.7660444, 0, 6.5, 9.5)
+[node name="CameraPivot" type="Node3D" parent="." unique_id=1459209916]
+transform = Transform3D(1, 0, 0, 0, 0.9396926, 0.34202012, 0, -0.34202012, 0.9396926, 0, 0, 0)
+script = ExtResource("1_gu0y4")
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=1966276796]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 10)
 fov = 70.0
 far = 30.0
-
-[node name="ExampleSprite" type="Sprite3D" parent="." unique_id=1757696345]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 0.9999999, 0, -1, -4.3711385e-08, 0, 0, 0)
-visible = false
-texture = ExtResource("1_bnvbf")
 
 [node name="GameDirector" type="Node" parent="." unique_id=2023197458 node_paths=PackedStringArray("board")]
 script = ExtResource("1_2mjsj")
 board = NodePath("../GameBoard")
 mode = SubResource("Resource_gu0y4")
 seconds_per_tick = 0.2
-play_speed = 1.3
 
 [node name="GameBoard" type="Node3D" parent="." unique_id=435378556]
 script = ExtResource("2_qbym8")

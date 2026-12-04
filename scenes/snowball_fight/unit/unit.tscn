@@ -24,7 +24,7 @@ melee = NodePath("MeleeAttack")
 [node name="Sprite" type="AnimatedSprite3D" parent="." unique_id=1115531]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
-billboard = 1
+billboard = 2
 double_sided = false
 sprite_frames = ExtResource("2_kaewt")
 animation = &"walk"
@@ -106,6 +106,7 @@ size_flags_horizontal = 4
 size_flags_vertical = 8
 step = 0.1
 value = 100.0
+show_percentage = false
 
 [connection signal="health_changed" from="." to="OverheadUI" method="_on_unit_health_changed"]
 [connection signal="state_changed" from="." to="OverheadUI" method="_on_unit_state_changed"]
