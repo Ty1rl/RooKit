@@ -6,6 +6,8 @@ extends ItemList
 @export var punch_clock: PunchClock
 @export var jade_coin: JadeCoin
 
+@onready var sub_viewport: SubViewport = %SpectatorSubViewport
+
 @onready var dependencies := {
 	&"twitch_chat": twitch_chat,
 	&"punch_clock": punch_clock,
@@ -48,6 +50,12 @@ func _on_item_selected(index: int) -> void:
 
 
 func _switch_to(scene_name: StringName) -> void:
+	#TODO Not this
+	if scene_name == &"Snowball Fight" or scene_name == &"Clock-in":
+		sub_viewport.transparent_bg = false
+	else:
+		sub_viewport.transparent_bg = true
+	
 	if active_scene:
 		active_scene.queue_free()
 	

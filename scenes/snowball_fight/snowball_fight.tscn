@@ -9,9 +9,20 @@
 [ext_resource type="PackedScene" uid="uid://b4261qhujyn3j" path="res://scenes/snowball_fight/unit/unit.tscn" id="3_jdf3f"]
 [ext_resource type="Script" uid="uid://bi5css40kvsg5" path="res://scenes/snowball_fight/hex_grid.gd" id="3_qw5qk"]
 
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4lpiw"]
+sky_top_color = Color(0.1764706, 0.22352941, 0.30980393, 1)
+sky_horizon_color = Color(0.27058825, 0.20784314, 0.27058825, 1)
+ground_bottom_color = Color(0.3372549, 0.17254902, 0.24313726, 1)
+ground_horizon_color = Color(0.27058825, 0.20784314, 0.27058825, 1)
+ground_curve = 0.5
+
+[sub_resource type="Sky" id="Sky_5rcyv"]
+sky_material = SubResource("ProceduralSkyMaterial_4lpiw")
+
 [sub_resource type="Environment" id="Environment_207l3"]
-background_mode = 1
+background_mode = 2
 background_color = Color(0.7529412, 0.92156863, 1, 1)
+sky = SubResource("Sky_5rcyv")
 
 [sub_resource type="Resource" id="Resource_gu0y4"]
 script = ExtResource("3_gu0y4")

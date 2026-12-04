@@ -150,6 +150,7 @@ offset_right = 1920.0
 offset_bottom = 1080.0
 
 [node name="SpectatorSubViewport" type="SubViewport" parent="Controls/HBoxContainer/CenterVBox/PreviewMargin/PreviewFrame/PreviewViewportContainer" unique_id=1629419129]
+unique_name_in_owner = true
 transparent_bg = true
 handle_input_locally = false
 physics_object_picking = true
