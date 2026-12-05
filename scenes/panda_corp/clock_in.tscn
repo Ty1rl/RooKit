@@ -46,56 +46,14 @@ script = ExtResource("1_fgdc2")
 position = Vector2(960, 540)
 texture = ExtResource("2_m4cbt")
 
-[node name="Leaderboard" type="Control" parent="." unique_id=1860870091]
-unique_name_in_owner = true
-layout_mode = 3
-anchors_preset = 0
-offset_left = 191.0
-offset_top = 53.0
-offset_right = 482.0
-offset_bottom = 279.0
-script = ExtResource("3_ag6eu")
-update_rate = 1
-
-[node name="HBoxContainer" type="HBoxContainer" parent="Leaderboard" unique_id=689870473]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-alignment = 1
-
-[node name="LeaderNames" type="RichTextLabel" parent="Leaderboard/HBoxContainer" unique_id=967399097]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_constants/outline_size = 8
-theme_override_font_sizes/bold_font_size = 22
-bbcode_enabled = true
-text = "[b]Test Name[/b]"
-scroll_active = false
-horizontal_alignment = 2
-
-[node name="LeaderBalances" type="RichTextLabel" parent="Leaderboard/HBoxContainer" unique_id=473670634]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_colors/default_color = Color(0, 1, 0, 1)
-theme_override_constants/outline_size = 8
-theme_override_font_sizes/bold_font_size = 22
-bbcode_enabled = true
-text = "[b]999[/b]"
-scroll_active = false
-
 [node name="Graphs" type="Control" parent="." unique_id=523241578]
 unique_name_in_owner = true
 layout_mode = 3
 anchors_preset = 0
-offset_left = 604.0
-offset_top = 84.0
-offset_right = 1104.0
-offset_bottom = 279.0
+offset_left = 596.0
+offset_top = 76.0
+offset_right = 1112.0
+offset_bottom = 287.0
 script = ExtResource("14_knniy")
 
 [node name="VeiwerLineGraph" type="Control" parent="Graphs" unique_id=2033343092]
@@ -106,6 +64,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("14_kh0sq")
+line_color = Color(1, 0, 0, 0.49803922)
 window = 60
 fill = true
 metadata/_custom_type_script = "uid://vm3l11yof68m"
@@ -118,7 +77,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("14_kh0sq")
-line_color = Color(0, 1, 0, 1)
+line_color = Color(0, 1, 0, 0.49803922)
 window = 60
 fill = true
 metadata/_custom_type_script = "uid://vm3l11yof68m"
@@ -131,7 +90,7 @@ offset_bottom = 32.0
 grow_horizontal = 2
 
 [node name="TextureRect" type="TextureRect" parent="Graphs/HBoxContainer" unique_id=1184544952]
-custom_minimum_size = Vector2(52, 52)
+custom_minimum_size = Vector2(28, 28)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
@@ -149,7 +108,7 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_colors/default_color = Color(0, 1, 0, 1)
 theme_override_constants/outline_size = 8
-theme_override_font_sizes/bold_font_size = 32
+theme_override_font_sizes/bold_font_size = 24
 bbcode_enabled = true
 fit_content = true
 scroll_active = false
@@ -161,10 +120,54 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_colors/default_color = Color(0, 1, 0, 1)
 theme_override_constants/outline_size = 8
+theme_override_font_sizes/bold_font_size = 20
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+
+[node name="Leaderboard" type="Control" parent="." unique_id=1860870091]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+offset_left = 600.0
+offset_top = 76.0
+offset_right = 1108.0
+offset_bottom = 283.0
+script = ExtResource("3_ag6eu")
+update_rate = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Leaderboard" unique_id=689870473]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="LeaderNames" type="RichTextLabel" parent="Leaderboard/HBoxContainer" unique_id=967399097]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_constants/outline_size = 8
 theme_override_font_sizes/bold_font_size = 24
 bbcode_enabled = true
 fit_content = true
 scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 2
+
+[node name="LeaderBalances" type="RichTextLabel" parent="Leaderboard/HBoxContainer" unique_id=473670634]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/default_color = Color(0, 1, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/bold_font_size = 24
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
 
 [node name="Background" type="AnimatedSprite2D" parent="." unique_id=1200349466]
 position = Vector2(960, 540)
