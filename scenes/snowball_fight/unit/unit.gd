@@ -1,25 +1,32 @@
 class_name Unit
 extends Node3D
-## Must be a direct child of a GameBoard. Behavior lives in sibling components.
 
 const NO_TEAM := -1
 
-enum State {IDLE, MOVING, THROWING, MELEEING, DEAD}
+enum State {IDLE, MOVING, ATTACKING, DEAD}
+
+const ANIMATIONS: Dictionary[State, StringName] = {
+	State.IDLE: &"idle",
+	State.MOVING: &"walk",
+	State.ATTACKING: &"swipe",
+}
 
 signal state_changed(from: State, to: State)
 signal health_changed(current: int, maximum: int)
+signal attack_started(hit_chance: float) # emited by units attack children
 signal died(killer_team: int)  ## NO_TEAM if the killer is unknown
 
 @export var max_health := 100
 @export var seconds_per_hex := 0.2
-@export var attack: RangedAttack
-@export var melee: MeleeAttack  ## Optional.
 
 @onready var sprite: AnimatedSprite3D = %Sprite
+@onready var health := max_health
 
 var board: GameBoard
-var team := NO_TEAM  ## Assigned by GameMode.
-var hex: Vector2i  ## Current cell or the reserved destination while MOVING. Written by GameBoard.
+var team := NO_TEAM
+var username := ""
+var hex: Vector2i  ## Current cell or the reserved destination while MOVING
+var attacks: Array[Attack]
 
 var state := State.IDLE:
 	set(value):
@@ -27,17 +34,18 @@ var state := State.IDLE:
 			return
 		var previous := state
 		state = value
+		if ANIMATIONS.has(value):
+			sprite.play(ANIMATIONS[value])
 		state_changed.emit(previous, value)
 
-@onready var health := max_health
 
-
-func _enter_tree() -> void:
-	board = get_parent()
+func _ready() -> void:
+	attacks.assign(find_children("*", "Attack", false, false))
+	sprite.flip_h = team % 2 == 1
 
 
 func is_standing() -> bool:
-	return state == State.IDLE or state == State.THROWING or state == State.MELEEING
+	return state == State.IDLE or state == State.ATTACKING
 
 
 func can_act() -> bool:
@@ -46,7 +54,6 @@ func can_act() -> bool:
 
 func rest() -> void:
 	state = State.IDLE
-	sprite.play("idle")
 
 
 ## Returns false if the unit is busy or the cell is taken.
@@ -59,12 +66,9 @@ func move_to(cell: Vector2i) -> bool:
 		return false
 	
 	state = State.MOVING
-	sprite.play("walk")
-	
 	var tween := create_tween()
 	tween.tween_property(self, "position", board.grid.hex_to_local(cell), board.grid.distance(from_cell, cell) * seconds_per_hex)
 	tween.tween_callback(rest)
-	
 	return true
 
 

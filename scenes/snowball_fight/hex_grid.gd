@@ -46,3 +46,32 @@ func neighbors(hex: Vector2i) -> Array[Vector2i]:
 func distance(a: Vector2i, b: Vector2i) -> int:
 	var d := a - b
 	return (absi(d.x) + absi(d.y) + absi(d.x + d.y)) >> 1
+
+
+## Every valid cell within `radius` steps of `center`, including the center.
+func within(center: Vector2i, radius: int) -> Array[Vector2i]:
+	var result: Array[Vector2i] = []
+	for q in range(-radius, radius + 1):
+		for r in range(maxi(-radius, -q - radius), mini(radius, -q + radius) + 1):
+			var hex := center + Vector2i(q, r)
+			if is_valid(hex):
+				result.append(hex)
+	return result
+
+
+## The cell nearest to `to`. Ties are broken randomly. `cells` must not be empty.
+func closest(cells: Array[Vector2i], to: Vector2i) -> Vector2i:
+	var best := cells[0]
+	var best_distance := 1 << 30
+	var ties := 0
+	for cell in cells:
+		var d := distance(cell, to)
+		if d < best_distance:
+			best = cell
+			best_distance = d
+			ties = 1
+		elif d == best_distance:
+			ties += 1
+			if randi() % ties == 0:
+				best = cell
+	return best

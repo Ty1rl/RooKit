@@ -1,28 +1,24 @@
 @abstract
 class_name GameMode
 extends Resource
-## Base class for match behavior. Extend it and override spawn_units() and act().
+## Base class for match behavior. Extend it and override spawn_units() and tick().
 
 @export var rounds := 3
 @export var points_per_kill := 1
 @export var points_per_round_win := 10
 
 
-## Create the round's units. Use board.add_child, board.add_unit, set Unit.team and return them.
-func spawn_units(_board: GameBoard) -> Array[Unit]:
-	return []
+## Create the round's units with GameBoard.spawn_unit() and return them.
+@abstract func spawn_units(board: GameBoard) -> Array[Unit]
 
 
-## Called every tick for each living unit. This is the behavior all units follow.
-func act(_unit: Unit) -> void:
-	pass
+## Called every director tick with the living units while the round is running.
+@abstract func tick(alive: Array[Unit]) -> void
 
 
-## Called every tick with the living units while the round is running.
-## By default every unit acts at once. Override for turn-based rules.
-func tick(alive: Array[Unit]) -> void:
-	for unit in alive:
-		act(unit)
+## Return false to hold the next round, e.g. while waiting for players.
+func can_start_round(_force := false) -> bool:
+	return true
 
 
 func is_round_over(alive: Array[Unit]) -> bool:

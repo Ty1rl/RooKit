@@ -1,6 +1,6 @@
 class_name GameBoard
 extends Node3D
-## Owns the grid layout and tracks which Unit occupies each cell.
+## Owns the grid layout, creates units and tracks which Unit occupies each cell.
 
 ## occupant is null for an empty cell.
 signal cell_hit(hex: Vector2i, occupant: Unit)
@@ -16,26 +16,22 @@ func is_empty(hex: Vector2i) -> bool:
 	return grid.is_valid(hex) and not _occupants.has(hex)
 
 
-func empty_hexes() -> Array[Vector2i]:
-	var result: Array[Vector2i] = []
-	for hex in grid.all_hexes():
-		if not _occupants.has(hex):
-			result.append(hex)
-	
-	return result
-
-
-## Registers a unit on an empty cell. The cell is freed automatically when the unit leaves the tree.
-func add_unit(unit: Unit, hex: Vector2i) -> bool:
+## Instantiates a unit on an empty cell, or returns null if the cell is taken.
+## The cell is freed automatically when the unit leaves the tree.
+func spawn_unit(scene: PackedScene, hex: Vector2i, team: int, username: String) -> Unit:
 	if not is_empty(hex):
-		return false
+		return null
 	
-	_occupants[hex] = unit
+	var unit: Unit = scene.instantiate()
+	unit.board = self
+	unit.team = team
+	unit.username = username
 	unit.hex = hex
 	unit.position = grid.hex_to_local(hex)
 	unit.tree_exiting.connect(_on_unit_exiting.bind(unit), CONNECT_ONE_SHOT)
-	
-	return true
+	_occupants[hex] = unit
+	add_child(unit)
+	return unit
 
 
 ## Frees the unit's current cell and reserves a new one. The unit animates itself.
@@ -49,11 +45,12 @@ func move_unit(unit: Unit, hex: Vector2i) -> bool:
 	return true
 
 
-## Units that are alive.
+## Units that are alive, in spawn order.
 func units() -> Array[Unit]:
 	var result: Array[Unit] = []
-	for unit: Unit in _occupants.values():
-		if unit.state != Unit.State.DEAD:
+	for child in get_children():
+		var unit := child as Unit
+		if unit and unit.state != Unit.State.DEAD:
 			result.append(unit)
 	
 	return result
@@ -66,25 +63,14 @@ func clear() -> void:
 			child.free()
 
 
-## Nearest other standing unit by hex distance. Null if no other units. Ties are broken randomly.
+## Nearest other standing unit by hex distance. Null if there are none. Ties are broken randomly.
 func nearest_unit(to: Unit, enemies_only := false) -> Unit:
-	var candidates := _occupants.values()
-	candidates.shuffle()
+	var cells: Array[Vector2i] = []
+	for unit: Unit in _occupants.values():
+		if unit != to and unit.is_standing() and not (enemies_only and unit.team == to.team):
+			cells.append(unit.hex)
 	
-	var nearest: Unit
-	var best := INF
-	
-	for unit: Unit in candidates:
-		if unit == to or not unit.is_standing():
-			continue
-		if enemies_only and unit.team == to.team:
-			continue
-		var d := grid.distance(to.hex, unit.hex)
-		if d < best:
-			nearest = unit
-			best = d
-	
-	return nearest
+	return _occupants[grid.closest(cells, to.hex)] if not cells.is_empty() else null
 
 
 ## Nearest standing unit on a different team. Null if there are none.
@@ -96,9 +82,7 @@ func nearest_enemy(to: Unit) -> Unit:
 ## A unit still travelling to the cell has reserved it but is not hit.
 func hit_cell(hex: Vector2i, damage: int, attacker_team := Unit.NO_TEAM) -> void:
 	var occupant: Unit = _occupants.get(hex)
-	if occupant and not occupant.is_standing():
-		occupant = null
-	if occupant and not friendly_fire and occupant.team == attacker_team:
+	if occupant and (not occupant.is_standing() or (not friendly_fire and occupant.team == attacker_team)):
 		occupant = null  # lands harmlessly, reported as an empty cell
 	if occupant:
 		occupant.take_damage(damage, attacker_team)

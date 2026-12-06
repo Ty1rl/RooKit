@@ -1,6 +1,6 @@
 class_name GameDirector
 extends Node
-## Runs matchs on a GameBoard. The GameMode supplies the rules.
+## Runs matches on a GameBoard. The GameMode supplies the rules.
 
 signal round_started(round_number: int)
 signal round_ended(winner_team: int)  ## Unit.NO_TEAM for a draw
@@ -12,7 +12,7 @@ signal scores_changed
 @export var autostart := true
 @export var seconds_per_tick := 1.0
 @export var seconds_between_rounds := 1.0
-## Scales everything. tweens, timers, physic, etc.
+## Scales everything: tweens, timers, physics, etc.
 @export_range(0.1, 8.0, 0.1) var play_speed := 1.0:
 	set(value):
 		play_speed = value
@@ -21,6 +21,7 @@ signal scores_changed
 var round_number := 0
 var scores: Dictionary[int, int] = {}  ## team -> points
 
+var _waiting := false
 var _tick_timer: Timer
 var _break_timer: Timer
 
@@ -44,14 +45,19 @@ func start() -> void:
 	_next_round()
 
 
+## Starts the next round even if the mode's lobby rules aren't met. Only works while waiting.
+func force_round() -> void:
+	if _waiting:
+		_break_timer.stop()
+		_next_round(true)
+
+
 ## Stops the match and clears the board.
 func stop() -> void:
 	_tick_timer.stop()
 	_break_timer.stop()
+	_waiting = false
 	board.clear()
-
-func pause() -> void:
-	get_tree().paused = true
 
 
 ## Teams ordered by score, best first.
@@ -62,11 +68,17 @@ func leaderboard() -> Array[int]:
 	return teams
 
 
-func _next_round() -> void:
+func _next_round(force := false) -> void:
+	if not mode.can_start_round(force):
+		_waiting = true
+		_break_timer.start(seconds_between_rounds)
+		return
+	
+	_waiting = false
 	board.clear()
 	round_number += 1
 	for unit in mode.spawn_units(board):
-		scores[unit.team] = scores.get(unit.team, 0)
+		scores.get_or_add(unit.team, 0)
 		unit.died.connect(_on_unit_died.bind(unit))
 	scores_changed.emit()
 	round_started.emit(round_number)
