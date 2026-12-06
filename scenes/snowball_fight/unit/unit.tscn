@@ -15,10 +15,8 @@ metadata/_snap_enabled = true
 [sub_resource type="ViewportTexture" id="ViewportTexture_guvh1"]
 viewport_path = NodePath("OverheadUI/SubViewport")
 
-[node name="Unit" type="Node3D" unique_id=1645313987 node_paths=PackedStringArray("attack", "melee")]
+[node name="Unit" type="Node3D" unique_id=1645313987]
 script = ExtResource("1_3l7xi")
-attack = NodePath("RangedAttack")
-melee = NodePath("")
 
 [node name="Sprite" type="AnimatedSprite3D" parent="." unique_id=1115531]
 unique_name_in_owner = true
@@ -101,7 +99,7 @@ vertical_alignment = 2
 
 [node name="HealthBar" type="ProgressBar" parent="OverheadUI/SubViewport/Control/VBoxContainer" unique_id=265446871]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(100, 0)
+custom_minimum_size = Vector2(100, 10)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 8

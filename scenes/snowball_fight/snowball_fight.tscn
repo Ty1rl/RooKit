@@ -32,7 +32,8 @@ ambient_light_color = Color(1, 1, 1, 1)
 script = ExtResource("3_gu0y4")
 unit_scene = ExtResource("3_jdf3f")
 friendly_fire = true
-rounds = 999
+first_turn = 2
+rounds = 100
 metadata/_custom_type_script = "uid://dkh5yig0nm3f5"
 
 [sub_resource type="Resource" id="Resource_bhpqk"]
@@ -87,6 +88,7 @@ script = ExtResource("1_2mjsj")
 board = NodePath("../GameBoard")
 mode = SubResource("Resource_gu0y4")
 seconds_per_tick = 0.2
+play_speed = 8.0
 metadata/_custom_type_script = "uid://d072sc6a0y543"
 
 [node name="GameBoard" type="Node3D" parent="." unique_id=435378556]
@@ -103,16 +105,129 @@ metadata/_custom_type_script = "uid://2wx7w4e64kk1"
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1713178718]
 
-[node name="Control" type="Control" parent="HUD" unique_id=904708774]
-layout_mode = 3
-anchors_preset = 0
-
-[node name="StartButton" type="Button" parent="HUD/Control" unique_id=1148248882]
-layout_mode = 0
-offset_right = 8.0
-offset_bottom = 8.0
+[node name="StartButton" type="Button" parent="HUD" unique_id=1148248882]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -31.0
+offset_right = 93.0
+grow_vertical = 0
 text = "Force Start"
+
+[node name="PanelContainer" type="PanelContainer" parent="HUD" unique_id=1394724695]
+custom_minimum_size = Vector2(200, 400)
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 220.0
+offset_bottom = 420.0
+
+[node name="MarginContainer" type="MarginContainer" parent="HUD/PanelContainer" unique_id=1475423903]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/PanelContainer/MarginContainer" unique_id=132274460]
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="HUD/PanelContainer/MarginContainer/VBoxContainer" unique_id=603843247]
+layout_mode = 2
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/bold_font_size = 22
+bbcode_enabled = true
+text = "[b]!blue[/b]"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="HUD/PanelContainer/MarginContainer/VBoxContainer" unique_id=1565223800]
+layout_mode = 2
+
+[node name="BluePendingLabel" type="RichTextLabel" parent="HUD/PanelContainer/MarginContainer/VBoxContainer" unique_id=1668484110]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/bold_font_size = 22
+bbcode_enabled = true
+scroll_active = false
+
+[node name="PanelContainer2" type="PanelContainer" parent="HUD" unique_id=764409445]
+custom_minimum_size = Vector2(200, 400)
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -220.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = 420.0
+grow_horizontal = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="HUD/PanelContainer2" unique_id=164571489]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/PanelContainer2/MarginContainer" unique_id=878974367]
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="HUD/PanelContainer2/MarginContainer/VBoxContainer" unique_id=517598090]
+layout_mode = 2
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/bold_font_size = 22
+bbcode_enabled = true
+text = "[b]!red[/b]"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="HUD/PanelContainer2/MarginContainer/VBoxContainer" unique_id=224356793]
+layout_mode = 2
+
+[node name="RedPendingLabel" type="RichTextLabel" parent="HUD/PanelContainer2/MarginContainer/VBoxContainer" unique_id=1317469464]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/bold_font_size = 22
+bbcode_enabled = true
+scroll_active = false
+horizontal_alignment = 2
+
+[node name="PanelContainer3" type="PanelContainer" parent="HUD" unique_id=30716519]
+custom_minimum_size = Vector2(200, 100)
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -100.0
+offset_top = 20.0
+offset_right = 100.0
+offset_bottom = 120.0
+grow_horizontal = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="HUD/PanelContainer3" unique_id=239210293]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="ScoreLabel" type="RichTextLabel" parent="HUD/PanelContainer3/MarginContainer" unique_id=1497371733]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/bold_font_size = 32
+bbcode_enabled = true
+text = "[b]0 - 0[/b]"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 2
 
 [connection signal="command_received" from="RedTeamCommand" to="." method="_on_red_team_command_received"]
 [connection signal="command_received" from="BlueTeamCommand" to="." method="_on_blue_team_command_received"]
-[connection signal="pressed" from="HUD/Control/StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="round_ended" from="GameDirector" to="." method="_on_game_director_round_ended"]
+[connection signal="round_started" from="GameDirector" to="." method="_on_game_director_round_started"]
+[connection signal="pressed" from="HUD/StartButton" to="." method="_on_start_button_pressed"]

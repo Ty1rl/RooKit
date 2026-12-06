@@ -3,7 +3,14 @@ extends Node3D
 @export var director: GameDirector
 @export var fill_with_bots := false
 
+@onready var _red_pending_label: RichTextLabel = %RedPendingLabel
+@onready var _blue_pending_label: RichTextLabel = %BluePendingLabel
+@onready var score_label: RichTextLabel = %ScoreLabel
+
 @onready var _mode := director.mode as TeamsMode
+
+var _red_wins: int = 0
+var _blue_wins: int = 0
 
 
 func _ready() -> void:
@@ -14,17 +21,51 @@ func _ready() -> void:
 
 func _on_red_team_command_received(from_username: String, info: TwitchCommandInfo, args: PackedStringArray) -> void:
 	_mode.join(TeamsMode.RED, from_username, info.user_id, args)
+	_update_pending()
 
 
 func _on_blue_team_command_received(from_username: String, info: TwitchCommandInfo, args: PackedStringArray) -> void:
 	_mode.join(TeamsMode.BLUE, from_username, info.user_id, args)
+	_update_pending()
 
 
 func _on_start_button_pressed() -> void:
 	director.force_round()
 
 
+func _on_game_director_round_started(_round_number: int) -> void:
+	_update_pending()
+
+
+func _on_game_director_round_ended(winner_team: int) -> void:
+	match winner_team:
+		TeamsMode.RED: _red_wins += 1
+		TeamsMode.BLUE: _blue_wins += 1
+	
+	score_label.text = "[b]%d - %d[/b]" % [_blue_wins, _red_wins]
+	
+	if _red_wins < _blue_wins:
+		_mode.first_turn = TeamsMode.FirstTurn.FIXED
+		_mode.first_team = TeamsMode.RED
+	else:
+		_mode.first_turn = TeamsMode.FirstTurn.FIXED
+		_mode.first_team = TeamsMode.BLUE
+
+
+func _update_pending() -> void:
+	var red_pending = _mode._lobby[TeamsMode.RED]
+	var blue_pending = _mode._lobby[TeamsMode.BLUE]
+	
+	_red_pending_label.text = ""
+	for request in red_pending:
+		_red_pending_label.text += "[b]%s[/b]\n" % request
+	
+	_blue_pending_label.text = ""
+	for request in blue_pending:
+		_blue_pending_label.text += "[b]%s[/b]\n" % request
+
+
 func _fill_bots() -> void:
-	for i in _mode.units_per_team:
+	for i in _mode.units_per_team * 2:
 		_mode.join(TeamsMode.RED, "red_%d" % i, "red_%d" % i)
 		_mode.join(TeamsMode.BLUE, "blue_%d" % i, "blue_%d" % i)
