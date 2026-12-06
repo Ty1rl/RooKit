@@ -26,6 +26,9 @@ double_sided = false
 sprite_frames = ExtResource("2_kaewt")
 animation = &"walk"
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=433581919]
+volume_db = -2.0
+
 [node name="MeleeAttack" type="Node" parent="." unique_id=820593621]
 script = ExtResource("3_pmc8d")
 damage = 100

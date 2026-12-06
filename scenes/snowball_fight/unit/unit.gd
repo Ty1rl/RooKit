@@ -11,6 +11,12 @@ const ANIMATIONS: Dictionary[State, StringName] = {
 	State.ATTACKING: &"swipe",
 }
 
+const SOUNDS: Dictionary[StringName, AudioStream] = {
+	&"hit": preload("res://scenes/snowball_fight/assets/audio/hit.wav"),
+	&"miss": preload("res://scenes/snowball_fight/assets/audio/miss.wav"),
+	&"step": preload("res://scenes/snowball_fight/assets/audio/step.wav")
+}
+
 signal state_changed(from: State, to: State)
 signal health_changed(current: int, maximum: int)
 signal attack_started(hit_chance: float) # emited by units attack children
@@ -20,6 +26,7 @@ signal died(killer_team: int)  ## NO_TEAM if the killer is unknown
 @export var seconds_per_hex := 0.2
 
 @onready var sprite: AnimatedSprite3D = %Sprite
+@onready var audio: AudioStreamPlayer = $AudioStreamPlayer
 @onready var health := max_health
 
 var board: GameBoard
@@ -65,6 +72,8 @@ func move_to(cell: Vector2i) -> bool:
 	if not board.move_unit(self, cell):
 		return false
 	
+	_play_sound(&'step')
+	
 	state = State.MOVING
 	var tween := create_tween()
 	tween.tween_property(self, "position", board.grid.hex_to_local(cell), board.grid.distance(from_cell, cell) * seconds_per_hex)
@@ -79,7 +88,45 @@ func take_damage(amount: int, attacker_team := NO_TEAM) -> void:
 	health = maxi(health - amount, 0)
 	health_changed.emit(health, max_health)
 	
+	_play_sound(&'hit')
+	_hit_flash()
+	_hit_shake()
+	
 	if health == 0:
 		state = State.DEAD
 		died.emit(attacker_team)
+		await audio.finished
 		queue_free()  # swap for a death animation + queue_free later
+
+
+func _play_sound(sound: StringName) -> void:
+	if sound == &'step':
+		audio.volume_db = -8.0
+	else:
+		audio.volume_db = 0.0
+	
+	audio.pitch_scale = randf_range(0.5, 1.5)
+	audio.stream = SOUNDS.get(sound)
+	audio.play()
+
+
+func _hit_flash(flash_color: Color = Color(2.0, 0.4, 0.4, 1.0), duration: float = 0.15) -> void:
+	var tween := create_tween()
+	tween.tween_property(sprite, "modulate", Color.WHITE, duration).from(flash_color)
+
+
+func _hit_shake(intensity: float = 0.5, duration: float = 0.2, steps: int = 6) -> void:
+	var tween = create_tween()
+	var step_time: float = duration / max(steps, 1)
+	var base_position: Vector3 = sprite.position
+	
+	for i in range(steps):
+		var decay: float = 1.0 - (float(i) / float(steps))
+		var offset_3d := Vector3(
+				randf_range(-intensity, intensity),
+				randf_range(-intensity, intensity),
+				randf_range(-intensity, intensity)
+			) * decay
+		tween.tween_property(sprite, "position", base_position + offset_3d, step_time)
+	
+	tween.tween_property(sprite, "position", base_position, step_time)

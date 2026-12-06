@@ -7,6 +7,8 @@ signal cell_hit(hex: Vector2i, occupant: Unit)
 
 @export var grid := HexGrid.new()
 
+@onready var audio: AudioStreamPlayer = $AudioStreamPlayer
+
 var friendly_fire := true
 
 var _occupants: Dictionary[Vector2i, Unit] = {}
@@ -82,10 +84,16 @@ func nearest_enemy(to: Unit) -> Unit:
 ## A unit still travelling to the cell has reserved it but is not hit.
 func hit_cell(hex: Vector2i, damage: int, attacker_team := Unit.NO_TEAM) -> void:
 	var occupant: Unit = _occupants.get(hex)
+	
 	if occupant and (not occupant.is_standing() or (not friendly_fire and occupant.team == attacker_team)):
 		occupant = null  # lands harmlessly, reported as an empty cell
 	if occupant:
 		occupant.take_damage(damage, attacker_team)
+	
+	if occupant == null:
+		audio.pitch_scale = randf_range(0.5, 1.5)
+		audio.play()
+		
 	cell_hit.emit(hex, occupant)
 
 

@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://dkh5yig0nm3f5" path="res://scenes/snowball_fight/game_modes/teams_mode.gd" id="3_gu0y4"]
 [ext_resource type="PackedScene" uid="uid://b4261qhujyn3j" path="res://scenes/snowball_fight/unit/unit.tscn" id="3_jdf3f"]
 [ext_resource type="Script" uid="uid://bi5css40kvsg5" path="res://scenes/snowball_fight/hex_grid.gd" id="3_qw5qk"]
+[ext_resource type="AudioStream" uid="uid://cm4vvpsvf6uls" path="res://scenes/snowball_fight/assets/audio/miss.wav" id="11_blq68"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4lpiw"]
 sky_top_color = Color(0.1764706, 0.22352941, 0.30980393, 1)
@@ -88,7 +89,6 @@ script = ExtResource("1_2mjsj")
 board = NodePath("../GameBoard")
 mode = SubResource("Resource_gu0y4")
 seconds_per_tick = 0.2
-play_speed = 8.0
 metadata/_custom_type_script = "uid://d072sc6a0y543"
 
 [node name="GameBoard" type="Node3D" parent="." unique_id=435378556]
@@ -102,6 +102,10 @@ material_override = SubResource("StandardMaterial3D_jdf3f")
 mesh = SubResource("ArrayMesh_gu0y4")
 script = ExtResource("3_a7frf")
 metadata/_custom_type_script = "uid://2wx7w4e64kk1"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="GameBoard" unique_id=1094335921]
+stream = ExtResource("11_blq68")
+volume_db = -6.0
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1713178718]
 
