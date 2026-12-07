@@ -1,17 +1,32 @@
 extends Node3D
 
 @export var sensitivity := 0.005
-@export var min_pitch := deg_to_rad(-70.0)
-@export var max_pitch := deg_to_rad(-10.0)
+@export var min_pitch := -70.0
+@export var max_pitch := -10.0
+@export var min_rotation := -90.0
+@export var max_rotation := 90.0
 @export var min_zoom := 5.0
 @export var max_zoom := 15.0
 
 @onready var camera: Camera3D = $Camera3D
 
+var _min_pitch: float = 0.0
+var _max_pitch: float = 0.0
+var _min_rotation: float = 0.0
+var _max_rotation: float = 0.0
+
+
+func _ready() -> void:
+	_min_pitch = deg_to_rad(min_pitch)
+	_max_pitch = deg_to_rad(max_pitch)
+	_min_rotation = deg_to_rad(min_rotation)
+	_max_rotation = deg_to_rad(max_rotation)
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
-		rotation.y -= event.relative.x * sensitivity
-		rotation.x = clampf(rotation.x - event.relative.y * sensitivity, min_pitch, max_pitch)
+		rotation.y = clampf(rotation.y - event.relative.x * sensitivity, _min_rotation, _max_rotation)
+		rotation.x = clampf(rotation.x - event.relative.y * sensitivity, _min_pitch, _max_pitch)
 		rotation.z = 0.0
 	elif event is InputEventMouseButton and event.is_pressed():
 		match event.button_index:

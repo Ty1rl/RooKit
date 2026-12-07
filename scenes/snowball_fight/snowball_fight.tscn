@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://dkh5yig0nm3f5" path="res://scenes/snowball_fight/game_modes/teams_mode.gd" id="3_gu0y4"]
 [ext_resource type="PackedScene" uid="uid://b4261qhujyn3j" path="res://scenes/snowball_fight/unit/unit.tscn" id="3_jdf3f"]
 [ext_resource type="Script" uid="uid://bi5css40kvsg5" path="res://scenes/snowball_fight/hex_grid.gd" id="3_qw5qk"]
+[ext_resource type="AudioStream" uid="uid://c0n1744rgl5kh" path="res://scenes/snowball_fight/assets/audio/yay.wav" id="4_lovav"]
 [ext_resource type="AudioStream" uid="uid://cm4vvpsvf6uls" path="res://scenes/snowball_fight/assets/audio/miss.wav" id="11_blq68"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4lpiw"]
@@ -34,7 +35,7 @@ script = ExtResource("3_gu0y4")
 unit_scene = ExtResource("3_jdf3f")
 friendly_fire = true
 first_turn = 2
-rounds = 100
+rounds = 999
 metadata/_custom_type_script = "uid://dkh5yig0nm3f5"
 
 [sub_resource type="Resource" id="Resource_bhpqk"]
@@ -74,6 +75,10 @@ far = 30.0
 [node name="Playing board" parent="." unique_id=1517105024 instance=ExtResource("2_b3wnf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.8, 0.106131464, -1, 0.13306728)
 
+[node name="SFXPlayer" type="AudioStreamPlayer" parent="." unique_id=1801524077]
+unique_name_in_owner = true
+stream = ExtResource("4_lovav")
+
 [node name="RedTeamCommand" type="Node" parent="." unique_id=433408930]
 script = ExtResource("3_dmdvh")
 command = "red"
@@ -103,7 +108,7 @@ mesh = SubResource("ArrayMesh_gu0y4")
 script = ExtResource("3_a7frf")
 metadata/_custom_type_script = "uid://2wx7w4e64kk1"
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="GameBoard" unique_id=1094335921]
+[node name="BoardAudio" type="AudioStreamPlayer" parent="GameBoard" unique_id=1094335921]
 stream = ExtResource("11_blq68")
 volume_db = -6.0
 
@@ -229,6 +234,32 @@ text = "[b]0 - 0[/b]"
 scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 2
+
+[node name="WinnerLabel" type="RichTextLabel" parent="HUD" unique_id=2001452905]
+unique_name_in_owner = true
+visible = false
+clip_contents = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_top = 160.0
+offset_right = 20.0
+offset_bottom = 200.0
+grow_horizontal = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.78431374)
+theme_override_constants/shadow_outline_size = 20
+theme_override_constants/shadow_offset_x = 4
+theme_override_constants/shadow_offset_y = 4
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/bold_italics_font_size = 92
+bbcode_enabled = true
+text = "[rainbow][shake][b][i]Red Wins![/i][/b][/shake][/rainbow]"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="command_received" from="RedTeamCommand" to="." method="_on_red_team_command_received"]
 [connection signal="command_received" from="BlueTeamCommand" to="." method="_on_blue_team_command_received"]

@@ -12,9 +12,11 @@ const ANIMATIONS: Dictionary[State, StringName] = {
 }
 
 const SOUNDS: Dictionary[StringName, AudioStream] = {
+	&"throw": preload("res://scenes/snowball_fight/assets/audio/throw.wav"),
 	&"hit": preload("res://scenes/snowball_fight/assets/audio/hit.wav"),
 	&"miss": preload("res://scenes/snowball_fight/assets/audio/miss.wav"),
-	&"step": preload("res://scenes/snowball_fight/assets/audio/step.wav")
+	&"step": preload("res://scenes/snowball_fight/assets/audio/step.wav"),
+	&"ded": preload("res://scenes/snowball_fight/assets/audio/ded.wav")
 }
 
 signal state_changed(from: State, to: State)
@@ -72,7 +74,7 @@ func move_to(cell: Vector2i) -> bool:
 	if not board.move_unit(self, cell):
 		return false
 	
-	_play_sound(&'step')
+	play_sound(&'step')
 	
 	state = State.MOVING
 	var tween := create_tween()
@@ -88,18 +90,20 @@ func take_damage(amount: int, attacker_team := NO_TEAM) -> void:
 	health = maxi(health - amount, 0)
 	health_changed.emit(health, max_health)
 	
-	_play_sound(&'hit')
-	_hit_flash()
-	_hit_shake()
+	play_sound(&'hit')
+	hit_flash()
+	hit_shake()
 	
 	if health == 0:
 		state = State.DEAD
 		died.emit(attacker_team)
 		await audio.finished
+		play_sound(&'ded')
+		await audio.finished
 		queue_free()  # swap for a death animation + queue_free later
 
 
-func _play_sound(sound: StringName) -> void:
+func play_sound(sound: StringName) -> void:
 	if sound == &'step':
 		audio.volume_db = -8.0
 	else:
@@ -110,12 +114,12 @@ func _play_sound(sound: StringName) -> void:
 	audio.play()
 
 
-func _hit_flash(flash_color: Color = Color(2.0, 0.4, 0.4, 1.0), duration: float = 0.15) -> void:
+func hit_flash(flash_color: Color = Color(2.0, 0.4, 0.4, 1.0), duration: float = 0.15) -> void:
 	var tween := create_tween()
 	tween.tween_property(sprite, "modulate", Color.WHITE, duration).from(flash_color)
 
 
-func _hit_shake(intensity: float = 0.5, duration: float = 0.2, steps: int = 6) -> void:
+func hit_shake(intensity: float = 0.5, duration: float = 0.2, steps: int = 6) -> void:
 	var tween = create_tween()
 	var step_time: float = duration / max(steps, 1)
 	var base_position: Vector3 = sprite.position

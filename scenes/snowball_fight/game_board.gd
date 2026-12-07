@@ -7,7 +7,7 @@ signal cell_hit(hex: Vector2i, occupant: Unit)
 
 @export var grid := HexGrid.new()
 
-@onready var audio: AudioStreamPlayer = $AudioStreamPlayer
+@onready var audio: AudioStreamPlayer = $BoardAudio
 
 var friendly_fire := true
 

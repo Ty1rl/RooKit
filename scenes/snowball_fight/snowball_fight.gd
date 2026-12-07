@@ -6,6 +6,8 @@ extends Node3D
 @onready var _red_pending_label: RichTextLabel = %RedPendingLabel
 @onready var _blue_pending_label: RichTextLabel = %BluePendingLabel
 @onready var score_label: RichTextLabel = %ScoreLabel
+@onready var winner_label: RichTextLabel = %WinnerLabel
+@onready var sfx_player: AudioStreamPlayer = %SFXPlayer
 
 @onready var _mode := director.mode as TeamsMode
 
@@ -43,6 +45,7 @@ func _on_game_director_round_ended(winner_team: int) -> void:
 		TeamsMode.BLUE: _blue_wins += 1
 	
 	score_label.text = "[b]%d - %d[/b]" % [_blue_wins, _red_wins]
+	_winner_popup(winner_team)
 	
 	if _red_wins < _blue_wins:
 		_mode.first_turn = TeamsMode.FirstTurn.FIXED
@@ -50,6 +53,23 @@ func _on_game_director_round_ended(winner_team: int) -> void:
 	else:
 		_mode.first_turn = TeamsMode.FirstTurn.FIXED
 		_mode.first_team = TeamsMode.BLUE
+
+
+func _winner_popup(winner_team: int) -> void:
+	winner_label.visible = true
+	
+	sfx_player.pitch_scale = randf_range(0.5, 1.5)
+	sfx_player.play()
+	
+	if winner_team == TeamsMode.RED:
+		_red_wins += 1
+		winner_label.text = "[rainbow][shake][b][i]%s[/i][/b][/shake][/rainbow]" % "Red Wins!"
+	else:
+		_blue_wins += 1
+		winner_label.text = "[rainbow][shake][b][i]%s[/i][/b][/shake][/rainbow]" % "Blue Wins!"
+	
+	await get_tree().create_timer(1.5).timeout
+	winner_label.visible = false
 
 
 func _update_pending() -> void:

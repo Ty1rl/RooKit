@@ -17,7 +17,7 @@ func _ready() -> void:
 	
 	health_bar.max_value = unit.max_health
 	health_bar.value = unit.max_health
-	username_label.text = unit.username
+	username_label.text = "[b]%s[/b]" % unit.username
 	
 	unit.health_changed.connect(_on_unit_health_changed)
 	unit.attack_started.connect(_on_unit_attack_started)

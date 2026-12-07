@@ -32,6 +32,8 @@ func perform(cell: Vector2i) -> bool:
 	if randf() * 100.0 >= chance:
 		cell = grid.neighbors(cell).pick_random()
 	
+	_unit.hit_shake(0.25, 0.1, 3)
+	_unit.play_sound(&'throw')
 	_unit.state = Unit.State.ATTACKING
 	_unit.attack_started.emit(chance)
 	create_tween().tween_callback(_release.bind(cell)).set_delay(windup)  # dies with the unit
