@@ -34,7 +34,7 @@ func _ready() -> void:
 func _poll_loop() -> void:
 	while is_inside_tree():
 		await refresh_stream_stats()
-		await get_tree().create_timer(poll_rate).timeout
+		await get_tree().create_timer(poll_rate, true, false, true).timeout
 
 
 func refresh_stream_stats() -> void:

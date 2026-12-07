@@ -1,6 +1,6 @@
 extends Control
 
-@export var rate: int = 1
+@export var update_rate: int = 1
 
 @onready var veiwer_line_graph: LineGraph = $VeiwerLineGraph
 @onready var jade_coin_line_graph: LineGraph = $JadeCoinLineGraph
@@ -11,12 +11,12 @@ var _increment: float = 0
 
 
 func _ready() -> void:
-	_loop()
+	_update_loop()
 
 
-func _loop() -> void:
+func _update_loop() -> void:
 	while is_inside_tree():
-		await get_tree().create_timer(rate).timeout
+		await get_tree().create_timer(update_rate, true, false, true).timeout
 		_update()
 
 

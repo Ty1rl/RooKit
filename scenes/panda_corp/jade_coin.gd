@@ -15,7 +15,7 @@ signal updated(gained: BigNumber, total: BigNumber)
 @export var stream_status: StreamStatus
 @export var punch_clock: PunchClock
 @export var step: int = 1
-@export var rate: int = 60
+@export var update_rate: int = 60
 
 const CONFIG_PATH = "user://jade_coin.cfg"
 const SAVE_PATH = "user://jade_coin.dat"
@@ -42,7 +42,7 @@ func _ready() -> void:
 	bits_used_event.typed_data_received.connect(_on_bits_used)
 	punch_clock.clock_in.connect(_on_clock_in)
 	
-	_poll_loop.call_deferred()
+	_update_loop.call_deferred()
 
 
 ## Returns the live balance object. Don't mutate or store reference to it.
@@ -82,9 +82,9 @@ func _on_clock_in(user_id: String, _username: String, _subscribed: bool, _count:
 	_add_gain(step)
 
 
-func _poll_loop() -> void:
+func _update_loop() -> void:
 	while is_inside_tree():
-		await get_tree().create_timer(rate).timeout
+		await get_tree().create_timer(update_rate, true, false, true).timeout
 		_update()
 
 

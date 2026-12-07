@@ -72,7 +72,7 @@ gift_subscription_event = NodePath("../Events/GiftSubscriptionEvent")
 bits_used_event = NodePath("../Events/BitsUsedEvent")
 stream_status = NodePath("../StreamStatus")
 punch_clock = NodePath("../PunchClock")
-rate = 3600
+update_rate = 3600
 metadata/_custom_type_script = "uid://b0et1ft4lswvn"
 
 [node name="SpectatorStreamExporter" type="SpectatorStreamExporter" parent="." unique_id=1362369574 node_paths=PackedStringArray("spectator_sub_viewport")]

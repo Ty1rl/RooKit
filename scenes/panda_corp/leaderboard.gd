@@ -8,13 +8,13 @@ extends Control
 
 
 func _ready() -> void:
-	_loop.call_deferred()
+	_update_loop.call_deferred()
 
 
-func _loop() -> void:
+func _update_loop() -> void:
 	while is_inside_tree():
 		_update()
-		await get_tree().create_timer(update_rate).timeout
+		await get_tree().create_timer(update_rate, true, false, true).timeout
 
 
 func _update() -> void:
