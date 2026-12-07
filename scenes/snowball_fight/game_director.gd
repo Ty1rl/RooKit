@@ -13,7 +13,7 @@ signal scores_changed
 @export var seconds_per_tick := 1.0
 @export var seconds_between_rounds := 1.0
 ## Scales everything: tweens, timers, physics, etc.
-@export_range(0.1, 8.0, 0.1) var play_speed := 1.0:
+@export_range(0.1, 10.0, 0.1) var play_speed := 1.0:
 	set(value):
 		play_speed = value
 		Engine.time_scale = value

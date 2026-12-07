@@ -123,6 +123,23 @@ offset_right = 93.0
 grow_vertical = 0
 text = "Force Start"
 
+[node name="SpeedSlider" type="HSlider" parent="HUD" unique_id=943512647]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -100.0
+offset_top = -36.0
+offset_right = 100.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+min_value = 0.1
+max_value = 10.0
+step = 0.1
+value = 1.0
+
 [node name="PanelContainer" type="PanelContainer" parent="HUD" unique_id=1394724695]
 custom_minimum_size = Vector2(200, 400)
 offset_left = 20.0
@@ -266,3 +283,4 @@ vertical_alignment = 1
 [connection signal="round_ended" from="GameDirector" to="." method="_on_game_director_round_ended"]
 [connection signal="round_started" from="GameDirector" to="." method="_on_game_director_round_started"]
 [connection signal="pressed" from="HUD/StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="value_changed" from="HUD/SpeedSlider" to="." method="_on_speed_slider_value_changed"]

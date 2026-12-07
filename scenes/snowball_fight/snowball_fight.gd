@@ -35,6 +35,10 @@ func _on_start_button_pressed() -> void:
 	director.force_round()
 
 
+func _on_speed_slider_value_changed(value: float) -> void:
+	director.play_speed = value
+
+
 func _on_game_director_round_started(_round_number: int) -> void:
 	_update_pending()
 
