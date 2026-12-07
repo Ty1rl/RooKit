@@ -5,6 +5,9 @@ signal clock_in(user_id: String, username: String, subscribed: bool, count: Stri
 
 @export var twitch_chat: TwitchChat
 @export var trigger_string: String = "rooSit"
+@export_group("Debug")
+@export var debug_fill := false
+@export var debug_fill_rate: float = 1.0
 
 var users_clocked_in: Dictionary[String, int] = {} # user_id, months subscribed
 
@@ -12,21 +15,13 @@ var count: int = 0
 
 var _num_regex := RegEx.new()
 
-var _time := 0.0
-var _test_names: Array = ["12345", "123456789", "123456789_12345", "123456789_123456789", "123456789_123456789_12345"]
-
-func _process(_delta: float) -> void:
-	_time += _delta
-	if _time > 1.0:
-		_time = 0.0
-		count += 1
-		var formated_count := format_count(count)
-		clock_in.emit("0", _test_names.pick_random(), false, formated_count)
-
 
 func _ready() -> void:
 	_num_regex.compile("(?<!^)(?=(\\d{3})+$)")
 	twitch_chat.message_received.connect(_on_chat_message_received)
+	
+	if debug_fill:
+		_debug_loop()
 
 
 func _on_chat_message_received(chat_message: TwitchChatMessage) -> void:
@@ -100,3 +95,13 @@ func _sub_months(chat_message: TwitchChatMessage) -> int:
 		if badge.set_id == "subscriber" or badge.set_id == "founder":
 			return int(badge.info)
 	return -1
+
+
+func _debug_loop():
+	const _test_names: Array = ["12345", "123456789", "123456789_12345", "123456789_123456789", "123456789_123456789_12345"]
+	
+	while is_inside_tree():
+		await get_tree().create_timer(debug_fill_rate, true, false, true).timeout
+		count += 1
+		var formated_count := format_count(count)
+		clock_in.emit("0", _test_names.pick_random(), false, formated_count)

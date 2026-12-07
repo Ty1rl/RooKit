@@ -5,6 +5,7 @@ signal stream_stats_updated(stats: Dictionary)
 signal stream_stats_error(message: String)
 
 @export var poll_rate: int = 60
+@export var overwrite_user_id: String
 
 const MAX_HISTORY := 60
 
@@ -26,7 +27,9 @@ func _ready() -> void:
 		return
 	
 	current_user_id = user.id
-	#current_user_id = "40972890"
+	
+	if not overwrite_user_id.is_empty():
+		current_user_id = overwrite_user_id
 	
 	_poll_loop()
 

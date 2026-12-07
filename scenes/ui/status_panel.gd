@@ -17,7 +17,7 @@ func _ready() -> void:
 	punch_clock.clock_in.connect(_on_clock_in)
 	jade_coin.updated.connect(_on_jade_coin_updated)
 	
-	jade_coin_total_label.text = "Total: " + str(jade_coin.total)
+	jade_coin_total_label.text = "Total: " + jade_coin.total.to_metric_symbol(true)
 
 
 func _on_jade_coin_updated(gained: BigNumber, total: BigNumber) -> void:
