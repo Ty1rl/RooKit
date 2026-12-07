@@ -73,19 +73,21 @@ func _winner_popup(winner_team: int) -> void:
 
 
 func _update_pending() -> void:
-	var red_pending = _mode._lobby[TeamsMode.RED]
-	var blue_pending = _mode._lobby[TeamsMode.BLUE]
+	var red_pending := _mode._lobby[TeamsMode.RED]
+	var blue_pending := _mode._lobby[TeamsMode.BLUE]
 	
 	_red_pending_label.text = ""
-	for request in red_pending:
-		_red_pending_label.text += "[b]%s[/b]\n" % request
+	for user_id in red_pending:
+		var request: TeamsMode.Request = red_pending.get(user_id)
+		_red_pending_label.text += "[b]%s[/b]\n" % request.username
 	
 	_blue_pending_label.text = ""
-	for request in blue_pending:
-		_blue_pending_label.text += "[b]%s[/b]\n" % request
+	for user_id in blue_pending:
+		var request: TeamsMode.Request = blue_pending.get(user_id)
+		_blue_pending_label.text += "[b]%s[/b]\n" % request.username
 
 
 func _fill_bots() -> void:
 	for i in _mode.units_per_team * 2:
-		_mode.join(TeamsMode.RED, "red_%d" % i, "red_%d" % i)
+		_mode.join(TeamsMode.RED, "red_%d" % i,  "red_%d" % i)
 		_mode.join(TeamsMode.BLUE, "blue_%d" % i, "blue_%d" % i)

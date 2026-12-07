@@ -79,6 +79,11 @@ func join(team: int, username: String, user_id: String, args := PackedStringArra
 					request.column = column
 	
 	_lobby[team][user_id] = request
+	
+	if team == BLUE and _lobby[RED].has(user_id):
+		_lobby[RED].erase(user_id)
+	elif team == RED and _lobby[BLUE].has(user_id):
+		_lobby[BLUE].erase(user_id)
 
 
 func can_start_round(force := false) -> bool:
