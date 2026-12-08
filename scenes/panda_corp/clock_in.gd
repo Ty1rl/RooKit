@@ -26,7 +26,7 @@ func _ready() -> void:
 
 
 func _on_clock_in(user_id: String, username: String, _subscribed: bool, count: String):
-	path_queue.enqueue(panda_scene, 0, {"username": username, "balance": jade_coin.get_user_balance(user_id)})
+	path_queue.enqueue(panda_scene, 0, {"username": username, "balance": jade_coin.get_user_balance(user_id), "previous_gain": jade_coin.get_previous_gain(user_id)})
 	count_label.text = count
 
 func _on_jade_coin_total_updated(total: BigNumber, gained: BigNumber):

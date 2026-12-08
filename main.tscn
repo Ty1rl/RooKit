@@ -64,7 +64,6 @@ metadata/_custom_type_script = "uid://clf0k2rj32rl2"
 [node name="PunchClock" type="Node" parent="." unique_id=2059603987 node_paths=PackedStringArray("twitch_chat")]
 script = ExtResource("4_272bh")
 twitch_chat = NodePath("../Events/TwitchChat")
-debug_fill = true
 metadata/_custom_type_script = "uid://riu72l0b14vv"
 
 [node name="JadeCoin" type="Node" parent="." unique_id=1769218291 node_paths=PackedStringArray("gift_subscription_event", "bits_used_event", "stream_status", "punch_clock")]
@@ -73,7 +72,6 @@ gift_subscription_event = NodePath("../Events/GiftSubscriptionEvent")
 bits_used_event = NodePath("../Events/BitsUsedEvent")
 stream_status = NodePath("../StreamStatus")
 punch_clock = NodePath("../PunchClock")
-update_rate = 3600
 metadata/_custom_type_script = "uid://b0et1ft4lswvn"
 
 [node name="SpectatorStreamExporter" type="SpectatorStreamExporter" parent="." unique_id=1362369574 node_paths=PackedStringArray("spectator_sub_viewport")]
