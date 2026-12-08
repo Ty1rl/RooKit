@@ -15,12 +15,12 @@ extends PanelContainer
 func _ready() -> void:
 	stream_status.stream_stats_updated.connect(_on_stream_stats_updated)
 	punch_clock.clock_in.connect(_on_clock_in)
-	jade_coin.updated.connect(_on_jade_coin_updated)
+	jade_coin.total_updated.connect(_on_jade_coin_total_updated)
 	
 	jade_coin_total_label.text = "Total: " + jade_coin.total.to_metric_symbol(true)
 
 
-func _on_jade_coin_updated(gained: BigNumber, total: BigNumber) -> void:
+func _on_jade_coin_total_updated(total: BigNumber, gained: BigNumber) -> void:
 	jade_coin_gain_label.text = "Gained: " + gained.to_metric_symbol(true)
 	jade_coin_total_label.text = "Total: " + total.to_metric_symbol(true)
 

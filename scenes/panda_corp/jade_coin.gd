@@ -8,26 +8,28 @@ extends Node
 
 ## The BigNumber objects passed here are the live internal ones.
 ## Listeners should not mutate it and not store a reference.
-signal updated(gained: BigNumber, total: BigNumber)
+signal total_updated(total: BigNumber, gained: BigNumber)
+signal user_balance_updated(balance: BigNumber, gained: int)
 
 @export var gift_subscription_event: TwitchEventListener
 @export var bits_used_event: TwitchEventListener
 @export var stream_status: StreamStatus
 @export var punch_clock: PunchClock
-@export var step: int = 1
-@export var update_rate: int = 60
+@export var update_rate: int = 3600
+@export var autosave_rate: int = 360
 
-const CONFIG_PATH = "user://jade_coin.cfg"
-const SAVE_PATH = "user://jade_coin.dat"
-const TEMP_SAVE_PATH = "user://jade_coin.tmp"
+const CONFIG_PATH := "user://jade_coin.cfg"
+const SAVE_PATH := "user://jade_coin.dat"
+const TEMP_SAVE_PATH := "user://jade_coin.tmp"
 
-const SAVE_VERSION = 2 # v2: BigNumbers saved as [mantissa, exponent]. v1 plain ints.
-const MAX_HISTORY := 60
+const SAVE_VERSION := 3 ## v3: adds user_history. v2: BigNumbers saved as [mantissa, exponent]. v1 plain ints.
+const MAX_USER_HISTORY := 2 ## Balance snapshots kept per user. 2 is the minimum.
 
 var gained: BigNumber = _zero()
 var total: BigNumber = _zero()
 
-var user_balances: Dictionary[String, BigNumber] = {} # Twitch ID -> coins
+var user_balances: Dictionary[String, BigNumber] = {} ## user_id -> coins
+var user_history: Dictionary[String, PackedFloat64Array] = {} ## user_id -> balance snapshots flattened as [mantissa, exponent,...]
 
 
 func _notification(what: int) -> void:
@@ -43,6 +45,7 @@ func _ready() -> void:
 	punch_clock.clock_in.connect(_on_clock_in)
 	
 	_update_loop.call_deferred()
+	_autosave_loop.call_deferred()
 
 
 ## Returns the live balance object. Don't mutate or store reference to it.
@@ -51,65 +54,83 @@ func get_user_balance(user_id: String) -> BigNumber:
 	return balance if balance != null else _zero()
 
 
+## Coins gained during the most recent clock-in.
+func get_current_gain(user_id: String) -> BigNumber:
+	var latest := _snapshot_at(user_id, 0)
+	return get_user_balance(user_id).minus(latest) if latest else _zero()
+
+
+## Coins gained since the previous clock-in.
+func get_previous_gain(user_id: String) -> BigNumber:
+	var previous := _snapshot_at(user_id, 1)
+	return _snapshot_at(user_id, 0).minus(previous) if previous else _zero()
+
+
 func _on_gift_subscription(data: Variant) -> void:
 	var event := data as TwitchESChannelSubscriptionGift.Event
-	if event.is_anonymous:
-		return
-	
-	var user_id: String = event.user_id
-	var multiplier := _get_multiplier(user_id)
-	
-	var gain := (5 * event.total)
-	_credit_user(user_id, gain * multiplier)
-	_add_gain(gain)
+	if not event.is_anonymous:
+		var gain := _credit_user(event.user_id, 5 * event.total)
+		_update_total(gain)
 
 
 func _on_bits_used(data: Variant) -> void:
 	var event := data as TwitchESChannelBitsUse.Event
-	
-	var user_id: String = event.user_id
-	var multiplier := _get_multiplier(user_id)
-	
 	@warning_ignore("integer_division")
-	var gain := event.bits / 100  # 1 per 100 bits
-	_credit_user(user_id, gain * multiplier)
-	_add_gain(gain)
+	var gain := _credit_user(event.user_id, event.bits / 100) # 1 per 100 bits
+	_update_total(gain)
 
 
 func _on_clock_in(user_id: String, _username: String, _subscribed: bool, _count: String) -> void:
-	var multiplier := _get_multiplier(user_id)
-	_credit_user(user_id, step * multiplier)
-	_add_gain(step)
+	_record_history(user_id)
+	var gain := _credit_user(user_id, 1)
+	_update_total(gain)
 
 
 func _update_loop() -> void:
 	while is_inside_tree():
 		await get_tree().create_timer(update_rate, true, false, true).timeout
-		_update()
+		@warning_ignore("integer_division")
+		var tick_gain := 1 + punch_clock.count / 100 # +1 per 100 clocked in
+		
+		var gain: int = 0
+		for user_id in punch_clock.users_clocked_in:
+			gain += _credit_user(user_id, tick_gain)
+		
+		_update_total(gain)
 
 
-func _update() -> void:
-	@warning_ignore("integer_division")
-	var tick_gain := step + punch_clock.count / 100 # +1 per 100 clocked in
-	
-	gained.plus_equals(tick_gain)
-	total.plus_equals(tick_gain)
-	
-	for user_id in punch_clock.users_clocked_in:
-		var multiplier := _get_multiplier(user_id)
-		_credit_user(user_id, tick_gain * multiplier)
-	
-	updated.emit(gained, total)
-	_save()
+func _autosave_loop() -> void:
+	while is_inside_tree():
+		await get_tree().create_timer(autosave_rate, true, false, true).timeout
+		_save()
+
+
+func _credit_user(user_id: String, amount: int) -> int:
+	if amount <= 0:
+		return 0
+	var balance: BigNumber = user_balances.get(user_id)
+	var gain: int = amount * _multiplier(user_id)
+	if balance == null:
+		balance = _zero()
+		user_balances[user_id] = balance
+	balance.plus_equals(gain)
+	user_balance_updated.emit(balance, gain)
+	return gain
+
+
+func _update_total(amount: int) -> void:
+	if amount <= 0:
+		return
+	gained.plus_equals(amount)
+	total.plus_equals(amount)
+	total_updated.emit(total, gained)
 
 
 ## Non-sub 1x, sub 2x, 5yr 3x, 10yr 4x, 15yr 5x...
-func _get_multiplier(user_id: String) -> int:
+func _multiplier(user_id: String) -> int:
 	var months: int = punch_clock.users_clocked_in.get(user_id, -1)
-	if months < 0:
-		return 1
 	@warning_ignore("integer_division")
-	return 2 + months / 60
+	return 1 if months < 0 else 2 + months / 60
 
 
 ## BigNumber.new() defaults to 1.0e0, NOT zero.
@@ -120,18 +141,28 @@ static func _zero() -> BigNumber:
 	return n
 
 
-func _credit_user(user_id: String, amount: int) -> void:
-	var balance: BigNumber = user_balances.get(user_id)
-	if balance == null:
-		balance = _zero()
-		user_balances[user_id] = balance
-	balance.plus_equals(amount)
+## Convert history snapshot to a new BigNumber.
+func _snapshot_at(user_id: String, index: int) -> BigNumber:
+	var history: PackedFloat64Array = user_history.get(user_id, PackedFloat64Array())
+	var i := index * 2
+	if i + 1 >= history.size():
+		return null
+	var n := _zero()
+	n.mantissa = history[i]
+	n.exponent = int(history[i + 1])
+	n.normalize()
+	return n
 
 
-func _add_gain(amount: int) -> void:
-	gained.plus_equals(amount)
-	total.plus_equals(amount)
-	updated.emit(gained, total)
+## Pushes a snapshot of the user's balance to the front of their history, dropping the oldest beyond MAX_USER_HISTORY.
+func _record_history(user_id: String) -> void:
+	var balance := get_user_balance(user_id)
+	var history: PackedFloat64Array = user_history.get(user_id, PackedFloat64Array())
+	if history.size() >= MAX_USER_HISTORY * 2:
+		history.resize(MAX_USER_HISTORY * 2 - 2)
+	history.insert(0, float(balance.exponent))
+	history.insert(0, balance.mantissa)
+	user_history[user_id] = history
 
 
 ## store_var can't serialize objects, so save the raw parts.
@@ -159,7 +190,8 @@ func _save() -> void:
 	var data := {
 		"version": SAVE_VERSION,
 		"total": _pack(total),
-		"user_balances": packed_balances
+		"user_balances": packed_balances,
+		"user_history": user_history
 	}
 	
 	var file := FileAccess.open_compressed(TEMP_SAVE_PATH, FileAccess.WRITE, FileAccess.COMPRESSION_ZSTD)
@@ -202,10 +234,15 @@ func _load() -> void:
 		total = _unpack(data.get("total", 0))
 		
 		var saved_users: Variant = data.get("user_balances", {})
-		
 		if saved_users is Dictionary:
 			for user_id in saved_users:
 				user_balances[str(user_id)] = _unpack(saved_users[user_id])
+		
+		var saved_history: Variant = data.get("user_history", {})
+		if saved_history is Dictionary:
+			for user_id in saved_history:
+				if saved_history[user_id] is PackedFloat64Array:
+					user_history[str(user_id)] = saved_history[user_id]
 		
 		return
 	
