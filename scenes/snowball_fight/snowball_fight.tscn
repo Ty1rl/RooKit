@@ -58,7 +58,6 @@ _surfaces = [{
 [node name="SnowballFight" type="Node3D" unique_id=925308620 node_paths=PackedStringArray("director")]
 script = ExtResource("1_b3wnf")
 director = NodePath("GameDirector")
-fill_with_bots = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1968944470]
 environment = SubResource("Environment_207l3")
@@ -114,50 +113,24 @@ volume_db = -6.0
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1713178718]
 
-[node name="StartButton" type="Button" parent="HUD" unique_id=1148248882]
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_top = -31.0
-offset_right = 93.0
-grow_vertical = 0
-text = "Force Start"
-
-[node name="SpeedSlider" type="HSlider" parent="HUD" unique_id=943512647]
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -100.0
-offset_top = -36.0
-offset_right = 100.0
-offset_bottom = -20.0
-grow_horizontal = 2
-grow_vertical = 0
-min_value = 0.1
-max_value = 10.0
-step = 0.1
-value = 1.0
-
-[node name="PanelContainer" type="PanelContainer" parent="HUD" unique_id=1394724695]
-custom_minimum_size = Vector2(200, 400)
+[node name="BlueTeamPanel" type="PanelContainer" parent="HUD" unique_id=1394724695]
+custom_minimum_size = Vector2(360, 360)
 offset_left = 20.0
 offset_top = 20.0
-offset_right = 220.0
-offset_bottom = 420.0
+offset_right = 380.0
+offset_bottom = 380.0
 
-[node name="MarginContainer" type="MarginContainer" parent="HUD/PanelContainer" unique_id=1475423903]
+[node name="MarginContainer" type="MarginContainer" parent="HUD/BlueTeamPanel" unique_id=1475423903]
 layout_mode = 2
 theme_override_constants/margin_left = 20
 theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 20
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HUD/PanelContainer/MarginContainer" unique_id=132274460]
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/BlueTeamPanel/MarginContainer" unique_id=132274460]
 layout_mode = 2
 
-[node name="RichTextLabel" type="RichTextLabel" parent="HUD/PanelContainer/MarginContainer/VBoxContainer" unique_id=603843247]
+[node name="RichTextLabel" type="RichTextLabel" parent="HUD/BlueTeamPanel/MarginContainer/VBoxContainer" unique_id=603843247]
 layout_mode = 2
 theme_override_constants/outline_size = 8
 theme_override_font_sizes/bold_font_size = 22
@@ -167,10 +140,10 @@ fit_content = true
 scroll_active = false
 horizontal_alignment = 1
 
-[node name="HSeparator" type="HSeparator" parent="HUD/PanelContainer/MarginContainer/VBoxContainer" unique_id=1565223800]
+[node name="HSeparator" type="HSeparator" parent="HUD/BlueTeamPanel/MarginContainer/VBoxContainer" unique_id=1565223800]
 layout_mode = 2
 
-[node name="BluePendingLabel" type="RichTextLabel" parent="HUD/PanelContainer/MarginContainer/VBoxContainer" unique_id=1668484110]
+[node name="BluePendingLabel" type="RichTextLabel" parent="HUD/BlueTeamPanel/MarginContainer/VBoxContainer" unique_id=1668484110]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
@@ -179,28 +152,38 @@ theme_override_font_sizes/bold_font_size = 22
 bbcode_enabled = true
 scroll_active = false
 
-[node name="PanelContainer2" type="PanelContainer" parent="HUD" unique_id=764409445]
-custom_minimum_size = Vector2(200, 400)
+[node name="BlueRemainingLabel" type="RichTextLabel" parent="HUD/BlueTeamPanel/MarginContainer/VBoxContainer" unique_id=1805364506]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/bold_font_size = 22
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+vertical_alignment = 2
+
+[node name="RedTeamPanel" type="PanelContainer" parent="HUD" unique_id=764409445]
+custom_minimum_size = Vector2(360, 330)
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
 offset_left = -220.0
 offset_top = 20.0
 offset_right = -20.0
-offset_bottom = 420.0
+offset_bottom = 320.0
 grow_horizontal = 0
 
-[node name="MarginContainer" type="MarginContainer" parent="HUD/PanelContainer2" unique_id=164571489]
+[node name="MarginContainer" type="MarginContainer" parent="HUD/RedTeamPanel" unique_id=164571489]
 layout_mode = 2
 theme_override_constants/margin_left = 20
 theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 20
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HUD/PanelContainer2/MarginContainer" unique_id=878974367]
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/RedTeamPanel/MarginContainer" unique_id=878974367]
 layout_mode = 2
 
-[node name="RichTextLabel" type="RichTextLabel" parent="HUD/PanelContainer2/MarginContainer/VBoxContainer" unique_id=517598090]
+[node name="RichTextLabel" type="RichTextLabel" parent="HUD/RedTeamPanel/MarginContainer/VBoxContainer" unique_id=517598090]
 layout_mode = 2
 theme_override_constants/outline_size = 8
 theme_override_font_sizes/bold_font_size = 22
@@ -210,20 +193,33 @@ fit_content = true
 scroll_active = false
 horizontal_alignment = 1
 
-[node name="HSeparator" type="HSeparator" parent="HUD/PanelContainer2/MarginContainer/VBoxContainer" unique_id=224356793]
+[node name="HSeparator" type="HSeparator" parent="HUD/RedTeamPanel/MarginContainer/VBoxContainer" unique_id=224356793]
 layout_mode = 2
 
-[node name="RedPendingLabel" type="RichTextLabel" parent="HUD/PanelContainer2/MarginContainer/VBoxContainer" unique_id=1317469464]
+[node name="RedPendingLabel" type="RichTextLabel" parent="HUD/RedTeamPanel/MarginContainer/VBoxContainer" unique_id=1317469464]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/outline_size = 8
 theme_override_font_sizes/bold_font_size = 22
 bbcode_enabled = true
+fit_content = true
 scroll_active = false
 horizontal_alignment = 2
 
-[node name="PanelContainer3" type="PanelContainer" parent="HUD" unique_id=30716519]
+[node name="RedRemainingLabel" type="RichTextLabel" parent="HUD/RedTeamPanel/MarginContainer/VBoxContainer" unique_id=1375933796]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/bold_font_size = 22
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="ScorePanel" type="PanelContainer" parent="HUD" unique_id=30716519]
 custom_minimum_size = Vector2(200, 100)
 anchors_preset = 5
 anchor_left = 0.5
@@ -234,23 +230,55 @@ offset_right = 100.0
 offset_bottom = 120.0
 grow_horizontal = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="HUD/PanelContainer3" unique_id=239210293]
+[node name="MarginContainer" type="MarginContainer" parent="HUD/ScorePanel" unique_id=239210293]
 layout_mode = 2
 theme_override_constants/margin_left = 20
 theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 20
 
-[node name="ScoreLabel" type="RichTextLabel" parent="HUD/PanelContainer3/MarginContainer" unique_id=1497371733]
+[node name="ScoreLabel" type="RichTextLabel" parent="HUD/ScorePanel/MarginContainer" unique_id=1497371733]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/outline_size = 8
-theme_override_font_sizes/bold_font_size = 32
+theme_override_font_sizes/bold_font_size = 48
 bbcode_enabled = true
 text = "[b]0 - 0[/b]"
 scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 2
+
+[node name="ControlesPanel" type="PanelContainer" parent="HUD" unique_id=169162884]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -106.0
+offset_right = 155.0
+offset_bottom = -20.0
+grow_vertical = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/ControlesPanel" unique_id=1782355460]
+layout_mode = 2
+
+[node name="SpeedLabel" type="Label" parent="HUD/ControlesPanel/VBoxContainer" unique_id=713193315]
+layout_mode = 2
+text = "Speed"
+horizontal_alignment = 1
+
+[node name="SpeedSlider" type="HSlider" parent="HUD/ControlesPanel/VBoxContainer" unique_id=943512647]
+layout_mode = 2
+min_value = 0.1
+max_value = 10.0
+step = 0.1
+value = 1.0
+
+[node name="HSeparator" type="HSeparator" parent="HUD/ControlesPanel/VBoxContainer" unique_id=1550406142]
+layout_mode = 2
+
+[node name="StartButton" type="Button" parent="HUD/ControlesPanel/VBoxContainer" unique_id=1148248882]
+layout_mode = 2
+text = "Force Start"
 
 [node name="WinnerLabel" type="RichTextLabel" parent="HUD" unique_id=2001452905]
 unique_name_in_owner = true
@@ -282,5 +310,5 @@ vertical_alignment = 1
 [connection signal="command_received" from="BlueTeamCommand" to="." method="_on_blue_team_command_received"]
 [connection signal="round_ended" from="GameDirector" to="." method="_on_game_director_round_ended"]
 [connection signal="round_started" from="GameDirector" to="." method="_on_game_director_round_started"]
-[connection signal="pressed" from="HUD/StartButton" to="." method="_on_start_button_pressed"]
-[connection signal="value_changed" from="HUD/SpeedSlider" to="." method="_on_speed_slider_value_changed"]
+[connection signal="value_changed" from="HUD/ControlesPanel/VBoxContainer/SpeedSlider" to="." method="_on_speed_slider_value_changed"]
+[connection signal="pressed" from="HUD/ControlesPanel/VBoxContainer/StartButton" to="." method="_on_start_button_pressed"]

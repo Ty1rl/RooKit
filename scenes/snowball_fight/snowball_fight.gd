@@ -5,6 +5,8 @@ extends Node3D
 
 @onready var _red_pending_label: RichTextLabel = %RedPendingLabel
 @onready var _blue_pending_label: RichTextLabel = %BluePendingLabel
+@onready var red_remaining_label: RichTextLabel = %RedRemainingLabel
+@onready var blue_remaining_label: RichTextLabel = %BlueRemainingLabel
 @onready var score_label: RichTextLabel = %ScoreLabel
 @onready var winner_label: RichTextLabel = %WinnerLabel
 @onready var sfx_player: AudioStreamPlayer = %SFXPlayer
@@ -81,17 +83,20 @@ func _update_pending() -> void:
 	var blue_pending := _mode._lobby[TeamsMode.BLUE]
 	
 	_red_pending_label.text = ""
-	for user_id in red_pending:
+	for user_id in red_pending.keys().slice(0, 8):
 		var request: TeamsMode.Request = red_pending.get(user_id)
 		_red_pending_label.text += "[b]%s[/b]\n" % request.username
 	
 	_blue_pending_label.text = ""
-	for user_id in blue_pending:
+	for user_id in blue_pending.keys().slice(0, 8):
 		var request: TeamsMode.Request = blue_pending.get(user_id)
 		_blue_pending_label.text += "[b]%s[/b]\n" % request.username
+	
+	red_remaining_label.text = "[b]+%d[/b]\n" % (red_pending.size() - 8) if red_pending.size() > 8 else ""
+	blue_remaining_label.text = "[b]+%d[/b]\n" % (blue_pending.size() - 8) if blue_pending.size() > 8 else ""
 
 
 func _fill_bots() -> void:
-	for i in _mode.units_per_team * 2:
+	for i in _mode.units_per_team * 4:
 		_mode.join(TeamsMode.RED, "red_%d" % i,  "red_%d" % i)
 		_mode.join(TeamsMode.BLUE, "blue_%d" % i, "blue_%d" % i)
