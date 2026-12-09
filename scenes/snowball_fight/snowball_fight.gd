@@ -68,10 +68,8 @@ func _winner_popup(winner_team: int) -> void:
 	sfx_player.play()
 	
 	if winner_team == TeamsMode.RED:
-		_red_wins += 1
 		winner_label.text = "[rainbow][shake][b][i]%s[/i][/b][/shake][/rainbow]" % "Red Wins!"
-	else:
-		_blue_wins += 1
+	elif winner_team == TeamsMode.BLUE:
 		winner_label.text = "[rainbow][shake][b][i]%s[/i][/b][/shake][/rainbow]" % "Blue Wins!"
 	
 	await get_tree().create_timer(1.5).timeout
