@@ -33,3 +33,25 @@ func _unhandled_input(event: InputEvent) -> void:
 			MOUSE_BUTTON_WHEEL_UP: camera.position.z -= 1.0
 			MOUSE_BUTTON_WHEEL_DOWN: camera.position.z += 1.0
 		camera.position.z = clampf(camera.position.z, min_zoom, max_zoom)
+
+
+func _on_game_board_cell_hit(_hex: Vector2i, occupant: Unit) -> void:
+	if occupant != null:
+		hit_shake(0.1)
+
+
+func hit_shake(intensity: float = 0.5, duration: float = 0.2, steps: int = 6) -> void:
+	var tween = create_tween()
+	var step_time: float = duration / max(steps, 1)
+	var base_position: Vector3 = position
+	
+	for i in range(steps):
+		var decay: float = 1.0 - (float(i) / float(steps))
+		var offset_3d := Vector3(
+				randf_range(-intensity, intensity),
+				randf_range(-intensity, intensity),
+				randf_range(-intensity, intensity)
+			) * decay
+		tween.tween_property(self, "position", base_position + offset_3d, step_time)
+	
+	tween.tween_property(self, "position", base_position, step_time)
