@@ -3,12 +3,13 @@ extends Node3D
 
 const NO_TEAM := -1
 
-enum State {IDLE, MOVING, ATTACKING, DEAD}
+enum State {IDLE, MOVING, ATTACKING, HURT, DEAD}
 
 const ANIMATIONS: Dictionary[State, StringName] = {
 	State.IDLE: &"idle",
-	State.MOVING: &"walk",
-	State.ATTACKING: &"swipe",
+	State.MOVING: &"dash",
+	State.ATTACKING: &"throw",
+	State.HURT: &"hurt"
 }
 
 const SOUNDS: Dictionary[StringName, AudioStream] = {
@@ -51,6 +52,13 @@ var state := State.IDLE:
 func _ready() -> void:
 	attacks.assign(find_children("*", "Attack", false, false))
 	sprite.flip_h = team % 2 == 1
+	
+	if team == TeamsMode.RED:
+		sprite.sprite_frames = preload("uid://bk2emlqq6l6mr")
+	else:
+		sprite.sprite_frames = preload("uid://dbx1pn8lchnen")
+	
+	sprite.play("idle")
 
 
 func is_standing() -> bool:
@@ -90,6 +98,7 @@ func take_damage(amount: int, attacker_team := NO_TEAM) -> void:
 	health = maxi(health - amount, 0)
 	health_changed.emit(health, max_health)
 	
+	state = State.HURT
 	play_sound(&'hit')
 	hit_flash()
 	hit_shake()
@@ -101,6 +110,10 @@ func take_damage(amount: int, attacker_team := NO_TEAM) -> void:
 		play_sound(&'ded')
 		await audio.finished
 		queue_free()  # swap for a death animation + queue_free later
+		return
+	
+	await sprite.animation_finished
+	state = State.IDLE
 
 
 func play_sound(sound: StringName) -> void:

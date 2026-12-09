@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b4261qhujyn3j"]
 
 [ext_resource type="Script" uid="uid://cmxaoxqo5nx5m" path="res://scenes/snowball_fight/unit/unit.gd" id="1_3l7xi"]
-[ext_resource type="SpriteFrames" uid="uid://d3663gkbas885" path="res://scenes/panda_corp/assets/panda/panda_xmas_frames.tres" id="2_kaewt"]
+[ext_resource type="SpriteFrames" uid="uid://bk2emlqq6l6mr" path="res://scenes/snowball_fight/assets/sprites/red_sprite_frames.tres" id="2_guvh1"]
 [ext_resource type="Script" uid="uid://bkfm03c2vmequ" path="res://scenes/snowball_fight/unit/attack.gd" id="3_pmc8d"]
 [ext_resource type="PackedScene" uid="uid://b11ntbgcgi8vw" path="res://scenes/snowball_fight/unit/snowball.tscn" id="4_wmh8d"]
 [ext_resource type="Script" uid="uid://doi0k763cuh7r" path="res://scenes/snowball_fight/unit/overhead_ui.gd" id="6_kaewt"]
@@ -20,8 +20,9 @@ unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
 billboard = 2
 double_sided = false
-sprite_frames = ExtResource("2_kaewt")
-animation = &"walk"
+sprite_frames = ExtResource("2_guvh1")
+animation = &"throw"
+autoplay = "idle"
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=433581919]
 volume_db = -2.0

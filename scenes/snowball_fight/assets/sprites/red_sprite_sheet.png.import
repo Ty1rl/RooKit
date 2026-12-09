@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://m3dq8gn23gjh"
-path.s3tc="res://.godot/imported/snowball.png-b5037904991afe9210dbac29182aae1f.s3tc.ctex"
+uid="uid://csmqni85ld425"
+path.s3tc="res://.godot/imported/red_sprite_sheet.png-2376b34cfe9dceb05043bb8fd28aaf9d.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://scenes/snowball_fight/assets/snowball.png"
-dest_files=["res://.godot/imported/snowball.png-b5037904991afe9210dbac29182aae1f.s3tc.ctex"]
+source_file="res://scenes/snowball_fight/assets/sprites/red_sprite_sheet.png"
+dest_files=["res://.godot/imported/red_sprite_sheet.png-2376b34cfe9dceb05043bb8fd28aaf9d.s3tc.ctex"]
 
 [params]
 
