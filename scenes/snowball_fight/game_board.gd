@@ -18,6 +18,10 @@ func is_empty(hex: Vector2i) -> bool:
 	return grid.is_valid(hex) and not _occupants.has(hex)
 
 
+func get_occupant(hex: Vector2i) -> Unit:
+	return _occupants.get(hex)
+
+
 ## Instantiates a unit on an empty cell, or returns null if the cell is taken.
 ## The cell is freed automatically when the unit leaves the tree.
 func spawn_unit(scene: PackedScene, hex: Vector2i, team: int, username: String) -> Unit:

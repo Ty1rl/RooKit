@@ -90,6 +90,11 @@ func move_to(cell: Vector2i) -> bool:
 	tween.tween_callback(rest)
 	return true
 
+func dodge() -> void:
+	sprite.play(&'dash')
+	await sprite.animation_finished
+	sprite.play(&'idle')
+
 
 func take_damage(amount: int, attacker_team := NO_TEAM) -> void:
 	if state == State.DEAD:
