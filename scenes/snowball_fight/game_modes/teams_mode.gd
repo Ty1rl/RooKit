@@ -176,9 +176,9 @@ func _layout(board: GameBoard, team: int) -> Array[Array]:
 	for line: int in order:
 		var cells: Array = lines[line]
 		cells.sort_custom(func(a: Vector2i, b: Vector2i) -> bool:
-			var pa := _screen(board, a)
-			var pb := _screen(board, b)
-			return pa.y > pb.y if vertical else pa.x > pb.x
+			var pa := board.grid.hex_to_local(a)
+			var pb := board.grid.hex_to_local(b)
+			return pa.z > pb.z if vertical else pa.x > pb.x
 		)
 		result.append(cells)
 	return result
@@ -193,13 +193,6 @@ func _zone_bounds(grid: HexGrid, team: int) -> Vector2i:
 	var length := grid.columns if deploy_axis == DeployAxis.LEFT_RIGHT else grid.rows
 	var middle := length >> 1
 	return Vector2i(0, middle - deploy_gap) if team == BLUE else Vector2i(middle + deploy_gap, length)
-
-
-## Where the cell appears on screen. Falls back to world X/Z if there is no camera.
-func _screen(board: GameBoard, cell: Vector2i) -> Vector2:
-	var world := board.to_global(board.grid.hex_to_local(cell))
-	var camera := board.get_viewport().get_camera_3d()
-	return camera.unproject_position(world) if camera else Vector2(world.x, world.z)
 
 #endregion
 #region Turns
