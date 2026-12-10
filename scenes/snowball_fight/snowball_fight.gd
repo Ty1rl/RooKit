@@ -30,10 +30,6 @@ func _on_blue_team_command_received(from_username: String, info: TwitchCommandIn
 	_update_pending()
 
 
-func _on_start_button_pressed() -> void:
-	director.force_round()
-
-
 func _on_speed_slider_value_changed(value: float) -> void:
 	director.play_speed = value
 
