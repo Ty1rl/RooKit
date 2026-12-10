@@ -2,17 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cpgbusvmcgco4"
-path.s3tc="res://.godot/imported/Playing board_ModWall.png-fb7b1700098ebebf3479e770d1a00c13.s3tc.ctex"
+uid="uid://b5y8is67ovvil"
+path.s3tc="res://.godot/imported/board_ModWall.png-af9ab60ed4f2193f566bbb02a9904b76.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
+generator_parameters={
+"md5": "89b06531c4d5b18f6f8f335e5fd0f68c"
+}
 
 [deps]
 
-source_file="res://scenes/snowball_fight/assets/Playing board_ModWall.png"
-dest_files=["res://.godot/imported/Playing board_ModWall.png-fb7b1700098ebebf3479e770d1a00c13.s3tc.ctex"]
+source_file="res://scenes/snowball_fight/assets/board_ModWall.png"
+dest_files=["res://.godot/imported/board_ModWall.png-af9ab60ed4f2193f566bbb02a9904b76.s3tc.ctex"]
 
 [params]
 
