@@ -16,7 +16,7 @@ enum TurnStyle {
 enum FirstTurn {FIXED, ALTERNATE, RANDOM}
 
 signal turn_started(unit: Unit, target: Unit)
-signal turn_ended(unit: Unit) ## unit is null if it died during its own turn.
+signal turn_ended(unit: Unit)
 signal active_team_changed(team: int)
 signal first_team_chosen(team: int)
 
@@ -91,7 +91,7 @@ func can_start_round(force := false) -> bool:
 	var red := mini(_lobby[RED].size(), units_per_team)
 	if force:
 		return blue > 0 and red > 0
-	return blue == red and blue >= mini(min_units_per_team, units_per_team)
+	return mini(blue, red) >= mini(min_units_per_team, units_per_team)
 
 
 func spawn_units(board: GameBoard) -> Array[Unit]:
@@ -259,7 +259,7 @@ func _begin_turn(unit: Unit) -> void:
 	
 	var target := unit.board.nearest_enemy(unit)
 	turn_started.emit(unit, target)
-	_steps = [_attack.bind(target), _move]
+	_steps = [_attack, _move]
 	_advance()
 
 
@@ -285,7 +285,8 @@ func _end_turn() -> void:
 
 
 ## First attack in range wins. Returns false if none could fire.
-func _attack(target: Unit) -> bool:
+func _attack() -> bool:
+	var target := _unit.board.nearest_enemy(_unit)
 	return target != null and _unit.attacks.any(func(attack: Attack) -> bool: return attack.perform(target.hex))
 
 

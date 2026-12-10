@@ -3,8 +3,8 @@ extends Node
 ## Runs matches on a GameBoard. The GameMode supplies the rules.
 
 signal round_started(round_number: int)
-signal round_ended(winner_team: int)  ## Unit.NO_TEAM for a draw
-signal match_ended(winner_team: int)
+signal round_ended(winning_team: int)  ## Unit.NO_TEAM for a draw
+signal match_ended(winning_team: int)
 signal scores_changed
 
 @export var board: GameBoard
@@ -39,6 +39,7 @@ func _exit_tree() -> void:
 
 ## Begins a new match from round 1.
 func start() -> void:
+	_tick_timer.stop()
 	_break_timer.stop()
 	round_number = 0
 	scores.clear()
@@ -99,7 +100,9 @@ func _tick() -> void:
 	if round_number < mode.rounds:
 		_break_timer.start(seconds_between_rounds)
 	else:
-		match_ended.emit(leaderboard()[0])
+		var lb := leaderboard()
+		var tied := lb.size() > 1 and scores[lb[0]] == scores[lb[1]]
+		match_ended.emit(Unit.NO_TEAM if lb.is_empty() or tied else lb[0])
 
 
 func _on_unit_died(killer_team: int, victim: Unit) -> void:

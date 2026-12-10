@@ -35,8 +35,8 @@ func _on_unit_attack_started(hit_chance: float) -> void:
 		return
 	
 	hit_label.text = "[b]%d%%[/b]" % hit_chance
-	
 	sub_viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
+	
 	await get_tree().create_timer(1).timeout
 	hit_label.clear()
 	sub_viewport.render_target_update_mode = SubViewport.UPDATE_ONCE

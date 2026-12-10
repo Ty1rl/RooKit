@@ -62,7 +62,7 @@ func _ready() -> void:
 
 
 func is_standing() -> bool:
-	return state == State.IDLE or state == State.ATTACKING
+	return state in [State.IDLE, State.ATTACKING, State.HURT]
 
 
 func can_act() -> bool:

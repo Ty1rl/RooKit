@@ -34,8 +34,9 @@ ambient_light_color = Color(1, 1, 1, 1)
 script = ExtResource("3_gu0y4")
 unit_scene = ExtResource("3_jdf3f")
 friendly_fire = true
-first_turn = 2
 rounds = 999
+points_per_kill = 0
+points_per_round_win = 1
 metadata/_custom_type_script = "uid://dkh5yig0nm3f5"
 
 [sub_resource type="Resource" id="Resource_bhpqk"]

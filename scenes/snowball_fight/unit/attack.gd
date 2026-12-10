@@ -31,7 +31,8 @@ func perform(cell: Vector2i) -> bool:
 	chance = clampf(chance, 0.0, 100.0)
 	if randf() * 100.0 >= chance:
 		var missed_unit := _unit.board.get_occupant(cell)
-		missed_unit.dodge()
+		if missed_unit:
+			missed_unit.dodge()
 		cell = grid.neighbors(cell).pick_random()
 	
 	_unit.hit_shake(0.25, 0.1, 3)
