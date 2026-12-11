@@ -3,6 +3,10 @@
 [ext_resource type="Script" uid="uid://bnpnsrbw4kpbg" path="res://scenes/snowball_fight/unit/projectile.gd" id="1_safk5"]
 [ext_resource type="Texture2D" uid="uid://m3dq8gn23gjh" path="res://scenes/snowball_fight/assets/sprites/snowball.png" id="2_8a8ep"]
 
+[sub_resource type="Curve" id="Curve_kyumm"]
+_data = [Vector2(0, 1), 0.0, -1.0, 0, 1, Vector2(1, 0), -1.0, 0.0, 1, 0]
+point_count = 2
+
 [node name="Snowball" type="Node3D" unique_id=2055163798]
 script = ExtResource("1_safk5")
 metadata/_custom_type_script = "uid://bnpnsrbw4kpbg"
@@ -12,3 +16,9 @@ pixel_size = 0.005
 billboard = 1
 double_sided = false
 texture = ExtResource("2_8a8ep")
+
+[node name="Trail3D" type="Trail3D" parent="." unique_id=1508627783]
+custom_aabb = AABB(-0.4, -0.4, -0.4, 0.8, 0.8, 0.8)
+lifetime = 0.3
+width = 0.4
+width_curve = SubResource("Curve_kyumm")

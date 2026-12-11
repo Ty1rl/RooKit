@@ -60,7 +60,6 @@ metadata/_custom_type_script = "uid://dkh5yig0nm3f5"
 [node name="SnowballFight" type="Node3D" unique_id=925308620 node_paths=PackedStringArray("director")]
 script = ExtResource("1_b3wnf")
 director = NodePath("GameDirector")
-fill_with_bots = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1968944470]
 environment = SubResource("Environment_207l3")
