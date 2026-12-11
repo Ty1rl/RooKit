@@ -6,14 +6,14 @@ extends Node
 @export var display: TTSDisplay
 
 #var _test_messages: Array[String] = [
-	#"She sells seashells by the seashore.",
-	#"Peter Piper picked a peck of pickled peppers.",
-	#"How much wood would a woodchuck chuck, if a woodchuck could chuck wood?",
-	#"Betty Botter bought a bit of butter, but the butter Betty Botter bought was bitter."
+#	"She sells seashells by the seashore.",
+#	"Peter Piper picked a peck of pickled peppers.",
+#	"How much wood would a woodchuck chuck, if a woodchuck could chuck wood?",
+#	"Betty Botter bought a bit of butter, but the butter Betty Botter bought was bitter."
 #]
-
+#
 #func _process(_delta: float) -> void:
-	#queue.enqueue(TTSMessage.new("System", _test_messages.pick_random()))
+#	queue.enqueue(TTSMessage.new("System", _test_messages.pick_random()))
 
 
 func _ready() -> void:
