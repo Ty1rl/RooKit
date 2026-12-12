@@ -25,6 +25,11 @@ func is_round_over(alive: Array[Unit]) -> bool:
 	return _teams_of(alive).size() <= 1
 
 
+## Points the round's winner earns.
+func round_points(_team: int, _alive: Array[Unit]) -> int:
+	return points_per_round_win
+
+
 ## Unit.NO_TEAM for a draw.
 func winner(alive: Array[Unit]) -> int:
 	var teams := _teams_of(alive)

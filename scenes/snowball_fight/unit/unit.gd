@@ -118,7 +118,8 @@ func take_damage(amount: int, attacker_team := NO_TEAM) -> void:
 		return
 	
 	await sprite.animation_finished
-	state = State.IDLE
+	if state == State.HURT:
+		state = State.IDLE
 
 
 func play_sound(sound: StringName) -> void:

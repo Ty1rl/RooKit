@@ -4,6 +4,7 @@ extends Node3D
 
 ## occupant is null for an empty cell.
 signal cell_hit(hex: Vector2i, occupant: Unit)
+signal unit_spawned(unit: Unit)
 
 @export var grid := HexGrid.new()
 
@@ -37,6 +38,7 @@ func spawn_unit(scene: PackedScene, hex: Vector2i, team: int, username: String) 
 	unit.tree_exiting.connect(_on_unit_exiting.bind(unit), CONNECT_ONE_SHOT)
 	_occupants[hex] = unit
 	add_child(unit)
+	unit_spawned.emit(unit)
 	return unit
 
 

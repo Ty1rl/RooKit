@@ -27,6 +27,8 @@ var _break_timer: Timer
 
 
 func _ready() -> void:
+	board.unit_spawned.connect(_on_unit_spawned)
+	
 	_tick_timer = _add_timer(_tick, false)
 	_break_timer = _add_timer(_next_round, true)
 	if autostart:
@@ -78,9 +80,7 @@ func _next_round(force := false) -> void:
 	_waiting = false
 	board.clear()
 	round_number += 1
-	for unit in mode.spawn_units(board):
-		scores.get_or_add(unit.team, 0)
-		unit.died.connect(_on_unit_died.bind(unit))
+	mode.spawn_units(board)
 	scores_changed.emit()
 	round_started.emit(round_number)
 	_tick_timer.start(seconds_per_tick)
@@ -95,7 +95,7 @@ func _tick() -> void:
 	_tick_timer.stop()
 	var winner := mode.winner(alive)
 	if winner != Unit.NO_TEAM:
-		_add_score(winner, mode.points_per_round_win)
+		_add_score(winner, mode.round_points(winner, alive))
 	round_ended.emit(winner)
 	if round_number < mode.rounds:
 		_break_timer.start(seconds_between_rounds)
@@ -103,6 +103,11 @@ func _tick() -> void:
 		var lb := leaderboard()
 		var tied := lb.size() > 1 and scores[lb[0]] == scores[lb[1]]
 		match_ended.emit(Unit.NO_TEAM if lb.is_empty() or tied else lb[0])
+
+
+func _on_unit_spawned(unit: Unit) -> void:
+	scores.get_or_add(unit.team, 0)
+	unit.died.connect(_on_unit_died.bind(unit))
 
 
 func _on_unit_died(killer_team: int, victim: Unit) -> void:

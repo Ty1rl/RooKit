@@ -15,6 +15,9 @@ extends Node3D
 
 
 func _ready() -> void:
+	if _mode is RealtimeMode:
+		_mode.roster_changed.connect(_on_roster_changed)
+	
 	if fill_with_bots:
 		director.round_started.connect(_fill_bots.unbind(1))
 		_fill_bots()
@@ -43,6 +46,11 @@ func _on_game_director_round_ended(winning_team: int) -> void:
 	_winner_popup(winning_team)
 
 
+func _on_roster_changed() -> void:
+	_update_pending()
+	score_label.text = "[b]%d - %d[/b]" % [_mode.remaining(TeamsMode.BLUE), _mode.remaining(TeamsMode.RED)]
+
+
 func _winner_popup(winning_team: int) -> void:
 	winner_label.visible = true
 	
@@ -54,24 +62,23 @@ func _winner_popup(winning_team: int) -> void:
 	elif winning_team == TeamsMode.BLUE:
 		winner_label.text = "[rainbow][shake][b][i]%s[/i][/b][/shake][/rainbow]" % "Blue Wins!"
 	else:
-		winner_label.text = "[b]Draw![/b]"
+		winner_label.text = "[rainbow][shake][b][i]%s[/i][/b][/shake][/rainbow]" % "Draw!"
 	
-	await get_tree().create_timer(1.5).timeout
-	winner_label.visible = false
+	if _mode is not RealtimeMode:
+		await get_tree().create_timer(1.5).timeout
+		winner_label.visible = false
 
 
 func _update_pending() -> void:
-	var red_pending := _mode._lobby[TeamsMode.RED]
-	var blue_pending := _mode._lobby[TeamsMode.BLUE]
+	var red_pending := _mode.pending(TeamsMode.RED)
+	var blue_pending := _mode.pending(TeamsMode.BLUE)
 	
 	_red_pending_label.text = ""
-	for user_id in red_pending.keys().slice(0, 8):
-		var request: TeamsMode.Request = red_pending.get(user_id)
+	for request: TeamsMode.Request in red_pending.slice(0, 8):
 		_red_pending_label.text += "[b]%s[/b]\n" % request.username
 	
 	_blue_pending_label.text = ""
-	for user_id in blue_pending.keys().slice(0, 8):
-		var request: TeamsMode.Request = blue_pending.get(user_id)
+	for request: TeamsMode.Request in blue_pending.slice(0, 8):
 		_blue_pending_label.text += "[b]%s[/b]\n" % request.username
 	
 	red_remaining_label.text = "[b]+%d[/b]\n" % (red_pending.size() - 8) if red_pending.size() > 8 else ""
