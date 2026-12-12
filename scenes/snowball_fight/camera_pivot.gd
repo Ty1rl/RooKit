@@ -9,6 +9,7 @@ extends Node3D
 @export var max_zoom := 15.0
 
 @onready var camera: Camera3D = $Camera3D
+@onready var _base_position := position
 
 var _min_pitch: float = 0.0
 var _max_pitch: float = 0.0
@@ -43,7 +44,6 @@ func _on_game_board_cell_hit(_hex: Vector2i, occupant: Unit) -> void:
 func hit_shake(intensity: float = 0.5, duration: float = 0.2, steps: int = 6) -> void:
 	var tween = create_tween()
 	var step_time: float = duration / max(steps, 1)
-	var base_position: Vector3 = position
 	
 	for i in range(steps):
 		var decay: float = 1.0 - (float(i) / float(steps))
@@ -52,6 +52,6 @@ func hit_shake(intensity: float = 0.5, duration: float = 0.2, steps: int = 6) ->
 				randf_range(-intensity, intensity),
 				randf_range(-intensity, intensity)
 			) * decay
-		tween.tween_property(self, "position", base_position + offset_3d, step_time)
+		tween.tween_property(self, "position", _base_position + offset_3d, step_time)
 	
-	tween.tween_property(self, "position", base_position, step_time)
+	tween.tween_property(self, "position", _base_position, step_time)
