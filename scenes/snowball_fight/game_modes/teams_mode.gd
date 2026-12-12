@@ -120,17 +120,20 @@ func _zone_bounds(grid: HexGrid, team: int) -> Vector2i:
 #endregion
 #region Actions
 
-## First attack in range wins. Returns false if none could fire.
+## First attack that can fire at its best target in range. Returns false if none could.
 func _attack(unit: Unit) -> bool:
-	var target := unit.board.nearest_enemy(unit)
-	return target != null and unit.attacks.any(func(attack: Attack) -> bool: return attack.perform(target.hex))
+	for attack in unit.attacks:
+		var target := unit.board.best_target(unit, attack.max_range)
+		if target and attack.perform(target.hex):
+			return true
+	return false
 
 
-## Moves up to move_range cells to the open cell closest to the nearest enemy.
+## Moves up to move_range cells to the open cell closest to the best target.
 ## Only moves if that gets strictly closer. Returns false if the unit did not move.
 func _move(unit: Unit) -> bool:
 	var board := unit.board
-	var target := board.nearest_enemy(unit)
+	var target := board.best_target(unit)
 	if move_range <= 0 or target == null:
 		return false
 	

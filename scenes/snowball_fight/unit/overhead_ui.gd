@@ -3,6 +3,7 @@ extends Sprite3D
 const TEAM_COLORS: Array[Color] = [Color.BLUE, Color.RED]
 
 @onready var unit: Unit = get_parent()
+@onready var _base_position := position
 @onready var sub_viewport: SubViewport = $SubViewport
 @onready var hit_label: RichTextLabel = %HitLabel
 @onready var username_label: RichTextLabel = %UsernameLabel
@@ -21,13 +22,19 @@ func _ready() -> void:
 	
 	texture = sub_viewport.get_texture()
 	
+	unit.grown.connect(_on_unit_grown)
 	unit.health_changed.connect(_on_unit_health_changed)
 	unit.attack_started.connect(_on_unit_attack_started)
 
 
-func _on_unit_health_changed(current: int, _maximum: int) -> void:
+func _on_unit_health_changed(current: int, maximum: int) -> void:
+	health_bar.max_value = maximum
 	health_bar.value = current
 	sub_viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
+
+
+func _on_unit_grown(size: float) -> void:
+	position = _base_position * Vector3(1.0, size, 1.0)
 
 
 func _on_unit_attack_started(hit_chance: float) -> void:

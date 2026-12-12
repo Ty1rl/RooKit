@@ -150,7 +150,7 @@ func _begin_turn(unit: Unit) -> void:
 		_active_team = unit.team
 		active_team_changed.emit(unit.team)
 	
-	var target := unit.board.nearest_enemy(unit)
+	var target := unit.board.best_target(unit)
 	turn_started.emit(unit, target)
 	_steps = [_attack.bind(unit), _move.bind(unit)]
 	_advance()

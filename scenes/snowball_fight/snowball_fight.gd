@@ -46,6 +46,10 @@ func _on_game_director_round_ended(winning_team: int) -> void:
 	_winner_popup(winning_team)
 
 
+func _on_game_board_unit_killed(killer: String, victim: String) -> void:
+	print(killer + " " + victim)
+
+
 func _on_roster_changed() -> void:
 	_update_pending()
 	score_label.text = "[b]%d - %d[/b]" % [_mode.remaining(TeamsMode.BLUE), _mode.remaining(TeamsMode.RED)]
@@ -86,6 +90,6 @@ func _update_pending() -> void:
 
 
 func _fill_bots() -> void:
-	for i in _mode.units_per_team * 4:
+	for i in _mode.units_per_team * 40:
 		_mode.join(TeamsMode.RED, "red_%d" % i,  "red_%d" % i)
 		_mode.join(TeamsMode.BLUE, "blue_%d" % i, "blue_%d" % i)

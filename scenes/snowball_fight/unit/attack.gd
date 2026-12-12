@@ -28,11 +28,11 @@ func perform(cell: Vector2i) -> bool:
 	var chance := hit_chance
 	if hit_chance_falloff:
 		chance *= hit_chance_falloff.sample(distance)
+	var target := _unit.board.get_occupant(cell)
+	if target:
+		chance *= target.vulnerability
 	chance = clampf(chance, 0.0, 100.0)
 	if randf() * 100.0 >= chance:
-		var missed_unit := _unit.board.get_occupant(cell)
-		if missed_unit:
-			missed_unit.dodge()
 		cell = grid.neighbors(cell).pick_random()
 	
 	_unit.hit_shake(0.25, 0.1, 3)
@@ -45,7 +45,7 @@ func perform(cell: Vector2i) -> bool:
 
 func _release(cell: Vector2i) -> void:
 	if projectile_scene == null:
-		_unit.board.hit_cell(cell, damage, _unit.team)
+		_unit.board.hit_cell(cell, damage, _unit.team, _unit)
 		_recover()
 		return
 	
@@ -53,7 +53,7 @@ func _release(cell: Vector2i) -> void:
 	projectile.position = _unit.position + Vector3.UP * launch_height
 	_unit.board.add_child(projectile)
 	projectile.landed.connect(_recover)  # disconnects itself if the unit dies mid-flight
-	projectile.launch(cell, damage, _unit.team)
+	projectile.launch(cell, damage, _unit.team, _unit)
 
 
 func _recover() -> void:

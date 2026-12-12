@@ -299,6 +299,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [connection signal="cell_hit" from="GameBoard" to="CameraPivot" method="_on_game_board_cell_hit"]
+[connection signal="unit_killed" from="GameBoard" to="." method="_on_game_board_unit_killed"]
 [connection signal="command_received" from="RedTeamCommand" to="." method="_on_red_team_command_received"]
 [connection signal="command_received" from="BlueTeamCommand" to="." method="_on_blue_team_command_received"]
 [connection signal="round_ended" from="GameDirector" to="." method="_on_game_director_round_ended"]

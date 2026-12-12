@@ -24,9 +24,17 @@ signal state_changed(from: State, to: State)
 signal health_changed(current: int, maximum: int)
 signal attack_started(hit_chance: float) # emited by units attack children
 signal died(killer_team: int)  ## NO_TEAM if the killer is unknown
+signal grown(size: float)  ## Sprite size multiplier after a kill.
 
 @export var max_health := 100
 @export var seconds_per_hex := 0.2
+@export_range(0.0, 100.0) var dodge_chance := 10.0
+@export_group("Growth")
+@export var max_growth_kills := 5
+@export var health_per_kill := 20
+@export var size_per_kill := 0.1
+@export var aggro_per_kill := 0.5  ## Cells taken off the distance when enemies pick targets.
+@export var vulnerability_per_kill := 0.1  ## Added to a hit chance multiplier.
 
 @onready var sprite: AnimatedSprite3D = %Sprite
 @onready var audio: AudioStreamPlayer = $AudioStreamPlayer
@@ -37,6 +45,13 @@ var team := NO_TEAM
 var username := ""
 var hex: Vector2i  ## Current cell or the reserved destination while MOVING
 var attacks: Array[Attack]
+var kills := 0
+var aggro := 0.0
+var vulnerability := 1.0  ## Multiplier on the hit chance of attacks against this unit.
+
+var _sprite_base: Vector3
+var _sprite_scale: Vector3
+var _sprite_rest: Vector3  ## Where position effects return to. Moves up as the sprite grows.
 
 var state := State.IDLE:
 	set(value):
@@ -52,6 +67,9 @@ var state := State.IDLE:
 func _ready() -> void:
 	attacks.assign(find_children("*", "Attack", false, false))
 	sprite.flip_h = team % 2 == 1
+	_sprite_base = sprite.position
+	_sprite_scale = sprite.scale
+	_sprite_rest = _sprite_base
 	
 	if team == TeamsMode.RED:
 		sprite.sprite_frames = preload("uid://bk2emlqq6l6mr")
@@ -90,13 +108,17 @@ func move_to(cell: Vector2i) -> bool:
 	tween.tween_callback(rest)
 	return true
 
-func dodge() -> void:
-	sprite.play(&'dash')
-	await sprite.animation_finished
-	sprite.play(&'idle')
+
+## Rolled when a hit would land.
+func dodge() -> bool:
+	if randf() * 100.0 >= dodge_chance:
+		return false
+	
+	return true
 
 
-func take_damage(amount: int, attacker_team := NO_TEAM) -> void:
+## attacker is null if unknown. It only gets credit for the kill while alive and on another team.
+func take_damage(amount: int, attacker_team := NO_TEAM, attacker: Unit = null) -> void:
 	if state == State.DEAD:
 		return
 	
@@ -110,16 +132,39 @@ func take_damage(amount: int, attacker_team := NO_TEAM) -> void:
 	
 	if health == 0:
 		state = State.DEAD
+		if attacker and attacker.state != State.DEAD and attacker.team != team:
+			attacker.add_kill()
 		died.emit(attacker_team)
+		board.unit_killed.emit(attacker.username, self.username)
 		await audio.finished
 		play_sound(&'ded')
 		await audio.finished
-		queue_free()  # swap for a death animation + queue_free later
+		queue_free()
 		return
 	
 	await sprite.animation_finished
 	if state == State.HURT:
 		state = State.IDLE
+
+
+## Grows, heals and increases units aggro.
+func add_kill() -> void:
+	kills += 1
+	if kills > max_growth_kills:
+		return
+	
+	max_health += health_per_kill
+	health = max_health
+	health_changed.emit(health, max_health)
+	
+	aggro += aggro_per_kill
+	vulnerability += vulnerability_per_kill
+	
+	var size := 1.0 + size_per_kill * kills
+	_sprite_rest = _sprite_base * Vector3(1.0, size, 1.0)
+	sprite.position = _sprite_rest
+	create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT).tween_property(sprite, "scale", _sprite_scale * size, 0.3)
+	grown.emit(size)
 
 
 func play_sound(sound: StringName) -> void:
@@ -128,7 +173,8 @@ func play_sound(sound: StringName) -> void:
 	else:
 		audio.volume_db = 0.0
 	
-	audio.pitch_scale = randf_range(0.5, 1.5)
+	var size := 1.0 + size_per_kill * kills * 2
+	audio.pitch_scale = randf_range(0.5, 1.5) / size 
 	audio.stream = SOUNDS.get(sound)
 	audio.play()
 
@@ -139,9 +185,8 @@ func hit_flash(flash_color: Color = Color(2.0, 0.4, 0.4, 1.0), duration: float =
 
 
 func hit_shake(intensity: float = 0.5, duration: float = 0.2, steps: int = 6) -> void:
-	var tween = create_tween()
+	var tween := create_tween()
 	var step_time: float = duration / max(steps, 1)
-	var base_position: Vector3 = sprite.position
 	
 	for i in range(steps):
 		var decay: float = 1.0 - (float(i) / float(steps))
@@ -150,6 +195,6 @@ func hit_shake(intensity: float = 0.5, duration: float = 0.2, steps: int = 6) ->
 				randf_range(-intensity, intensity),
 				randf_range(-intensity, intensity)
 			) * decay
-		tween.tween_property(sprite, "position", base_position + offset_3d, step_time)
+		tween.tween_property(sprite, "position", _sprite_rest + offset_3d, step_time)
 	
-	tween.tween_property(sprite, "position", base_position, step_time)
+	tween.tween_property(sprite, "position", _sprite_rest, step_time)

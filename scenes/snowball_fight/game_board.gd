@@ -5,6 +5,7 @@ extends Node3D
 ## occupant is null for an empty cell.
 signal cell_hit(hex: Vector2i, occupant: Unit)
 signal unit_spawned(unit: Unit)
+signal unit_killed(killer: String, victim: String)
 
 @export var grid := HexGrid.new()
 
@@ -71,6 +72,30 @@ func clear() -> void:
 			child.free()
 
 
+## The standing enemy with the lowest distance minus aggro within max_range cells (0 = unlimited).
+## Null if there is none. Ties are broken randomly.
+func best_target(unit: Unit, max_range := 0) -> Unit:
+	var best: Unit = null
+	var best_score := INF
+	var ties := 1
+	for candidate: Unit in _occupants.values():
+		if candidate.team == unit.team or not candidate.is_standing():
+			continue
+		var distance := grid.distance(unit.hex, candidate.hex)
+		if max_range > 0 and distance > max_range:
+			continue
+		var score := distance - candidate.aggro
+		if score < best_score:
+			best = candidate
+			best_score = score
+			ties = 1
+		elif score == best_score:
+			ties += 1
+			if randi() % ties == 0:
+				best = candidate
+	return best
+
+
 ## Nearest other standing unit by hex distance. Null if there are none. Ties are broken randomly.
 func nearest_unit(to: Unit, enemies_only := false) -> Unit:
 	var cells: Array[Vector2i] = []
@@ -88,13 +113,15 @@ func nearest_enemy(to: Unit) -> Unit:
 
 ## Damages whoever is standing on the cell right now if any and reports the hit.
 ## A unit still travelling to the cell has reserved it but is not hit.
-func hit_cell(hex: Vector2i, damage: int, attacker_team := Unit.NO_TEAM) -> void:
+func hit_cell(hex: Vector2i, damage: int, attacker_team := Unit.NO_TEAM, attacker: Unit = null) -> void:
 	var occupant: Unit = _occupants.get(hex)
 	
 	if occupant and (not occupant.is_standing() or (not friendly_fire and occupant.team == attacker_team)):
 		occupant = null  # lands harmlessly, reported as an empty cell
+	if occupant and occupant.dodge():
+		occupant = null  # dodged, same as a harmless landing
 	if occupant:
-		occupant.take_damage(damage, attacker_team)
+		occupant.take_damage(damage, attacker_team, attacker)
 	
 	if occupant == null:
 		audio.pitch_scale = randf_range(0.5, 1.5)
