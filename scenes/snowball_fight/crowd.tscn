@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://canekqn6prw5e"]
+
+[ext_resource type="SpriteFrames" uid="uid://c8tialk1v2lag" path="res://scenes/snowball_fight/assets/sprites/crowd/crowd_blue_sprite_frames.tres" id="1_fhj4x"]
+[ext_resource type="Script" uid="uid://nl7xslkrntap" path="res://scenes/snowball_fight/crowd.gd" id="2_vxjp4"]
+
+[node name="Crowd" type="AnimatedSprite3D" unique_id=610727233]
+billboard = 2
+double_sided = false
+sprite_frames = ExtResource("1_fhj4x")
+script = ExtResource("2_vxjp4")

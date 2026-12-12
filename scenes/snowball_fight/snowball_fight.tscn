@@ -7,9 +7,11 @@
 [ext_resource type="Script" uid="uid://2wx7w4e64kk1" path="res://scenes/snowball_fight/grid_lines.gd" id="3_a7frf"]
 [ext_resource type="Script" uid="uid://bmluckfvgm1c2" path="res://addons/twitcher/chat/twitch_command.gd" id="3_dmdvh"]
 [ext_resource type="PackedScene" uid="uid://b4261qhujyn3j" path="res://scenes/snowball_fight/unit/unit.tscn" id="3_jdf3f"]
-[ext_resource type="PackedScene" uid="uid://b6qnicpk368c4" path="res://scenes/snowball_fight/assets/board.glb" id="3_lovav"]
+[ext_resource type="PackedScene" uid="uid://b6qnicpk368c4" path="res://scenes/snowball_fight/assets/stage/board.glb" id="3_lovav"]
 [ext_resource type="Script" uid="uid://bi5css40kvsg5" path="res://scenes/snowball_fight/hex_grid.gd" id="3_qw5qk"]
+[ext_resource type="PackedScene" uid="uid://bfd1p7awjlk1l" path="res://scenes/snowball_fight/assets/stage/background.glb" id="4_80obp"]
 [ext_resource type="AudioStream" uid="uid://c0n1744rgl5kh" path="res://scenes/snowball_fight/assets/audio/yay.wav" id="4_lovav"]
+[ext_resource type="PackedScene" uid="uid://canekqn6prw5e" path="res://scenes/snowball_fight/crowd.tscn" id="5_aeupf"]
 [ext_resource type="AudioStream" uid="uid://cm4vvpsvf6uls" path="res://scenes/snowball_fight/assets/audio/miss.wav" id="11_blq68"]
 [ext_resource type="Script" uid="uid://c86topxatb7j8" path="res://scenes/snowball_fight/game_modes/realtime_mode.gd" id="11_lovav"]
 [ext_resource type="Texture2D" uid="uid://cqq7h35cyo635" path="res://scenes/snowball_fight/assets/UI.png" id="13_hm7bn"]
@@ -25,8 +27,6 @@ ground_curve = 0.5
 sky_material = SubResource("ProceduralSkyMaterial_4lpiw")
 
 [sub_resource type="Environment" id="Environment_207l3"]
-background_mode = 2
-background_color = Color(0.7529412, 0.92156863, 1, 1)
 sky = SubResource("Sky_5rcyv")
 ambient_light_source = 2
 ambient_light_color = Color(1, 1, 1, 1)
@@ -69,10 +69,118 @@ script = ExtResource("1_gu0y4")
 [node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=1966276796]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12)
 fov = 70.0
-far = 30.0
+far = 150.0
 
-[node name="Board" parent="." unique_id=769780482 instance=ExtResource("3_lovav")]
+[node name="Stage" type="Node3D" parent="." unique_id=2091624951]
+
+[node name="Board" parent="Stage" unique_id=769780482 instance=ExtResource("3_lovav")]
 transform = Transform3D(-3.409488e-08, 0, 0.98, 0, 1, 0, -0.78, 0, -4.283716e-08, 0.078, -0.12, 0.098)
+
+[node name="background" parent="Stage" unique_id=1249834905 instance=ExtResource("4_80obp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.8, 0, 0, 0)
+
+[node name="background2" parent="Stage" unique_id=721249846 instance=ExtResource("4_80obp")]
+transform = Transform3D(-3.4969112e-08, 0, 1, 0, 1, 0, -0.8, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="background3" parent="Stage" unique_id=1880929217 instance=ExtResource("4_80obp")]
+transform = Transform3D(-1, 0, -1.2079664e-07, 0, 1, 0, 1.509958e-07, 0, -0.8, 0, 0, 0)
+
+[node name="background4" parent="Stage" unique_id=108776527 instance=ExtResource("4_80obp")]
+transform = Transform3D(6.039832e-08, 0, -1, 0, 1, 0, 0.8, 0, 7.54979e-08, 0, 0, 0)
+
+[node name="CrowdBlue" type="Node3D" parent="." unique_id=1225022839]
+
+[node name="Crowd" parent="CrowdBlue" unique_id=610727233 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 4.889, -24)
+
+[node name="Crowd2" parent="CrowdBlue" unique_id=1863545354 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 4.889, -24)
+
+[node name="Crowd3" parent="CrowdBlue" unique_id=331576641 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 4.889, -24)
+
+[node name="Crowd4" parent="CrowdBlue" unique_id=1750253865 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 4.889, -24)
+
+[node name="Crowd5" parent="CrowdBlue" unique_id=1254139976 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 4.889, -24)
+
+[node name="Crowd6" parent="CrowdBlue" unique_id=799565770 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 3.889, -22)
+
+[node name="Crowd7" parent="CrowdBlue" unique_id=1820693267 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 3.889, -22)
+
+[node name="Crowd8" parent="CrowdBlue" unique_id=365352748 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 3.889, -22)
+
+[node name="Crowd9" parent="CrowdBlue" unique_id=874971443 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 3.889, -22)
+
+[node name="Crowd10" parent="CrowdBlue" unique_id=1345597590 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 3.889, -22)
+
+[node name="Crowd11" parent="CrowdBlue" unique_id=369117416 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 2.889, -20)
+
+[node name="Crowd12" parent="CrowdBlue" unique_id=1373462178 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 2.889, -20)
+
+[node name="Crowd13" parent="CrowdBlue" unique_id=529144872 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 2.889, -20)
+
+[node name="Crowd14" parent="CrowdBlue" unique_id=2083750740 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 2.889, -20)
+
+[node name="Crowd15" parent="CrowdBlue" unique_id=1639231451 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 2.889, -20)
+
+[node name="CrowdRed" type="Node3D" parent="." unique_id=1136085380]
+
+[node name="Crowd" parent="CrowdRed" unique_id=13537760 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 4.889, -24)
+
+[node name="Crowd2" parent="CrowdRed" unique_id=229486965 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 4.889, -24)
+
+[node name="Crowd3" parent="CrowdRed" unique_id=935234597 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 4.889, -24)
+
+[node name="Crowd4" parent="CrowdRed" unique_id=418750544 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 4.889, -24)
+
+[node name="Crowd5" parent="CrowdRed" unique_id=2085833211 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 4.889, -24)
+
+[node name="Crowd6" parent="CrowdRed" unique_id=942562397 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 3.889, -22)
+
+[node name="Crowd7" parent="CrowdRed" unique_id=279360968 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 3.889, -22)
+
+[node name="Crowd8" parent="CrowdRed" unique_id=1601530702 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 3.889, -22)
+
+[node name="Crowd9" parent="CrowdRed" unique_id=357211384 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 3.889, -22)
+
+[node name="Crowd10" parent="CrowdRed" unique_id=463541012 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 3.889, -22)
+
+[node name="Crowd11" parent="CrowdRed" unique_id=1980938325 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 2.889, -20)
+
+[node name="Crowd12" parent="CrowdRed" unique_id=613198025 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 2.889, -20)
+
+[node name="Crowd13" parent="CrowdRed" unique_id=1431369781 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 2.889, -20)
+
+[node name="Crowd14" parent="CrowdRed" unique_id=935534969 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 2.889, -20)
+
+[node name="Crowd15" parent="CrowdRed" unique_id=10643803 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 2.889, -20)
 
 [node name="GameBoard" type="Node3D" parent="." unique_id=435378556]
 script = ExtResource("2_qbym8")
