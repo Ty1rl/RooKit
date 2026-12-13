@@ -77,7 +77,9 @@ fill_with_bots = true
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1968944470]
 environment = SubResource("Environment_207l3")
 
-[node name="BlueQueue" type="Path3D" parent="." unique_id=1960865947]
+[node name="Queues" type="Node3D" parent="." unique_id=2051970812]
+
+[node name="BlueQueue" type="Path3D" parent="Queues" unique_id=1960865947]
 unique_name_in_owner = true
 curve = SubResource("Curve3D_1b18r")
 script = ExtResource("16_ri4qs")
@@ -86,7 +88,7 @@ walk_animation = &"idle"
 hold_at_end = true
 metadata/_custom_type_script = "uid://c8ut0evewd03g"
 
-[node name="RedQueue" type="Path3D" parent="." unique_id=1627495637]
+[node name="RedQueue" type="Path3D" parent="Queues" unique_id=1627495637]
 unique_name_in_owner = true
 curve = SubResource("Curve3D_ri4qs")
 script = ExtResource("16_ri4qs")
@@ -104,6 +106,436 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12)
 fov = 70.0
 far = 150.0
 
+[node name="Crowds" type="Node3D" parent="." unique_id=468710247]
+
+[node name="Crowd" type="Node3D" parent="Crowds" unique_id=1225022839]
+
+[node name="Crowd" parent="Crowds/Crowd" unique_id=610727233 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 5, -24)
+
+[node name="Crowd2" parent="Crowds/Crowd" unique_id=1973036562 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 5, -24)
+
+[node name="Crowd3" parent="Crowds/Crowd" unique_id=732602871 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 5, -24)
+
+[node name="Crowd4" parent="Crowds/Crowd" unique_id=321617241 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 5, -24)
+
+[node name="Crowd5" parent="Crowds/Crowd" unique_id=1525654145 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 5, -24)
+
+[node name="Crowd6" parent="Crowds/Crowd" unique_id=1252681019 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 5, -24)
+
+[node name="Crowd7" parent="Crowds/Crowd" unique_id=1025004444 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 5, -24)
+
+[node name="Crowd8" parent="Crowds/Crowd" unique_id=1329593432 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 5, -24)
+
+[node name="Crowd9" parent="Crowds/Crowd" unique_id=1630512258 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 5, -24)
+
+[node name="Crowd10" parent="Crowds/Crowd" unique_id=1511165092 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 5, -24)
+
+[node name="Crowd11" parent="Crowds/Crowd" unique_id=2105068937 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 5, -24)
+
+[node name="Crowd12" parent="Crowds/Crowd" unique_id=1202784951 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 5, -24)
+
+[node name="Crowd13" parent="Crowds/Crowd" unique_id=1228334380 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 5, -24)
+
+[node name="Crowd14" parent="Crowds/Crowd" unique_id=1718016716 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 5, -24)
+
+[node name="Crowd15" parent="Crowds/Crowd" unique_id=1665412758 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 5, -24)
+
+[node name="Crowd16" parent="Crowds/Crowd" unique_id=1990456536 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 5, -24)
+
+[node name="Crowd17" parent="Crowds/Crowd" unique_id=1772662285 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 5, -24)
+
+[node name="Crowd18" parent="Crowds/Crowd" unique_id=376552887 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 5, -24)
+
+[node name="Crowd19" parent="Crowds/Crowd" unique_id=710463880 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 5, -24)
+
+[node name="Crowd20" parent="Crowds/Crowd" unique_id=1028072151 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, 5, -24)
+
+[node name="Crowd21" parent="Crowds/Crowd" unique_id=630066650 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27, 4, -22)
+
+[node name="Crowd22" parent="Crowds/Crowd" unique_id=828977831 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 4, -22)
+
+[node name="Crowd23" parent="Crowds/Crowd" unique_id=1733076675 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 4, -22)
+
+[node name="Crowd24" parent="Crowds/Crowd" unique_id=132473947 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 4, -22)
+
+[node name="Crowd25" parent="Crowds/Crowd" unique_id=973193735 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 4, -22)
+
+[node name="Crowd26" parent="Crowds/Crowd" unique_id=1211363692 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 4, -22)
+
+[node name="Crowd27" parent="Crowds/Crowd" unique_id=1471325188 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 4, -22)
+
+[node name="Crowd28" parent="Crowds/Crowd" unique_id=1794492082 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 4, -22)
+
+[node name="Crowd29" parent="Crowds/Crowd" unique_id=803209320 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 4, -22)
+
+[node name="Crowd30" parent="Crowds/Crowd" unique_id=1235405111 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -22)
+
+[node name="Crowd31" parent="Crowds/Crowd" unique_id=657928808 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 4, -22)
+
+[node name="Crowd32" parent="Crowds/Crowd" unique_id=611145753 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 4, -22)
+
+[node name="Crowd33" parent="Crowds/Crowd" unique_id=367851721 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 4, -22)
+
+[node name="Crowd34" parent="Crowds/Crowd" unique_id=817994928 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 4, -22)
+
+[node name="Crowd35" parent="Crowds/Crowd" unique_id=1118254975 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 4, -22)
+
+[node name="Crowd36" parent="Crowds/Crowd" unique_id=356650956 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 4, -22)
+
+[node name="Crowd37" parent="Crowds/Crowd" unique_id=552877758 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 4, -22)
+
+[node name="Crowd38" parent="Crowds/Crowd" unique_id=264106958 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 4, -22)
+
+[node name="Crowd39" parent="Crowds/Crowd" unique_id=1092747638 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 4, -22)
+
+[node name="Crowd40" parent="Crowds/Crowd" unique_id=929514172 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 3, -20)
+
+[node name="Crowd41" parent="Crowds/Crowd" unique_id=40059475 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 3, -20)
+
+[node name="Crowd42" parent="Crowds/Crowd" unique_id=207568967 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 3, -20)
+
+[node name="Crowd43" parent="Crowds/Crowd" unique_id=1562131119 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 3, -20)
+
+[node name="Crowd44" parent="Crowds/Crowd" unique_id=2412766 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 3, -20)
+
+[node name="Crowd45" parent="Crowds/Crowd" unique_id=1155832636 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 3, -20)
+
+[node name="Crowd46" parent="Crowds/Crowd" unique_id=2022461358 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 3, -20)
+
+[node name="Crowd47" parent="Crowds/Crowd" unique_id=548409057 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 3, -20)
+
+[node name="Crowd48" parent="Crowds/Crowd" unique_id=1398973858 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 3, -20)
+
+[node name="Crowd49" parent="Crowds/Crowd" unique_id=24498238 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 3, -20)
+
+[node name="Crowd50" parent="Crowds/Crowd" unique_id=1230542782 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 3, -20)
+
+[node name="Crowd51" parent="Crowds/Crowd" unique_id=335196905 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 3, -20)
+
+[node name="Crowd52" parent="Crowds/Crowd" unique_id=699065104 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 3, -20)
+
+[node name="Crowd53" parent="Crowds/Crowd" unique_id=289519672 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 3, -20)
+
+[node name="Crowd54" parent="Crowds/Crowd" unique_id=77482383 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 3, -20)
+
+[node name="Crowd55" parent="Crowds/Crowd" unique_id=1166550739 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 3, -20)
+
+[node name="Crowd56" parent="Crowds/Crowd" unique_id=1534242396 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 3, -20)
+
+[node name="CrowdLeft" type="Node3D" parent="Crowds" unique_id=1631053198]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="Crowd" parent="Crowds/CrowdLeft" unique_id=313065730 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 5, -29.000002)
+
+[node name="Crowd2" parent="Crowds/CrowdLeft" unique_id=1635724957 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 5, -29.000002)
+
+[node name="Crowd3" parent="Crowds/CrowdLeft" unique_id=1381655252 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.999999, 5, -29.000002)
+
+[node name="Crowd4" parent="Crowds/CrowdLeft" unique_id=675049005 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.999999, 5, -29)
+
+[node name="Crowd5" parent="Crowds/CrowdLeft" unique_id=594731979 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 5, -29)
+
+[node name="Crowd6" parent="Crowds/CrowdLeft" unique_id=129988753 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.0000005, 5, -29)
+
+[node name="Crowd7" parent="Crowds/CrowdLeft" unique_id=853333625 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0000002, 5, -29)
+
+[node name="Crowd8" parent="Crowds/CrowdLeft" unique_id=1104395210 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9999997, 5, -29)
+
+[node name="Crowd9" parent="Crowds/CrowdLeft" unique_id=606532558 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9999998, 5, -29)
+
+[node name="Crowd10" parent="Crowds/CrowdLeft" unique_id=1664543499 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.9999995, 5, -29)
+
+[node name="Crowd11" parent="Crowds/CrowdLeft" unique_id=412244089 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 5, -29)
+
+[node name="Crowd12" parent="Crowds/CrowdLeft" unique_id=2039722338 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 5, -29)
+
+[node name="Crowd13" parent="Crowds/CrowdLeft" unique_id=1331572857 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.999999, 5, -29)
+
+[node name="Crowd14" parent="Crowds/CrowdLeft" unique_id=51012018 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.999998, 5, -29)
+
+[node name="Crowd15" parent="Crowds/CrowdLeft" unique_id=2145776966 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.999998, 5, -29.000002)
+
+[node name="Crowd21" parent="Crowds/CrowdLeft" unique_id=1043324464 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 4, -27.000002)
+
+[node name="Crowd22" parent="Crowds/CrowdLeft" unique_id=1428541520 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.999999, 4, -27.000002)
+
+[node name="Crowd23" parent="Crowds/CrowdLeft" unique_id=647419838 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.999999, 4, -27)
+
+[node name="Crowd24" parent="Crowds/CrowdLeft" unique_id=1768962942 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.999999, 4, -27)
+
+[node name="Crowd25" parent="Crowds/CrowdLeft" unique_id=1105149198 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 4, -27)
+
+[node name="Crowd26" parent="Crowds/CrowdLeft" unique_id=1760890454 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 4, -27)
+
+[node name="Crowd27" parent="Crowds/CrowdLeft" unique_id=1930294917 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0000001, 4, -27)
+
+[node name="Crowd28" parent="Crowds/CrowdLeft" unique_id=177469050 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9999998, 4, -27)
+
+[node name="Crowd29" parent="Crowds/CrowdLeft" unique_id=1816451190 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 4, -27)
+
+[node name="Crowd30" parent="Crowds/CrowdLeft" unique_id=1441067545 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 4, -27)
+
+[node name="Crowd31" parent="Crowds/CrowdLeft" unique_id=208451932 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 4, -27)
+
+[node name="Crowd32" parent="Crowds/CrowdLeft" unique_id=492820025 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 4, -27)
+
+[node name="Crowd33" parent="Crowds/CrowdLeft" unique_id=1288243394 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.999998, 4, -27)
+
+[node name="Crowd34" parent="Crowds/CrowdLeft" unique_id=1521077928 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.999998, 4, -27)
+
+[node name="Crowd40" parent="Crowds/CrowdLeft" unique_id=806829229 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.000002, 3, -25.000002)
+
+[node name="Crowd41" parent="Crowds/CrowdLeft" unique_id=1560754798 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.000001, 3, -25.000002)
+
+[node name="Crowd42" parent="Crowds/CrowdLeft" unique_id=1646973312 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.000001, 3, -25)
+
+[node name="Crowd43" parent="Crowds/CrowdLeft" unique_id=105145660 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 3, -25)
+
+[node name="Crowd44" parent="Crowds/CrowdLeft" unique_id=1905354429 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 3, -25)
+
+[node name="Crowd45" parent="Crowds/CrowdLeft" unique_id=1125036401 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9999999, 3, -25)
+
+[node name="Crowd46" parent="Crowds/CrowdLeft" unique_id=665205788 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9999999, 3, -25)
+
+[node name="Crowd47" parent="Crowds/CrowdLeft" unique_id=1162951567 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9999998, 3, -25)
+
+[node name="Crowd48" parent="Crowds/CrowdLeft" unique_id=712260911 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 3, -25)
+
+[node name="Crowd49" parent="Crowds/CrowdLeft" unique_id=1971421945 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 3, -25)
+
+[node name="Crowd50" parent="Crowds/CrowdLeft" unique_id=1936864096 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 3, -25)
+
+[node name="Crowd51" parent="Crowds/CrowdLeft" unique_id=845633785 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.999999, 3, -25)
+
+[node name="Crowd52" parent="Crowds/CrowdLeft" unique_id=1409550782 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.999998, 3, -25)
+
+[node name="CrowdRight" type="Node3D" parent="Crowds" unique_id=1131597640]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="Crowd" parent="Crowds/CrowdRight" unique_id=387930452 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 5, -29.000004)
+
+[node name="Crowd2" parent="Crowds/CrowdRight" unique_id=1514271528 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 5, -29.000002)
+
+[node name="Crowd3" parent="Crowds/CrowdRight" unique_id=587837672 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.999999, 5, -29.000002)
+
+[node name="Crowd4" parent="Crowds/CrowdRight" unique_id=1052146848 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.999999, 5, -29)
+
+[node name="Crowd5" parent="Crowds/CrowdRight" unique_id=1857181891 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 5, -29)
+
+[node name="Crowd6" parent="Crowds/CrowdRight" unique_id=1760202152 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.0000005, 5, -29)
+
+[node name="Crowd7" parent="Crowds/CrowdRight" unique_id=1466091120 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 5, -29)
+
+[node name="Crowd8" parent="Crowds/CrowdRight" unique_id=1587637161 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0000002, 5, -29)
+
+[node name="Crowd9" parent="Crowds/CrowdRight" unique_id=1920786678 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9999999, 5, -29)
+
+[node name="Crowd10" parent="Crowds/CrowdRight" unique_id=59527737 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9999995, 5, -29)
+
+[node name="Crowd11" parent="Crowds/CrowdRight" unique_id=340952917 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 5, -29)
+
+[node name="Crowd12" parent="Crowds/CrowdRight" unique_id=1301880777 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 5, -29)
+
+[node name="Crowd13" parent="Crowds/CrowdRight" unique_id=1158668716 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.999999, 5, -29)
+
+[node name="Crowd14" parent="Crowds/CrowdRight" unique_id=831378732 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.999998, 5, -29)
+
+[node name="Crowd15" parent="Crowds/CrowdRight" unique_id=1828689236 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.999998, 5, -29.000004)
+
+[node name="Crowd21" parent="Crowds/CrowdRight" unique_id=2060198240 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 4, -27.000002)
+
+[node name="Crowd22" parent="Crowds/CrowdRight" unique_id=128947408 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.999998, 4, -27.000002)
+
+[node name="Crowd23" parent="Crowds/CrowdRight" unique_id=1308034303 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.999999, 4, -27)
+
+[node name="Crowd24" parent="Crowds/CrowdRight" unique_id=480991439 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.999999, 4, -27)
+
+[node name="Crowd25" parent="Crowds/CrowdRight" unique_id=593823091 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 4, -27)
+
+[node name="Crowd26" parent="Crowds/CrowdRight" unique_id=1020786331 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 4, -27)
+
+[node name="Crowd27" parent="Crowds/CrowdRight" unique_id=1946220245 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0000002, 4, -27)
+
+[node name="Crowd28" parent="Crowds/CrowdRight" unique_id=936311645 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5030397e-07, 4, -27)
+
+[node name="Crowd29" parent="Crowds/CrowdRight" unique_id=1795604198 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0000002, 4, -27)
+
+[node name="Crowd30" parent="Crowds/CrowdRight" unique_id=2053469718 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 4, -27)
+
+[node name="Crowd31" parent="Crowds/CrowdRight" unique_id=980612109 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 4, -27)
+
+[node name="Crowd32" parent="Crowds/CrowdRight" unique_id=1011005479 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 4, -27)
+
+[node name="Crowd33" parent="Crowds/CrowdRight" unique_id=590838128 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.999997, 4, -27)
+
+[node name="Crowd34" parent="Crowds/CrowdRight" unique_id=1974560867 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.999998, 4, -27)
+
+[node name="Crowd40" parent="Crowds/CrowdRight" unique_id=1154253715 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.000002, 3, -25.000002)
+
+[node name="Crowd41" parent="Crowds/CrowdRight" unique_id=899861994 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 3, -25.000002)
+
+[node name="Crowd42" parent="Crowds/CrowdRight" unique_id=1933748060 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.000001, 3, -25)
+
+[node name="Crowd43" parent="Crowds/CrowdRight" unique_id=120917513 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 3, -25)
+
+[node name="Crowd44" parent="Crowds/CrowdRight" unique_id=259298864 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 3, -25)
+
+[node name="Crowd45" parent="Crowds/CrowdRight" unique_id=293169743 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9999998, 3, -25)
+
+[node name="Crowd46" parent="Crowds/CrowdRight" unique_id=2000216488 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0000001, 3, -25)
+
+[node name="Crowd47" parent="Crowds/CrowdRight" unique_id=822935169 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9999996, 3, -25)
+
+[node name="Crowd48" parent="Crowds/CrowdRight" unique_id=523482723 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 3, -25)
+
+[node name="Crowd49" parent="Crowds/CrowdRight" unique_id=1349711189 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 3, -25)
+
+[node name="Crowd50" parent="Crowds/CrowdRight" unique_id=1939400580 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 3, -25)
+
+[node name="Crowd51" parent="Crowds/CrowdRight" unique_id=211094810 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.999999, 3, -25)
+
+[node name="Crowd52" parent="Crowds/CrowdRight" unique_id=1902261848 instance=ExtResource("5_aeupf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.999998, 3, -25)
+
 [node name="Stage" type="Node3D" parent="." unique_id=2091624951]
 
 [node name="Board" parent="Stage" unique_id=769780482 instance=ExtResource("3_lovav")]
@@ -120,100 +552,6 @@ transform = Transform3D(-1, 0, -1.2079664e-07, 0, 1, 0, 1.509958e-07, 0, -0.8, 0
 
 [node name="background4" parent="Stage" unique_id=108776527 instance=ExtResource("4_80obp")]
 transform = Transform3D(6.039832e-08, 0, -1, 0, 1, 0, 0.8, 0, 7.54979e-08, 0, 0, 0)
-
-[node name="CrowdBlue" type="Node3D" parent="." unique_id=1225022839]
-
-[node name="Crowd" parent="CrowdBlue" unique_id=610727233 instance=ExtResource("5_aeupf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 4.889, -24)
-
-[node name="Crowd2" parent="CrowdBlue" unique_id=1863545354 instance=ExtResource("5_aeupf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 4.889, -24)
-
-[node name="Crowd3" parent="CrowdBlue" unique_id=331576641 instance=ExtResource("5_aeupf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 4.889, -24)
-
-[node name="Crowd4" parent="CrowdBlue" unique_id=1750253865 instance=ExtResource("5_aeupf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 4.889, -24)
-
-[node name="Crowd5" parent="CrowdBlue" unique_id=1254139976 instance=ExtResource("5_aeupf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 4.889, -24)
-
-[node name="Crowd6" parent="CrowdBlue" unique_id=799565770 instance=ExtResource("5_aeupf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 3.889, -22)
-
-[node name="Crowd7" parent="CrowdBlue" unique_id=1820693267 instance=ExtResource("5_aeupf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 3.889, -22)
-
-[node name="Crowd8" parent="CrowdBlue" unique_id=365352748 instance=ExtResource("5_aeupf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 3.889, -22)
-
-[node name="Crowd9" parent="CrowdBlue" unique_id=874971443 instance=ExtResource("5_aeupf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 3.889, -22)
-
-[node name="Crowd10" parent="CrowdBlue" unique_id=1345597590 instance=ExtResource("5_aeupf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 3.889, -22)
-
-[node name="Crowd11" parent="CrowdBlue" unique_id=369117416 instance=ExtResource("5_aeupf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 2.889, -20)
-
-[node name="Crowd12" parent="CrowdBlue" unique_id=1373462178 instance=ExtResource("5_aeupf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 2.889, -20)
-
-[node name="Crowd13" parent="CrowdBlue" unique_id=529144872 instance=ExtResource("5_aeupf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 2.889, -20)
-
-[node name="Crowd14" parent="CrowdBlue" unique_id=2083750740 instance=ExtResource("5_aeupf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 2.889, -20)
-
-[node name="Crowd15" parent="CrowdBlue" unique_id=1639231451 instance=ExtResource("5_aeupf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 2.889, -20)
-
-[node name="CrowdRed" type="Node3D" parent="." unique_id=1136085380]
-
-[node name="Crowd" parent="CrowdRed" unique_id=13537760 instance=ExtResource("5_aeupf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 4.889, -24)
-
-[node name="Crowd2" parent="CrowdRed" unique_id=229486965 instance=ExtResource("5_aeupf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 4.889, -24)
-
-[node name="Crowd3" parent="CrowdRed" unique_id=935234597 instance=ExtResource("5_aeupf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 4.889, -24)
-
-[node name="Crowd4" parent="CrowdRed" unique_id=418750544 instance=ExtResource("5_aeupf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 4.889, -24)
-
-[node name="Crowd5" parent="CrowdRed" unique_id=2085833211 instance=ExtResource("5_aeupf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 4.889, -24)
-
-[node name="Crowd6" parent="CrowdRed" unique_id=942562397 instance=ExtResource("5_aeupf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 3.889, -22)
-
-[node name="Crowd7" parent="CrowdRed" unique_id=279360968 instance=ExtResource("5_aeupf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 3.889, -22)
-
-[node name="Crowd8" parent="CrowdRed" unique_id=1601530702 instance=ExtResource("5_aeupf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 3.889, -22)
-
-[node name="Crowd9" parent="CrowdRed" unique_id=357211384 instance=ExtResource("5_aeupf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 3.889, -22)
-
-[node name="Crowd10" parent="CrowdRed" unique_id=463541012 instance=ExtResource("5_aeupf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 3.889, -22)
-
-[node name="Crowd11" parent="CrowdRed" unique_id=1980938325 instance=ExtResource("5_aeupf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 2.889, -20)
-
-[node name="Crowd12" parent="CrowdRed" unique_id=613198025 instance=ExtResource("5_aeupf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 2.889, -20)
-
-[node name="Crowd13" parent="CrowdRed" unique_id=1431369781 instance=ExtResource("5_aeupf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 2.889, -20)
-
-[node name="Crowd14" parent="CrowdRed" unique_id=935534969 instance=ExtResource("5_aeupf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 2.889, -20)
-
-[node name="Crowd15" parent="CrowdRed" unique_id=10643803 instance=ExtResource("5_aeupf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 2.889, -20)
 
 [node name="GameBoard" type="Node3D" parent="." unique_id=435378556]
 script = ExtResource("2_qbym8")

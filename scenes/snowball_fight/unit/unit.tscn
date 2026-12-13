@@ -72,6 +72,7 @@ alignment = 2
 
 [node name="HitLabel" type="RichTextLabel" parent="OverheadUI/SubViewport/Control/VBoxContainer" unique_id=1626708908]
 unique_name_in_owner = true
+visible = false
 clip_contents = false
 layout_mode = 2
 size_flags_horizontal = 4
