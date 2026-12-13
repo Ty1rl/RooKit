@@ -1,8 +1,12 @@
 extends Node3D
 
+const UNIT = preload("uid://b4261qhujyn3j")
+
 @export var director: GameDirector
 @export var fill_with_bots := false
 
+@onready var red_queue: PathQueue3D = %RedQueue
+@onready var blue_queue: PathQueue3D = %BlueQueue
 @onready var _red_pending_label: RichTextLabel = %RedPendingLabel
 @onready var _blue_pending_label: RichTextLabel = %BluePendingLabel
 @onready var red_remaining_label: RichTextLabel = %RedRemainingLabel
@@ -25,11 +29,13 @@ func _ready() -> void:
 
 func _on_red_team_command_received(from_username: String, info: TwitchCommandInfo, args: PackedStringArray) -> void:
 	_mode.join(TeamsMode.RED, from_username, info.user_id, args)
+	red_queue.enqueue(UNIT, 30, {"username": from_username, "team": TeamsMode.RED})
 	_update_pending()
 
 
 func _on_blue_team_command_received(from_username: String, info: TwitchCommandInfo, args: PackedStringArray) -> void:
 	_mode.join(TeamsMode.BLUE, from_username, info.user_id, args)
+	blue_queue.enqueue(UNIT, 30, {"username": from_username, "team": TeamsMode.BLUE})
 	_update_pending()
 
 
@@ -46,8 +52,10 @@ func _on_game_director_round_ended(winning_team: int) -> void:
 	_winner_popup(winning_team)
 
 
-func _on_game_board_unit_killed(killer: String, victim: String) -> void:
-	print(killer + " " + victim)
+func _on_game_board_unit_killed(_killer: Unit, victim: Unit) -> void:
+	match victim.team:
+		TeamsMode.RED: red_queue.despawn_front(1)
+		TeamsMode.BLUE: blue_queue.despawn_front(1)
 
 
 func _on_roster_changed() -> void:
@@ -91,5 +99,7 @@ func _update_pending() -> void:
 
 func _fill_bots() -> void:
 	for i in _mode.units_per_team * 40:
+		red_queue.enqueue(UNIT, 30, {"username": "red_%d" % i, "team": TeamsMode.RED})
+		blue_queue.enqueue(UNIT, 30, {"username": "red_%d" % i, "team": TeamsMode.BLUE})
 		_mode.join(TeamsMode.RED, "red_%d" % i,  "red_%d" % i)
 		_mode.join(TeamsMode.BLUE, "blue_%d" % i, "blue_%d" % i)

@@ -15,6 +15,7 @@
 [ext_resource type="AudioStream" uid="uid://cm4vvpsvf6uls" path="res://scenes/snowball_fight/assets/audio/miss.wav" id="11_blq68"]
 [ext_resource type="Script" uid="uid://c86topxatb7j8" path="res://scenes/snowball_fight/game_modes/realtime_mode.gd" id="11_lovav"]
 [ext_resource type="Texture2D" uid="uid://cqq7h35cyo635" path="res://scenes/snowball_fight/assets/UI.png" id="13_hm7bn"]
+[ext_resource type="Script" uid="uid://c8ut0evewd03g" path="res://scripts/path_queue/path_queue_3d.gd" id="16_ri4qs"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4lpiw"]
 sky_top_color = Color(0.1764706, 0.22352941, 0.30980393, 1)
@@ -30,6 +31,20 @@ sky_material = SubResource("ProceduralSkyMaterial_4lpiw")
 sky = SubResource("Sky_5rcyv")
 ambient_light_source = 2
 ambient_light_color = Color(1, 1, 1, 1)
+
+[sub_resource type="Curve3D" id="Curve3D_1b18r"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -8, 0, 14.088, 0, 0, 0, 0, 0, 0, -11, 0, 10, 0, 0, 0, 0, 0, 0, -11, 0, -9, 0, 0, 0, 0, 0, 0, -4, 0, -9),
+"tilts": PackedFloat32Array(0, 0, 0, 0)
+}
+point_count = 4
+
+[sub_resource type="Curve3D" id="Curve3D_ri4qs"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 8, 0, 14, 0, 0, 0, 0, 0, 0, 11, 0, 10, 0, 0, 0, 0, 0, 0, 11, 0, -9, 0, 0, 0, 0, 0, 0, 4, 0, -9),
+"tilts": PackedFloat32Array(0, 0, 0, 0)
+}
+point_count = 4
 
 [sub_resource type="Resource" id="Resource_bhpqk"]
 script = ExtResource("3_qw5qk")
@@ -61,6 +76,24 @@ fill_with_bots = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1968944470]
 environment = SubResource("Environment_207l3")
+
+[node name="BlueQueue" type="Path3D" parent="." unique_id=1960865947]
+unique_name_in_owner = true
+curve = SubResource("Curve3D_1b18r")
+script = ExtResource("16_ri4qs")
+max_followers = 24
+walk_animation = &"idle"
+hold_at_end = true
+metadata/_custom_type_script = "uid://c8ut0evewd03g"
+
+[node name="RedQueue" type="Path3D" parent="." unique_id=1627495637]
+unique_name_in_owner = true
+curve = SubResource("Curve3D_ri4qs")
+script = ExtResource("16_ri4qs")
+max_followers = 24
+walk_animation = &"idle"
+hold_at_end = true
+metadata/_custom_type_script = "uid://c8ut0evewd03g"
 
 [node name="CameraPivot" type="Node3D" parent="." unique_id=1459209916]
 transform = Transform3D(1, 0, 0, 0, 0.819152, 0.5735764, 0, -0.5735764, 0.819152, 0, 0, 0)
@@ -222,11 +255,20 @@ metadata/_custom_type_script = "uid://d072sc6a0y543"
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1713178718]
 
 [node name="TextureRect" type="TextureRect" parent="HUD" unique_id=791686215]
-offset_right = 40.0
-offset_bottom = 40.0
+custom_maximum_size = Vector2(400, -1)
+clip_contents = true
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -959.5
+offset_right = 959.5
+offset_bottom = 1076.0
+grow_horizontal = 2
 texture = ExtResource("13_hm7bn")
+stretch_mode = 3
 
 [node name="BlueTeamPanel" type="Control" parent="HUD" unique_id=904345633]
+visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_left = 23.0
@@ -271,6 +313,7 @@ autowrap_mode = 0
 vertical_alignment = 2
 
 [node name="RedTeamPanel" type="Control" parent="HUD" unique_id=1119274821]
+visible = false
 layout_mode = 3
 anchors_preset = 1
 anchor_left = 1.0

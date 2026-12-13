@@ -133,7 +133,7 @@ func take_damage(amount: int, attacker_team := NO_TEAM, attacker: Unit = null) -
 	if health == 0:
 		state = State.DEAD
 		if attacker and attacker.state != State.DEAD and attacker.team != team:
-			board.unit_killed.emit(attacker.username, self.username)
+			board.unit_killed.emit(attacker, self)
 			attacker.add_kill()
 		died.emit(attacker_team)
 		await audio.finished

@@ -14,6 +14,7 @@ signal active_queue_emptied
 @export var default_speed := 1.6
 @export var walk_animation: StringName = &"walk"
 @export var idle_animation: StringName = &"idle"
+@export var hold_at_end := false
 
 var _path_length: float
 var _checkpoints: Array[PathCheckpoint3D] = []
@@ -56,7 +57,7 @@ func _process(delta: float) -> void:
 			_advance(follower, leader, delta)
 		leader = follower
 	
-	if not _active.is_empty():
+	if not hold_at_end and not _active.is_empty():
 		var front := _active[0]
 		if front.distance >= _path_length and not front.is_at_checkpoint:
 			_despawn(front)
@@ -156,3 +157,21 @@ func _despawn(follower: PathFollower3D) -> void:
 	follower.queue_free()
 	if _active.is_empty():
 		active_queue_emptied.emit()
+
+
+## Despawns the first `count` followers in the queue and returns how many were removed.
+func despawn_front(count: int) -> int:
+	if count <= 0 or _active.is_empty():
+		return 0
+	
+	var removed := _active.slice(0, count)
+	for follower in removed:
+		for checkpoint in _checkpoints:
+			checkpoint.forget(follower)
+		follower.remove() # Wakes any checkpoint coroutine still waiting on this follower.
+		_active.erase(follower)
+		follower.queue_free()
+	
+	if _active.is_empty():
+		active_queue_emptied.emit()
+	return removed.size()

@@ -5,7 +5,7 @@ extends Node3D
 ## occupant is null for an empty cell.
 signal cell_hit(hex: Vector2i, occupant: Unit)
 signal unit_spawned(unit: Unit)
-signal unit_killed(killer: String, victim: String)
+signal unit_killed(killer: Unit, victim: Unit)
 
 @export var grid := HexGrid.new()
 
