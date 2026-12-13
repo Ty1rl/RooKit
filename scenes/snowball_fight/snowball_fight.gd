@@ -30,7 +30,6 @@ func _ready() -> void:
 		_mode.roster_changed.connect(_on_roster_changed)
 	
 	if fill_with_bots:
-		director.round_started.connect(_fill_bots.unbind(1))
 		_fill_bots()
 
 
@@ -81,8 +80,8 @@ func _on_game_director_round_ended(winning_team: int) -> void:
 	_winner_popup(winning_team)
 
 
-func _on_game_board_unit_killed(_killer: Unit, victim: Unit) -> void:
-	match victim.team:
+func _on_game_board_unit_spawned(unit: Unit) -> void:
+	match unit.team:
 		TeamsMode.RED: red_queue.despawn_front(1)
 		TeamsMode.BLUE: blue_queue.despawn_front(1)
 
@@ -147,4 +146,4 @@ func _fill_bots() -> void:
 		_mode.join(TeamsMode.RED, "red_%d" % i,  "red_%d" % i)
 		_mode.join(TeamsMode.BLUE, "blue_%d" % i, "blue_%d" % i)
 		red_queue.enqueue(UNIT, 30, {"username": "red_%d" % i, "team": TeamsMode.RED})
-		blue_queue.enqueue(UNIT, 30, {"username": "red_%d" % i, "team": TeamsMode.BLUE})
+		blue_queue.enqueue(UNIT, 30, {"username": "blue_%d" % i, "team": TeamsMode.BLUE})

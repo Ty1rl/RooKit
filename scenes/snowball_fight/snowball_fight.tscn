@@ -72,7 +72,6 @@ metadata/_custom_type_script = "uid://c86topxatb7j8"
 [node name="SnowballFight" type="Node3D" unique_id=925308620 node_paths=PackedStringArray("director")]
 script = ExtResource("1_b3wnf")
 director = NodePath("GameDirector")
-fill_with_bots = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1968944470]
 environment = SubResource("Environment_207l3")
@@ -788,7 +787,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [connection signal="cell_hit" from="GameBoard" to="CameraPivot" method="_on_game_board_cell_hit"]
-[connection signal="unit_killed" from="GameBoard" to="." method="_on_game_board_unit_killed"]
+[connection signal="unit_spawned" from="GameBoard" to="." method="_on_game_board_unit_spawned"]
 [connection signal="command_received" from="RedTeamCommand" to="." method="_on_red_team_command_received"]
 [connection signal="command_received" from="BlueTeamCommand" to="." method="_on_blue_team_command_received"]
 [connection signal="round_ended" from="GameDirector" to="." method="_on_game_director_round_ended"]
