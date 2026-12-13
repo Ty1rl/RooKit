@@ -2,6 +2,9 @@ extends Node3D
 
 const UNIT = preload("uid://b4261qhujyn3j")
 
+@export var red_trigger: String = "rooSnowR"
+@export var blue_trigger: String = "rooSnowL"
+@export var twitch_chat: TwitchChat
 @export var director: GameDirector
 @export var fill_with_bots := false
 
@@ -17,8 +20,12 @@ const UNIT = preload("uid://b4261qhujyn3j")
 
 @onready var _mode := director.mode as TeamsMode
 
+var _users_joined: Dictionary[String, bool] = {} # user_id, filler
+
 
 func _ready() -> void:
+	twitch_chat.message_received.connect(_on_chat_message_received)
+	
 	if _mode is RealtimeMode:
 		_mode.roster_changed.connect(_on_roster_changed)
 	
@@ -27,13 +34,35 @@ func _ready() -> void:
 		_fill_bots()
 
 
+func _on_chat_message_received(chat_message: TwitchChatMessage) -> void:
+	var team := _team_from_text(chat_message.message.text)
+	if team == -1:
+		return
+	
+	var user_id := chat_message.chatter_user_id
+	if _joined(user_id):
+		return
+	
+	var username := chat_message.chatter_user_name
+	_mode.join(team, username, user_id)
+	match team:
+		TeamsMode.RED: red_queue.enqueue(UNIT, 30, {"username": username, "team": team})
+		TeamsMode.BLUE: blue_queue.enqueue(UNIT, 30, {"username": username, "team": team})
+
+
 func _on_red_team_command_received(from_username: String, info: TwitchCommandInfo, args: PackedStringArray) -> void:
+	if _joined(info.user_id):
+		return
+	
 	_mode.join(TeamsMode.RED, from_username, info.user_id, args)
 	red_queue.enqueue(UNIT, 30, {"username": from_username, "team": TeamsMode.RED})
 	_update_pending()
 
 
 func _on_blue_team_command_received(from_username: String, info: TwitchCommandInfo, args: PackedStringArray) -> void:
+	if _joined(info.user_id):
+		return
+	
 	_mode.join(TeamsMode.BLUE, from_username, info.user_id, args)
 	blue_queue.enqueue(UNIT, 30, {"username": from_username, "team": TeamsMode.BLUE})
 	_update_pending()
@@ -61,6 +90,22 @@ func _on_game_board_unit_killed(_killer: Unit, victim: Unit) -> void:
 func _on_roster_changed() -> void:
 	_update_pending()
 	score_label.text = "[b]%d - %d[/b]" % [_mode.remaining(TeamsMode.BLUE), _mode.remaining(TeamsMode.RED)]
+
+
+func _team_from_text(text: String) -> int:
+	if red_trigger in text:
+		return TeamsMode.RED
+	if blue_trigger in text:
+		return TeamsMode.BLUE
+	return -1
+
+
+func _joined(user_id: String) -> bool:
+	if _users_joined.has(user_id):
+		return true
+	
+	_users_joined[user_id] = true
+	return false
 
 
 func _winner_popup(winning_team: int) -> void:
@@ -99,7 +144,7 @@ func _update_pending() -> void:
 
 func _fill_bots() -> void:
 	for i in _mode.units_per_team * 40:
-		red_queue.enqueue(UNIT, 30, {"username": "red_%d" % i, "team": TeamsMode.RED})
-		blue_queue.enqueue(UNIT, 30, {"username": "red_%d" % i, "team": TeamsMode.BLUE})
 		_mode.join(TeamsMode.RED, "red_%d" % i,  "red_%d" % i)
 		_mode.join(TeamsMode.BLUE, "blue_%d" % i, "blue_%d" % i)
+		red_queue.enqueue(UNIT, 30, {"username": "red_%d" % i, "team": TeamsMode.RED})
+		blue_queue.enqueue(UNIT, 30, {"username": "red_%d" % i, "team": TeamsMode.BLUE})
