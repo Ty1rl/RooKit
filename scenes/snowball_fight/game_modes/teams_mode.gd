@@ -70,6 +70,20 @@ func pending(team: int) -> Array[Request]:
 	return result
 
 
+func queued_count(team: int) -> int:
+	return _lobby[team].size()
+
+
+## user_ids currently queued on either team.
+func queued_ids() -> Array:
+	return _lobby[BLUE].keys() + _lobby[RED].keys()
+
+
+func clear_lobby() -> void:
+	for queue in _lobby:
+		queue.clear()
+
+
 func can_start_round(force := false) -> bool:
 	var blue := mini(_lobby[BLUE].size(), units_per_team)
 	var red := mini(_lobby[RED].size(), units_per_team)

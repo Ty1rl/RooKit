@@ -16,7 +16,6 @@ var _snapshot: Array[int] = []
 
 
 func _init() -> void:
-	rounds = 1  # one endless round
 	points_per_kill = 0  # the round's score is the winner's remaining units
 
 

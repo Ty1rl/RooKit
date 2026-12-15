@@ -3,6 +3,7 @@ extends Node
 ## Runs matches on a GameBoard. The GameMode supplies the rules.
 
 signal round_started(round_number: int)
+signal break_started(seconds: float)
 signal round_ended(winning_team: int)  ## Unit.NO_TEAM for a draw
 signal match_ended(winning_team: int)
 signal scores_changed
@@ -12,6 +13,12 @@ signal scores_changed
 @export var autostart := true
 @export var seconds_per_tick := 1.0
 @export var seconds_between_rounds := 1.0
+## When off, the director holds after each round until advance() is called.
+@export var auto_advance := true:
+	set(value):
+		auto_advance = value
+		if value and _waiting and _break_timer.is_stopped():
+			_start_break()
 ## Scales everything: tweens, timers, physics, etc.
 @export_range(0.1, 10.0, 0.1) var play_speed := 1.0:
 	set(value):
@@ -45,13 +52,15 @@ func start() -> void:
 	_break_timer.stop()
 	round_number = 0
 	scores.clear()
-	_next_round()
+	if auto_advance:
+		_next_round()
+	else:
+		_waiting = true  # lobby is open, waiting for advance()
 
 
-## Starts the next round even if the mode's lobby rules aren't met. Only works while waiting.
-func force_round() -> void:
+## Starts the next round. Does nothing mid-round or during an auto break.
+func advance() -> void:
 	if _waiting:
-		_break_timer.stop()
 		_next_round(true)
 
 
@@ -74,10 +83,11 @@ func leaderboard() -> Array[int]:
 func _next_round(force := false) -> void:
 	if not mode.can_start_round(force):
 		_waiting = true
-		_break_timer.start(seconds_between_rounds)
+		_start_break()
 		return
 	
 	_waiting = false
+	_break_timer.stop()
 	board.clear()
 	round_number += 1
 	mode.spawn_units(board)
@@ -97,12 +107,21 @@ func _tick() -> void:
 	if winner != Unit.NO_TEAM:
 		_add_score(winner, mode.round_points(winner, alive))
 	round_ended.emit(winner)
-	if round_number < mode.rounds:
-		_break_timer.start(seconds_between_rounds)
+	if mode.rounds == 0 or round_number < mode.rounds:
+		if auto_advance:
+			_start_break()
+		else:
+			_waiting = true
 	else:
 		var lb := leaderboard()
 		var tied := lb.size() > 1 and scores[lb[0]] == scores[lb[1]]
 		match_ended.emit(Unit.NO_TEAM if lb.is_empty() or tied else lb[0])
+
+
+func _start_break() -> void:
+	_break_timer.start(seconds_between_rounds)
+	if mode.can_start_round():
+		break_started.emit(seconds_between_rounds)
 
 
 func _on_unit_spawned(unit: Unit) -> void:

@@ -5,7 +5,6 @@
 [ext_resource type="Script" uid="uid://ck0lh2s1rgevo" path="res://scenes/snowball_fight/camera_pivot.gd" id="1_gu0y4"]
 [ext_resource type="Script" uid="uid://cufmc6dowllu" path="res://scenes/snowball_fight/game_board.gd" id="2_qbym8"]
 [ext_resource type="Script" uid="uid://2wx7w4e64kk1" path="res://scenes/snowball_fight/grid_lines.gd" id="3_a7frf"]
-[ext_resource type="Script" uid="uid://bmluckfvgm1c2" path="res://addons/twitcher/chat/twitch_command.gd" id="3_dmdvh"]
 [ext_resource type="PackedScene" uid="uid://b4261qhujyn3j" path="res://scenes/snowball_fight/unit/unit.tscn" id="3_jdf3f"]
 [ext_resource type="PackedScene" uid="uid://b6qnicpk368c4" path="res://scenes/snowball_fight/assets/stage/board.glb" id="3_lovav"]
 [ext_resource type="Script" uid="uid://bi5css40kvsg5" path="res://scenes/snowball_fight/hex_grid.gd" id="3_qw5qk"]
@@ -67,6 +66,7 @@ _surfaces = [{
 script = ExtResource("11_lovav")
 unit_scene = ExtResource("3_jdf3f")
 friendly_fire = true
+rounds = 0
 metadata/_custom_type_script = "uid://c86topxatb7j8"
 
 [node name="SnowballFight" type="Node3D" unique_id=925308620 node_paths=PackedStringArray("director")]
@@ -572,21 +572,13 @@ volume_db = -6.0
 unique_name_in_owner = true
 stream = ExtResource("4_lovav")
 
-[node name="RedTeamCommand" type="Node" parent="." unique_id=433408930]
-script = ExtResource("3_dmdvh")
-command = "red"
-metadata/_custom_type_script = "uid://bmluckfvgm1c2"
-
-[node name="BlueTeamCommand" type="Node" parent="." unique_id=593929295]
-script = ExtResource("3_dmdvh")
-command = "blue"
-metadata/_custom_type_script = "uid://bmluckfvgm1c2"
-
 [node name="GameDirector" type="Node" parent="." unique_id=123433135 node_paths=PackedStringArray("board")]
 script = ExtResource("1_2mjsj")
 board = NodePath("../GameBoard")
 mode = SubResource("Resource_hm7bn")
 seconds_per_tick = 0.1
+seconds_between_rounds = 10.0
+auto_advance = false
 metadata/_custom_type_script = "uid://d072sc6a0y543"
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1713178718]
@@ -603,101 +595,6 @@ offset_bottom = 1076.0
 grow_horizontal = 2
 texture = ExtResource("13_hm7bn")
 stretch_mode = 3
-
-[node name="BlueTeamPanel" type="Control" parent="HUD" unique_id=904345633]
-visible = false
-layout_mode = 3
-anchors_preset = 0
-offset_left = 23.0
-offset_top = 79.0
-offset_right = 373.0
-offset_bottom = 379.0
-
-[node name="MarginContainer" type="MarginContainer" parent="HUD/BlueTeamPanel" unique_id=1475423903]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 10
-theme_override_constants/margin_right = 10
-theme_override_constants/margin_bottom = 10
-
-[node name="VBoxContainer" type="VBoxContainer" parent="HUD/BlueTeamPanel/MarginContainer" unique_id=132274460]
-layout_mode = 2
-
-[node name="BluePendingLabel" type="RichTextLabel" parent="HUD/BlueTeamPanel/MarginContainer/VBoxContainer" unique_id=1668484110]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_constants/outline_size = 8
-theme_override_font_sizes/normal_font_size = 22
-bbcode_enabled = true
-scroll_active = false
-autowrap_mode = 0
-
-[node name="BlueRemainingLabel" type="RichTextLabel" parent="HUD/BlueTeamPanel/MarginContainer/VBoxContainer" unique_id=1805364506]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_constants/outline_size = 8
-theme_override_font_sizes/normal_font_size = 22
-bbcode_enabled = true
-fit_content = true
-scroll_active = false
-autowrap_mode = 0
-vertical_alignment = 2
-
-[node name="RedTeamPanel" type="Control" parent="HUD" unique_id=1119274821]
-visible = false
-layout_mode = 3
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -374.0
-offset_top = 79.0
-offset_right = -24.0
-offset_bottom = 379.0
-grow_horizontal = 0
-
-[node name="MarginContainer" type="MarginContainer" parent="HUD/RedTeamPanel" unique_id=164571489]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 10
-theme_override_constants/margin_right = 10
-theme_override_constants/margin_bottom = 10
-
-[node name="VBoxContainer" type="VBoxContainer" parent="HUD/RedTeamPanel/MarginContainer" unique_id=878974367]
-layout_mode = 2
-
-[node name="RedPendingLabel" type="RichTextLabel" parent="HUD/RedTeamPanel/MarginContainer/VBoxContainer" unique_id=1317469464]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_constants/outline_size = 8
-theme_override_font_sizes/normal_font_size = 22
-bbcode_enabled = true
-scroll_active = false
-autowrap_mode = 0
-horizontal_alignment = 2
-
-[node name="RedRemainingLabel" type="RichTextLabel" parent="HUD/RedTeamPanel/MarginContainer/VBoxContainer" unique_id=1375933796]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_constants/outline_size = 8
-theme_override_font_sizes/normal_font_size = 22
-bbcode_enabled = true
-fit_content = true
-scroll_active = false
-autowrap_mode = 0
-horizontal_alignment = 2
-vertical_alignment = 2
 
 [node name="ScorePanel" type="Control" parent="HUD" unique_id=1026308499]
 layout_mode = 3
@@ -760,6 +657,22 @@ max_value = 10.0
 step = 0.1
 value = 1.0
 
+[node name="HSeparator" type="HSeparator" parent="HUD/ControlesPanel/VBoxContainer" unique_id=299963299]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HUD/ControlesPanel/VBoxContainer" unique_id=202188207]
+layout_mode = 2
+alignment = 1
+
+[node name="AutoCheckBox" type="CheckBox" parent="HUD/ControlesPanel/VBoxContainer/HBoxContainer" unique_id=1853425798]
+layout_mode = 2
+text = "Auto"
+
+[node name="StartButton" type="Button" parent="HUD/ControlesPanel/VBoxContainer/HBoxContainer" unique_id=1730195339]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Start"
+
 [node name="WinnerLabel" type="RichTextLabel" parent="HUD" unique_id=2001452905]
 unique_name_in_owner = true
 visible = false
@@ -786,10 +699,42 @@ autowrap_mode = 0
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="CountdownLabel" type="RichTextLabel" parent="HUD" unique_id=833416638]
+unique_name_in_owner = true
+visible = false
+clip_contents = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -27.0
+offset_top = -63.0
+offset_right = 27.0
+offset_bottom = 63.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.78431374)
+theme_override_constants/shadow_outline_size = 20
+theme_override_constants/shadow_offset_x = 4
+theme_override_constants/shadow_offset_y = 4
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/normal_font_size = 92
+bbcode_enabled = true
+text = "[b][i]5[/i][/b]"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [connection signal="cell_hit" from="GameBoard" to="CameraPivot" method="_on_game_board_cell_hit"]
 [connection signal="unit_spawned" from="GameBoard" to="." method="_on_game_board_unit_spawned"]
-[connection signal="command_received" from="RedTeamCommand" to="." method="_on_red_team_command_received"]
-[connection signal="command_received" from="BlueTeamCommand" to="." method="_on_blue_team_command_received"]
+[connection signal="break_started" from="GameDirector" to="." method="_on_game_director_break_started"]
 [connection signal="round_ended" from="GameDirector" to="." method="_on_game_director_round_ended"]
 [connection signal="round_started" from="GameDirector" to="." method="_on_game_director_round_started"]
 [connection signal="value_changed" from="HUD/ControlesPanel/VBoxContainer/SpeedSlider" to="." method="_on_speed_slider_value_changed"]
+[connection signal="toggled" from="HUD/ControlesPanel/VBoxContainer/HBoxContainer/AutoCheckBox" to="." method="_on_auto_check_box_toggled"]
+[connection signal="pressed" from="HUD/ControlesPanel/VBoxContainer/HBoxContainer/StartButton" to="." method="_on_start_button_pressed"]

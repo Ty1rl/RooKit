@@ -3,7 +3,7 @@ class_name GameMode
 extends Resource
 ## Base class for match behavior. Extend it and override spawn_units() and tick().
 
-@export var rounds := 3
+@export var rounds := 3 ## 0 = unlimited
 @export var points_per_kill := 1
 @export var points_per_round_win := 10
 

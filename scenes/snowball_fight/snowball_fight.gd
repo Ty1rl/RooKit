@@ -10,16 +10,15 @@ const UNIT = preload("uid://b4261qhujyn3j")
 
 @onready var red_queue: PathQueue3D = %RedQueue
 @onready var blue_queue: PathQueue3D = %BlueQueue
-@onready var _red_pending_label: RichTextLabel = %RedPendingLabel
-@onready var _blue_pending_label: RichTextLabel = %BluePendingLabel
-@onready var red_remaining_label: RichTextLabel = %RedRemainingLabel
-@onready var blue_remaining_label: RichTextLabel = %BlueRemainingLabel
+@onready var sfx_player: AudioStreamPlayer = %SFXPlayer
 @onready var score_label: RichTextLabel = %ScoreLabel
 @onready var winner_label: RichTextLabel = %WinnerLabel
-@onready var sfx_player: AudioStreamPlayer = %SFXPlayer
+@onready var countdown_label: RichTextLabel = %CountdownLabel
+@onready var start_button: Button = %StartButton
 
 @onready var _mode := director.mode as TeamsMode
 
+var _in_round: bool = false
 var _users_joined: Dictionary[String, bool] = {} # user_id, filler
 
 
@@ -27,7 +26,7 @@ func _ready() -> void:
 	twitch_chat.message_received.connect(_on_chat_message_received)
 	
 	if _mode is RealtimeMode:
-		_mode.roster_changed.connect(_on_roster_changed)
+		_mode.roster_changed.connect(_update_score)
 	
 	if fill_with_bots:
 		_fill_bots()
@@ -47,37 +46,39 @@ func _on_chat_message_received(chat_message: TwitchChatMessage) -> void:
 	match team:
 		TeamsMode.RED: red_queue.enqueue(UNIT, 30, {"username": username, "team": team})
 		TeamsMode.BLUE: blue_queue.enqueue(UNIT, 30, {"username": username, "team": team})
-
-
-func _on_red_team_command_received(from_username: String, info: TwitchCommandInfo, args: PackedStringArray) -> void:
-	if _joined(info.user_id):
-		return
 	
-	_mode.join(TeamsMode.RED, from_username, info.user_id, args)
-	red_queue.enqueue(UNIT, 30, {"username": from_username, "team": TeamsMode.RED})
-	_update_pending()
-
-
-func _on_blue_team_command_received(from_username: String, info: TwitchCommandInfo, args: PackedStringArray) -> void:
-	if _joined(info.user_id):
-		return
-	
-	_mode.join(TeamsMode.BLUE, from_username, info.user_id, args)
-	blue_queue.enqueue(UNIT, 30, {"username": from_username, "team": TeamsMode.BLUE})
-	_update_pending()
+	_update_score()
 
 
 func _on_speed_slider_value_changed(value: float) -> void:
 	director.play_speed = value
 
 
+func _on_start_button_pressed() -> void:
+	director.advance()
+
+
+func _on_auto_check_box_toggled(toggled_on: bool) -> void:
+	director.auto_advance = toggled_on
+	start_button.disabled = toggled_on
+
+
 func _on_game_director_round_started(_round_number: int) -> void:
-	_update_pending()
+	winner_label.visible = false
+	countdown_label.visible = false
+	_in_round = true
+	_update_score()
+
+
+func _on_game_director_break_started(seconds: float) -> void:
+	_countdown_popup(seconds)
 
 
 func _on_game_director_round_ended(winning_team: int) -> void:
-	score_label.text = "[b]%d - %d[/b]" % [director.scores.get(TeamsMode.BLUE), director.scores.get(TeamsMode.RED)]
+	_update_score()
+	_in_round = false
 	_winner_popup(winning_team)
+	_reset_joined()
 
 
 func _on_game_board_unit_spawned(unit: Unit) -> void:
@@ -86,16 +87,12 @@ func _on_game_board_unit_spawned(unit: Unit) -> void:
 		TeamsMode.BLUE: blue_queue.despawn_front(1)
 
 
-func _on_roster_changed() -> void:
-	_update_pending()
-	score_label.text = "[b]%d - %d[/b]" % [_mode.remaining(TeamsMode.BLUE), _mode.remaining(TeamsMode.RED)]
-
-
 func _team_from_text(text: String) -> int:
-	if red_trigger in text:
-		return TeamsMode.RED
-	if blue_trigger in text:
-		return TeamsMode.BLUE
+	for word in text.split(" ", false):
+		if word == red_trigger:
+			return TeamsMode.RED
+		if word == blue_trigger:
+			return TeamsMode.BLUE
 	return -1
 
 
@@ -125,25 +122,57 @@ func _winner_popup(winning_team: int) -> void:
 		winner_label.visible = false
 
 
-func _update_pending() -> void:
-	var red_pending := _mode.pending(TeamsMode.RED)
-	var blue_pending := _mode.pending(TeamsMode.BLUE)
+func _countdown_popup(seconds: float) -> void:
+	countdown_label.visible = true
+	var tween := create_tween()
+	var left := seconds
+	while left > 0.0:
+		var number := ceili(left)
+		tween.tween_callback(func() -> void:
+			countdown_label.text = "[b][i]%d[/i][/b]" % number
+			countdown_label.pivot_offset = countdown_label.size / 2.0
+			countdown_label.scale = Vector2.ONE * 1.3
+			countdown_label.create_tween().tween_property(countdown_label, "scale", Vector2.ONE, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		)
+		tween.tween_interval(left - (number - 1)) # time until the next whole number
+		left = number - 1
 	
-	_red_pending_label.text = ""
-	for request: TeamsMode.Request in red_pending.slice(0, 8):
-		_red_pending_label.text += "[b]%s[/b]\n" % request.username
-	
-	_blue_pending_label.text = ""
-	for request: TeamsMode.Request in blue_pending.slice(0, 8):
-		_blue_pending_label.text += "[b]%s[/b]\n" % request.username
-	
-	red_remaining_label.text = "[b]+%d[/b]\n" % (red_pending.size() - 8) if red_pending.size() > 8 else ""
-	blue_remaining_label.text = "[b]+%d[/b]\n" % (blue_pending.size() - 8) if blue_pending.size() > 8 else ""
+	tween.tween_callback(countdown_label.hide)
+
+
+func _update_score() -> void:
+	if director.round_number == 0: # lobby before the first round only
+		score_label.text = "[b]%d - %d[/b]" % [_mode.queued_count(TeamsMode.BLUE), _mode.queued_count(TeamsMode.RED)]
+	elif not _in_round: # hold final score between rounds
+		return
+	elif _mode is RealtimeMode:
+		score_label.text = "[b]%d - %d[/b]" % [_mode.remaining(TeamsMode.BLUE), _mode.remaining(TeamsMode.RED)]
+	else:
+		score_label.text = "[b]%d - %d[/b]" % [director.scores.get(TeamsMode.BLUE, 0), director.scores.get(TeamsMode.RED, 0)]
+
+
+## Anyone who already deployed can re-join. Anyone still queued keeps their place and stays blocked.
+func _reset_joined() -> void:
+	_users_joined.clear()
+	for user_id: String in _mode.queued_ids():
+		_users_joined[user_id] = true
+	if fill_with_bots:
+		_fill_bots()
+
+
+func _reset() -> void:
+	red_queue.despawn_front(_mode.pending(TeamsMode.RED).size())
+	blue_queue.despawn_front(_mode.pending(TeamsMode.BLUE).size())
+	_mode.clear_lobby()
+	_users_joined.clear()
+	if fill_with_bots:
+		_fill_bots()
 
 
 func _fill_bots() -> void:
-	for i in _mode.units_per_team * 40:
+	for i in _mode.units_per_team:
 		_mode.join(TeamsMode.RED, "red_%d" % i,  "red_%d" % i)
 		_mode.join(TeamsMode.BLUE, "blue_%d" % i, "blue_%d" % i)
 		red_queue.enqueue(UNIT, 30, {"username": "red_%d" % i, "team": TeamsMode.RED})
 		blue_queue.enqueue(UNIT, 30, {"username": "blue_%d" % i, "team": TeamsMode.BLUE})
+		_update_score()
