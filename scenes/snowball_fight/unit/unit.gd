@@ -37,6 +37,7 @@ signal grown(size: float)  ## Sprite size multiplier after a kill.
 @export var vulnerability_per_kill := 0.1  ## Added to a hit chance multiplier.
 
 @onready var sprite: AnimatedSprite3D = %Sprite
+@onready var aura_sprite: AnimatedSprite3D = %AuraSprite
 @onready var audio: AudioStreamPlayer = $AudioStreamPlayer
 @onready var health := max_health
 
@@ -164,6 +165,8 @@ func add_kill() -> void:
 	_sprite_rest = _sprite_base * Vector3(1.0, size, 1.0)
 	sprite.position = _sprite_rest
 	create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT).tween_property(sprite, "scale", _sprite_scale * size, 0.3)
+	create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT).tween_property(aura_sprite, "scale", _sprite_scale * size, 0.3)
+	aura_sprite.play("default")
 	grown.emit(size)
 
 

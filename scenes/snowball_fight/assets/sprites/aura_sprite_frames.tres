@@ -1,0 +1,42 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://b5q32bbppt47x"]
+
+[ext_resource type="Texture2D" uid="uid://egbmnvducwea" path="res://scenes/snowball_fight/assets/sprites/aura.png" id="1_i2lmu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_usasq"]
+atlas = ExtResource("1_i2lmu")
+region = Rect2(0, 0, 268, 338)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0uxfp"]
+atlas = ExtResource("1_i2lmu")
+region = Rect2(268, 0, 268, 338)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lk2kv"]
+atlas = ExtResource("1_i2lmu")
+region = Rect2(536, 0, 268, 338)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fjqdp"]
+atlas = ExtResource("1_i2lmu")
+region = Rect2(804, 0, 268, 338)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_usasq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0uxfp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lk2kv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fjqdp")
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": 0,
+"name": &"default",
+"speed": 4.0
+}]
