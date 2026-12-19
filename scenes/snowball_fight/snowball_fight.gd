@@ -170,9 +170,12 @@ func _reset() -> void:
 
 
 func _fill_bots() -> void:
-	for i in _mode.units_per_team * 40:
+	for i in _mode.units_per_team * 80:
 		_mode.join(TeamsMode.RED, "red_%d" % i,  "red_%d" % i)
-		_mode.join(TeamsMode.BLUE, "blue_%d" % i, "blue_%d" % i)
 		red_queue.enqueue(UNIT, 30, {"username": "red_%d" % i, "team": TeamsMode.RED})
+	
+	for i in _mode.units_per_team * 40:
+		_mode.join(TeamsMode.BLUE, "blue_%d" % i, "blue_%d" % i)
 		blue_queue.enqueue(UNIT, 30, {"username": "blue_%d" % i, "team": TeamsMode.BLUE})
-		_update_score()
+	
+	_update_score()

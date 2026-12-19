@@ -15,7 +15,6 @@ metadata/_snap_enabled = true
 
 [node name="Unit" type="Node3D" unique_id=1645313987]
 script = ExtResource("1_3l7xi")
-dodge_chance = 0.0
 
 [node name="Sprite" type="AnimatedSprite3D" parent="." unique_id=1115531]
 unique_name_in_owner = true
@@ -40,7 +39,7 @@ volume_db = -2.0
 
 [node name="MeleeAttack" type="Node" parent="." unique_id=820593621]
 script = ExtResource("3_pmc8d")
-damage = 100
+damage = 6
 max_range = 1
 hit_chance = 100.0
 metadata/_custom_type_script = "uid://bkfm03c2vmequ"

@@ -4,7 +4,7 @@ extends Node
 ## With a projectile the hit lands on arrival, without one (melee) it lands after the windup.
 ## The unit stays busy until the hit has landed and the recovery has passed.
 
-@export var damage := 50
+@export var damage := 1
 @export_range(0, 99) var max_range := 0  ## Hex distance. 0 = unlimited.
 @export_range(0.0, 100.0) var hit_chance := 50.0  ## Percent, before falloff.
 @export var hit_chance_falloff: Curve  ## X = distance in cells, Y = multiplier. No change if null.

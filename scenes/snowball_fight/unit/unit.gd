@@ -26,15 +26,15 @@ signal attack_started(hit_chance: float) # emited by units attack children
 signal died(killer_team: int)  ## NO_TEAM if the killer is unknown
 signal grown(size: float)  ## Sprite size multiplier after a kill.
 
-@export var max_health := 100
+@export var max_health := 2
 @export var seconds_per_hex := 0.2
-@export_range(0.0, 100.0) var dodge_chance := 10.0
-@export_group("Growth")
-@export var max_growth_kills := 5
-@export var health_per_kill := 20
-@export var size_per_kill := 0.1
-@export var aggro_per_kill := 0.5  ## Cells taken off the distance when enemies pick targets.
-@export var vulnerability_per_kill := 0.1  ## Added to a hit chance multiplier.
+@export_range(0.0, 100.0) var dodge_chance := 0.0
+@export_group("Leveling")
+@export var max_level := 5
+@export var health_per_level := 2
+@export var size_per_level := 0.1
+@export var aggro_per_level := 0.5  ## Cells taken off the distance when enemies pick targets.
+@export var vulnerability_per_level := 0.1  ## Added to a hit chance multiplier.
 
 @onready var sprite: AnimatedSprite3D = %Sprite
 @onready var aura_sprite: AnimatedSprite3D = %AuraSprite
@@ -47,6 +47,7 @@ var username := ""
 var hex: Vector2i  ## Current cell or the reserved destination while MOVING
 var attacks: Array[Attack]
 var kills := 0
+var level := 0
 var aggro := 0.0
 var vulnerability := 1.0  ## Multiplier on the hit chance of attacks against this unit.
 
@@ -148,20 +149,25 @@ func take_damage(amount: int, attacker_team := NO_TEAM, attacker: Unit = null) -
 		state = State.IDLE
 
 
-## Grows, heals and increases units aggro.
 func add_kill() -> void:
 	kills += 1
-	if kills > max_growth_kills:
+	level_up(1)
+
+
+func level_up(added_level: int) -> void:
+	added_level = mini(added_level, max_level - level)
+	if added_level <= 0:
 		return
+	level += added_level
 	
-	max_health += health_per_kill
+	max_health += health_per_level * added_level
 	health = max_health
 	health_changed.emit(health, max_health)
 	
-	aggro += aggro_per_kill
-	vulnerability += vulnerability_per_kill
+	aggro += aggro_per_level * added_level
+	vulnerability += vulnerability_per_level * added_level
 	
-	var size := 1.0 + size_per_kill * kills
+	var size := 1.0 + size_per_level * level
 	_sprite_rest = _sprite_base * Vector3(1.0, size, 1.0)
 	sprite.position = _sprite_rest
 	create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT).tween_property(sprite, "scale", _sprite_scale * size, 0.3)
@@ -176,7 +182,7 @@ func play_sound(sound: StringName) -> void:
 	else:
 		audio.volume_db = 0.0
 	
-	var size := 1.0 + size_per_kill * kills * 2
+	var size := 1.0 + size_per_level * level * 2
 	audio.pitch_scale = randf_range(0.5, 1.5) / size 
 	audio.stream = SOUNDS.get(sound)
 	audio.play()
