@@ -1,6 +1,12 @@
 extends Node
 
+signal twitch_connected
+
+const TWITCH_AUTH_WINDOW = preload("uid://dath11x8qpyo1")
+
 @export var twitch_chat: TwitchChat
+
+var _auth_window: TwitchAuthWindow
 
 
 func _ready() -> void:
@@ -8,12 +14,18 @@ func _ready() -> void:
 	if not user:
 		return
 	
-	print("Connected Twitch account: %s (ID: %s)" % [user.display_name, user.id])
 	await _connect_chat(user)
 
 
 func _setup() -> TwitchUser:
 	var twitch_service := TwitchService.instance
+	
+	var validation = await twitch_service.auth.token_handler.validate_token()
+	if validation != null:
+		var response_code: int = validation.response_code
+		if response_code != 200 and response_code != 401: # 401 = token was revoked
+			printerr("Failed to validate Twitch token. HTTP: ", response_code)
+			return null
 	
 	var setup_success: bool = await twitch_service.setup()
 	if not setup_success:
@@ -25,6 +37,7 @@ func _setup() -> TwitchUser:
 		printerr("Failed to get Twitch user")
 		return null
 	
+	twitch_connected.emit()
 	return user
 
 
@@ -34,5 +47,10 @@ func _connect_chat(twitch_user: TwitchUser) -> void:
 	
 	twitch_chat.broadcaster_user = twitch_user
 	await twitch_chat.subscribe()
-	
-	print("Twitch chat connected.")
+
+
+func _on_twitch_service_device_code_requested(device_code: RefCounted) -> void:
+	TwitchService.instance.token.authorized.connect(func(): if _auth_window: _auth_window.close(), CONNECT_ONE_SHOT)
+	_auth_window = TWITCH_AUTH_WINDOW.instantiate()
+	_auth_window.device_code = device_code
+	add_child(_auth_window)

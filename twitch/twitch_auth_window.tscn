@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://dath11x8qpyo1"]
+
+[ext_resource type="Script" uid="uid://b4enn3sxnl07l" path="res://twitch/twitch_auth_window.gd" id="1_xfuh0"]
+
+[node name="TwitchAuthWindow" type="Window" unique_id=378284847]
+oversampling_override = 1.0
+title = "RooKit - Activation"
+initial_position = 2
+size = Vector2i(400, 150)
+transient = true
+exclusive = true
+unresizable = true
+minimize_disabled = true
+maximize_disabled = true
+script = ExtResource("1_xfuh0")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1227892917]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=919829357]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=1455500259]
+layout_mode = 2
+alignment = 1
+
+[node name="Preamble" type="RichTextLabel" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=2043018345]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "[b]Requires Activation[/b]
+Visit [url=https://www.twitch.tv/activate]twitch.tv/activate[/url] and use code:"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="Code" type="RichTextLabel" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=129960801]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+
+[node name="Open" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1659908726]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 20
+text = "Open in Browser"

@@ -4,6 +4,7 @@ extends Node
 signal stream_stats_updated(stats: Dictionary)
 signal stream_stats_error(message: String)
 
+@export var main: Node
 @export var poll_rate: int = 60
 @export var overwrite_user_id: String
 
@@ -16,6 +17,8 @@ var current_user_id: String
 
 
 func _ready() -> void:
+	await main.twitch_connected
+	
 	var service = TwitchService.instance
 	
 	twitch_api = service.get_node("API")

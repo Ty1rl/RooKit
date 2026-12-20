@@ -1,5 +1,6 @@
 extends ItemList
 
+@export var main: Node
 @export var scene_parent: Node
 @export var twitch_chat: TwitchChat
 @export var stream_status: StreamStatus
@@ -31,6 +32,8 @@ func _ready() -> void:
 	
 	for scene_name in scenes.keys():
 		add_item(scene_name)
+	
+	await main.twitch_connected
 	
 	select(1)
 	_switch_to(get_item_text(1))

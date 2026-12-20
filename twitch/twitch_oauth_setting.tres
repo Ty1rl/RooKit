@@ -9,4 +9,4 @@ token_url = "https://id.twitch.tv/oauth2/token"
 authorization_url = "https://id.twitch.tv/oauth2/authorize"
 device_authorization_url = "https://id.twitch.tv/oauth2/device"
 client_id = "qcsthtmfi3h64hzypbominssm1rws9"
-authorization_flow = 1
+authorization_flow = 2

@@ -57,8 +57,9 @@ condition = {
 }
 metadata/_custom_type_script = "uid://bol5ltrjr6ux8"
 
-[node name="StreamStatus" type="Node" parent="." unique_id=162539045]
+[node name="StreamStatus" type="Node" parent="." unique_id=162539045 node_paths=PackedStringArray("main")]
 script = ExtResource("5_4c57u")
+main = NodePath("..")
 metadata/_custom_type_script = "uid://clf0k2rj32rl2"
 
 [node name="PunchClock" type="Node" parent="." unique_id=2059603987 node_paths=PackedStringArray("twitch_chat")]
@@ -108,10 +109,11 @@ grow_vertical = 2
 [node name="SideVBox" type="VBoxContainer" parent="Controls/HBoxContainer" unique_id=526814592]
 layout_mode = 2
 
-[node name="SceneSwitcher" parent="Controls/HBoxContainer/SideVBox" unique_id=1533124351 node_paths=PackedStringArray("scene_parent", "twitch_chat", "stream_status", "punch_clock", "jade_coin") instance=ExtResource("5_lquwl")]
+[node name="SceneSwitcher" parent="Controls/HBoxContainer/SideVBox" unique_id=1533124351 node_paths=PackedStringArray("main", "scene_parent", "twitch_chat", "stream_status", "punch_clock", "jade_coin") instance=ExtResource("5_lquwl")]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 size_flags_vertical = 3
+main = NodePath("../../../..")
 scene_parent = NodePath("../../CenterVBox/PreviewMargin/PreviewFrame/PreviewViewportContainer/SpectatorSubViewport")
 twitch_chat = NodePath("../../../../Events/TwitchChat")
 stream_status = NodePath("../../../../StreamStatus")
@@ -163,3 +165,5 @@ subscription_message_event = NodePath("../../../../../../../../Events/Subscripti
 [node name="TTSController" parent="Controls/HBoxContainer/CenterVBox" unique_id=1650023206 node_paths=PackedStringArray("tts_bot") instance=ExtResource("5_7mycd")]
 layout_mode = 2
 tts_bot = NodePath("../PreviewMargin/PreviewFrame/PreviewViewportContainer/SpectatorSubViewport/TTSBot")
+
+[connection signal="device_code_requested" from="TwitchService" to="." method="_on_twitch_service_device_code_requested"]
