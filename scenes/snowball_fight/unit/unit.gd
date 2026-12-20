@@ -68,13 +68,13 @@ var state := State.IDLE:
 
 func _ready() -> void:
 	attacks.assign(find_children("*", "Attack", false, false))
-	sprite.flip_h = team % 2 == 1
 	_sprite_base = sprite.position
 	_sprite_scale = sprite.scale
 	_sprite_rest = _sprite_base
 	
 	if team == TeamsMode.RED:
 		sprite.sprite_frames = preload("uid://bk2emlqq6l6mr")
+		sprite.flip_h = true
 	else:
 		sprite.sprite_frames = preload("uid://dbx1pn8lchnen")
 	

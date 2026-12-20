@@ -33,17 +33,17 @@ ambient_light_color = Color(1, 1, 1, 1)
 
 [sub_resource type="Curve3D" id="Curve3D_1b18r"]
 _data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -8, 0, 14.088, 0, 0, 0, 0, 0, 0, -11, 0, 10, 0, 0, 0, 0, 0, 0, -11, 0, -9, 0, 0, 0, 0, 0, 0, -4, 0, -9),
-"tilts": PackedFloat32Array(0, 0, 0, 0)
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -11, 0, 15, 0, 0, 0, 0, 0, 0, -11, 0, -9, 0, 0, 0, 0, 0, 0, -4, 0, -9),
+"tilts": PackedFloat32Array(0, 0, 0)
 }
-point_count = 4
+point_count = 3
 
 [sub_resource type="Curve3D" id="Curve3D_ri4qs"]
 _data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 8, 0, 14, 0, 0, 0, 0, 0, 0, 11, 0, 10, 0, 0, 0, 0, 0, 0, 11, 0, -9, 0, 0, 0, 0, 0, 0, 4, 0, -9),
-"tilts": PackedFloat32Array(0, 0, 0, 0)
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 11, 0, 15, 0, 0, 0, 0, 0, 0, 11, 0, -9, 0, 0, 0, 0, 0, 0, 4, 0, -9),
+"tilts": PackedFloat32Array(0, 0, 0)
 }
-point_count = 4
+point_count = 3
 
 [sub_resource type="Resource" id="Resource_bhpqk"]
 script = ExtResource("3_qw5qk")
