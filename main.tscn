@@ -12,7 +12,15 @@
 [ext_resource type="Script" uid="uid://bh2ojwyx7ja2h" path="res://scripts/spectator_stream.gd" id="6_kek77"]
 [ext_resource type="Script" uid="uid://b0et1ft4lswvn" path="res://scenes/panda_corp/jade_coin.gd" id="7_dg77c"]
 [ext_resource type="PackedScene" uid="uid://b5jiag0odlso6" path="res://scenes/ui/status_panel.tscn" id="10_efxa6"]
-[ext_resource type="Script" uid="uid://c5qbsi31k50id" path="res://scripts/preview_frame.gd" id="11_ycdy4"]
+[ext_resource type="Texture2D" uid="uid://pynd5x20j00l" path="res://assets/icons/popout.svg" id="12_vivmo"]
+[ext_resource type="Script" uid="uid://bcqvm236amo05" path="res://input_texture.gd" id="12_w48qg"]
+[ext_resource type="Script" uid="uid://6lc3lspvlt1l" path="res://scripts/popout_window.gd" id="14_w48qg"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_a28lp"]
+viewport_path = NodePath("MainSubViewport")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_ycdy4"]
+viewport_path = NodePath("MainSubViewport")
 
 [node name="Main" type="Node" unique_id=269133433 node_paths=PackedStringArray("twitch_chat")]
 script = ExtResource("1_0xm2m")
@@ -65,6 +73,7 @@ metadata/_custom_type_script = "uid://clf0k2rj32rl2"
 [node name="PunchClock" type="Node" parent="." unique_id=2059603987 node_paths=PackedStringArray("twitch_chat")]
 script = ExtResource("4_272bh")
 twitch_chat = NodePath("../Events/TwitchChat")
+debug_fill = true
 metadata/_custom_type_script = "uid://riu72l0b14vv"
 
 [node name="JadeCoin" type="Node" parent="." unique_id=1769218291 node_paths=PackedStringArray("gift_subscription_event", "bits_used_event", "stream_status", "punch_clock")]
@@ -75,12 +84,24 @@ stream_status = NodePath("../StreamStatus")
 punch_clock = NodePath("../PunchClock")
 metadata/_custom_type_script = "uid://b0et1ft4lswvn"
 
-[node name="SpectatorStreamExporter" type="SpectatorStreamExporter" parent="." unique_id=1362369574 node_paths=PackedStringArray("spectator_sub_viewport")]
-target_viewport = NodePath("../Controls/HBoxContainer/CenterVBox/PreviewMargin/PreviewFrame/PreviewViewportContainer/SpectatorSubViewport")
+[node name="SpectatorStream" type="SpectatorStreamExporter" parent="." unique_id=1738633131 node_paths=PackedStringArray("spectator_sub_viewport")]
+target_viewport = NodePath("../MainSubViewport")
 stream_name = "RooKit"
 target_fps = 60
 script = ExtResource("6_kek77")
-spectator_sub_viewport = NodePath("../Controls/HBoxContainer/CenterVBox/PreviewMargin/PreviewFrame/PreviewViewportContainer/SpectatorSubViewport")
+spectator_sub_viewport = NodePath("../MainSubViewport")
+
+[node name="MainSubViewport" type="SubViewport" parent="." unique_id=1629419129]
+unique_name_in_owner = true
+transparent_bg = true
+handle_input_locally = false
+physics_object_picking = true
+physics_object_picking_first_only = true
+size = Vector2i(1920, 1080)
+render_target_update_mode = 4
+
+[node name="TTSBot" parent="MainSubViewport" unique_id=689248766 node_paths=PackedStringArray("subscription_message_event") instance=ExtResource("3_h2yge")]
+subscription_message_event = NodePath("../../Events/SubscriptionMessageEvent")
 
 [node name="Controls" type="Control" parent="." unique_id=1932269530]
 layout_mode = 3
@@ -98,73 +119,100 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Controls" unique_id=365521189]
+[node name="HSplit" type="HSplitContainer" parent="Controls" unique_id=1004861861]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/separation = 8
 
-[node name="SideVBox" type="VBoxContainer" parent="Controls/HBoxContainer" unique_id=526814592]
+[node name="SideVBox" type="VBoxContainer" parent="Controls/HSplit" unique_id=526814592]
 layout_mode = 2
+theme_override_constants/separation = 8
 
-[node name="SceneSwitcher" parent="Controls/HBoxContainer/SideVBox" unique_id=1533124351 node_paths=PackedStringArray("main", "scene_parent", "twitch_chat", "stream_status", "punch_clock", "jade_coin") instance=ExtResource("5_lquwl")]
+[node name="SceneSwitcher" parent="Controls/HSplit/SideVBox" unique_id=1533124351 node_paths=PackedStringArray("main", "scene_parent", "twitch_chat", "stream_status", "punch_clock", "jade_coin", "sub_viewport") instance=ExtResource("5_lquwl")]
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 size_flags_vertical = 3
 main = NodePath("../../../..")
-scene_parent = NodePath("../../CenterVBox/PreviewMargin/PreviewFrame/PreviewViewportContainer/SpectatorSubViewport")
+scene_parent = NodePath("../../../../MainSubViewport")
 twitch_chat = NodePath("../../../../Events/TwitchChat")
 stream_status = NodePath("../../../../StreamStatus")
 punch_clock = NodePath("../../../../PunchClock")
 jade_coin = NodePath("../../../../JadeCoin")
+sub_viewport = NodePath("../../../../MainSubViewport")
 
-[node name="StatusPanel" parent="Controls/HBoxContainer/SideVBox" unique_id=1312458045 node_paths=PackedStringArray("stream_status", "punch_clock") instance=ExtResource("10_efxa6")]
+[node name="StatusPanel" parent="Controls/HSplit/SideVBox" unique_id=1312458045 node_paths=PackedStringArray("stream_status", "punch_clock") instance=ExtResource("10_efxa6")]
 custom_minimum_size = Vector2(120, 120)
 layout_mode = 2
 stream_status = NodePath("../../../../StreamStatus")
 punch_clock = NodePath("../../../../PunchClock")
 
-[node name="CenterVBox" type="VBoxContainer" parent="Controls/HBoxContainer" unique_id=1578579191]
+[node name="CenterVSplit" type="VSplitContainer" parent="Controls/HSplit" unique_id=536894380]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_constants/separation = 8
 
-[node name="PreviewMargin" type="MarginContainer" parent="Controls/HBoxContainer/CenterVBox" unique_id=1202961168]
+[node name="PreviewMargin" type="MarginContainer" parent="Controls/HSplit/CenterVSplit" unique_id=1202961168]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-theme_override_constants/margin_left = 4
-theme_override_constants/margin_top = 4
-theme_override_constants/margin_right = 4
-theme_override_constants/margin_bottom = 4
 
-[node name="PreviewFrame" type="Control" parent="Controls/HBoxContainer/CenterVBox/PreviewMargin" unique_id=410868137 node_paths=PackedStringArray("preview_viewport_container", "preview_viewport")]
+[node name="PreviewHBox" type="HBoxContainer" parent="Controls/HSplit/CenterVSplit/PreviewMargin" unique_id=1312122394]
 layout_mode = 2
-script = ExtResource("11_ycdy4")
-preview_viewport_container = NodePath("PreviewViewportContainer")
-preview_viewport = NodePath("PreviewViewportContainer/SpectatorSubViewport")
+size_flags_vertical = 3
+theme_override_constants/separation = 0
+alignment = 1
 
-[node name="PreviewViewportContainer" type="SubViewportContainer" parent="Controls/HBoxContainer/CenterVBox/PreviewMargin/PreviewFrame" unique_id=1899763390]
-layout_mode = 0
-offset_right = 1920.0
-offset_bottom = 1080.0
+[node name="PreviewPanel" type="PanelContainer" parent="Controls/HSplit/CenterVSplit/PreviewMargin/PreviewHBox" unique_id=563970306]
+layout_mode = 2
 
-[node name="SpectatorSubViewport" type="SubViewport" parent="Controls/HBoxContainer/CenterVBox/PreviewMargin/PreviewFrame/PreviewViewportContainer" unique_id=1629419129]
+[node name="PreviewTexture" type="TextureRect" parent="Controls/HSplit/CenterVSplit/PreviewMargin/PreviewHBox/PreviewPanel" unique_id=1634886636 node_paths=PackedStringArray("target_viewport")]
+layout_mode = 2
+texture = SubResource("ViewportTexture_a28lp")
+expand_mode = 3
+stretch_mode = 5
+script = ExtResource("12_w48qg")
+target_viewport = NodePath("../../../../../../../MainSubViewport")
+metadata/_custom_type_script = "uid://bcqvm236amo05"
+
+[node name="PopoutButton" type="Button" parent="Controls/HSplit/CenterVSplit/PreviewMargin/PreviewHBox" unique_id=1571167134]
 unique_name_in_owner = true
-transparent_bg = true
-handle_input_locally = false
-physics_object_picking = true
-physics_object_picking_first_only = true
-size = Vector2i(1920, 1080)
-render_target_update_mode = 4
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+icon = ExtResource("12_vivmo")
 
-[node name="TTSBot" parent="Controls/HBoxContainer/CenterVBox/PreviewMargin/PreviewFrame/PreviewViewportContainer/SpectatorSubViewport" unique_id=689248766 node_paths=PackedStringArray("subscription_message_event") instance=ExtResource("3_h2yge")]
-subscription_message_event = NodePath("../../../../../../../../Events/SubscriptionMessageEvent")
-
-[node name="TTSController" parent="Controls/HBoxContainer/CenterVBox" unique_id=1650023206 node_paths=PackedStringArray("tts_bot") instance=ExtResource("5_7mycd")]
+[node name="TTSController" parent="Controls/HSplit/CenterVSplit" unique_id=1650023206 node_paths=PackedStringArray("tts_bot") instance=ExtResource("5_7mycd")]
 custom_minimum_size = Vector2(0, 120)
 layout_mode = 2
-tts_bot = NodePath("../PreviewMargin/PreviewFrame/PreviewViewportContainer/SpectatorSubViewport/TTSBot")
+tts_bot = NodePath("../../../../MainSubViewport/TTSBot")
+
+[node name="PopoutWindow" type="Window" parent="." unique_id=1663016290]
+unique_name_in_owner = true
+oversampling_override = 1.0
+title = "RooKit - Output"
+initial_position = 2
+size = Vector2i(1280, 720)
+visible = false
+unresizable = true
+script = ExtResource("14_w48qg")
+
+[node name="PopoutTexture" type="TextureRect" parent="PopoutWindow" unique_id=2145426097 node_paths=PackedStringArray("target_viewport")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("ViewportTexture_ycdy4")
+expand_mode = 3
+stretch_mode = 4
+script = ExtResource("12_w48qg")
+target_viewport = NodePath("../../MainSubViewport")
+metadata/_custom_type_script = "uid://bcqvm236amo05"
 
 [connection signal="device_code_requested" from="TwitchService" to="." method="_on_twitch_service_device_code_requested"]
+[connection signal="pressed" from="Controls/HSplit/CenterVSplit/PreviewMargin/PreviewHBox/PopoutButton" to="PopoutWindow" method="_on_popout_button_pressed"]

@@ -6,8 +6,7 @@ extends ItemList
 @export var stream_status: StreamStatus
 @export var punch_clock: PunchClock
 @export var jade_coin: JadeCoin
-
-@onready var sub_viewport: SubViewport = %SpectatorSubViewport
+@export var sub_viewport: SubViewport
 
 @onready var dependencies := {
 	&"twitch_chat": twitch_chat,
