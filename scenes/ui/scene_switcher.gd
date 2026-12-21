@@ -30,7 +30,8 @@ func _ready() -> void:
 	item_selected.connect(_on_item_selected)
 	
 	for scene_name in scenes.keys():
-		add_item(scene_name)
+		var idx := add_item(scene_name)
+		set_item_tooltip_enabled(idx, false)
 	
 	await main.twitch_connected
 	
