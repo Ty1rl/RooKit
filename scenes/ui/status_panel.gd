@@ -8,6 +8,10 @@ extends PanelContainer
 @onready var viewers_label: Label = %ViewersLabel
 @onready var clockin_label: Label = %ClockinLabel
 @onready var volume_slider: HSlider = %VolumeSlider
+@onready var mute_button: Button = %MuteButton
+
+const SPEAKER = preload("uid://beycrw2n2k608")
+const MUTE = preload("uid://evi110c7rsrg")
 
 var _bus_index: int
 
@@ -18,6 +22,7 @@ func _ready() -> void:
 	
 	_bus_index = AudioServer.get_bus_index("Master")
 	volume_slider.value = db_to_linear(AudioServer.get_bus_volume_db(_bus_index))
+	mute_button.button_pressed = AudioServer.is_bus_mute(_bus_index)
 
 
 func _on_clock_in(_user_id: String, _username: String, _subscribed: bool, _count: String) -> void:
@@ -44,3 +49,19 @@ func _on_stream_stats_updated(stats: Dictionary) -> void:
 func _on_volume_slider_value_changed(value: float) -> void:
 	AudioServer.set_bus_volume_db(_bus_index, linear_to_db(value))
 	SettingsConfig.set_master_volume(value)
+	if value <= 0.0:
+		mute_button.button_pressed = true
+	elif mute_button.button_pressed:
+		mute_button.button_pressed = false
+
+
+func _on_mute_button_toggled(toggled_on: bool) -> void:
+	if toggled_on:
+		mute_button.icon = MUTE
+		AudioServer.set_bus_mute(_bus_index, true)
+		SettingsConfig.set_master_muted(true)
+	else:
+		mute_button.icon = SPEAKER
+		AudioServer.set_bus_mute(_bus_index, false)
+		SettingsConfig.set_master_muted(false)
+		
