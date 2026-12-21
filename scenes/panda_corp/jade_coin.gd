@@ -31,6 +31,8 @@ var total: BigNumber = _zero()
 var user_balances: Dictionary[String, BigNumber] = {} ## user_id -> coins
 var user_history: Dictionary[String, PackedFloat64Array] = {} ## user_id -> balance snapshots flattened as [mantissa, exponent,...]
 
+var _tick_timer := Timer.new() ## Runs only while live, restarts fresh each stream.
+
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
@@ -43,8 +45,17 @@ func _ready() -> void:
 	gift_subscription_event.typed_data_received.connect(_on_gift_subscription)
 	bits_used_event.typed_data_received.connect(_on_bits_used)
 	punch_clock.clock_in.connect(_on_clock_in)
+	stream_status.stream_online.connect(_on_stream_online)
+	stream_status.stream_offline.connect(_on_stream_offline)
 	
-	_update_loop.call_deferred()
+	_tick_timer.wait_time = update_rate
+	_tick_timer.ignore_time_scale = true
+	_tick_timer.process_mode = Node.PROCESS_MODE_ALWAYS
+	_tick_timer.timeout.connect(_on_tick)
+	add_child(_tick_timer)
+	if stream_status.is_live:
+		_tick_timer.start()
+	
 	_autosave_loop.call_deferred()
 
 
@@ -66,7 +77,18 @@ func get_previous_gain(user_id: String) -> BigNumber:
 	return _snapshot_at(user_id, 0).minus(previous) if previous else _zero()
 
 
+func _on_stream_online() -> void:
+	_tick_timer.start()
+
+
+func _on_stream_offline() -> void:
+	_tick_timer.stop()
+	_save()
+
+
 func _on_gift_subscription(data: Variant) -> void:
+	if not stream_status.is_live:
+		return
 	var event := data as TwitchESChannelSubscriptionGift.Event
 	if not event.is_anonymous:
 		var gain := _credit_user(event.user_id, 5 * event.total)
@@ -74,6 +96,8 @@ func _on_gift_subscription(data: Variant) -> void:
 
 
 func _on_bits_used(data: Variant) -> void:
+	if not stream_status.is_live:
+		return
 	var event := data as TwitchESChannelBitsUse.Event
 	@warning_ignore("integer_division")
 	var gain := _credit_user(event.user_id, event.bits / 100) # 1 per 100 bits
@@ -81,22 +105,22 @@ func _on_bits_used(data: Variant) -> void:
 
 
 func _on_clock_in(user_id: String, _username: String, _subscribed: bool, _count: String) -> void:
+	if not stream_status.is_live:
+		return
 	_record_history(user_id)
 	var gain := _credit_user(user_id, 1)
 	_update_total(gain)
 
 
-func _update_loop() -> void:
-	while is_inside_tree():
-		await get_tree().create_timer(update_rate, true, false, true).timeout
-		@warning_ignore("integer_division")
-		var tick_gain := 1 + punch_clock.count / 100 # +1 per 100 clocked in
-		
-		var gain: int = 0
-		for user_id in punch_clock.users_clocked_in:
-			gain += _credit_user(user_id, tick_gain)
-		
-		_update_total(gain)
+func _on_tick() -> void:
+	@warning_ignore("integer_division")
+	var tick_gain := 1 + punch_clock.count / 100 # +1 per 100 clocked in
+	
+	var gain: int = 0
+	for user_id in punch_clock.users_clocked_in:
+		gain += _credit_user(user_id, tick_gain)
+	
+	_update_total(gain)
 
 
 func _autosave_loop() -> void:

@@ -4,6 +4,7 @@ extends Node
 signal clock_in(user_id: String, username: String, subscribed: bool, count: String)
 
 @export var twitch_chat: TwitchChat
+@export var stream_status: StreamStatus
 @export var trigger_string: String = "rooSit"
 @export_group("Debug")
 @export var debug_fill := false
@@ -19,12 +20,21 @@ var _num_regex := RegEx.new()
 func _ready() -> void:
 	_num_regex.compile("(?<!^)(?=(\\d{3})+$)")
 	twitch_chat.message_received.connect(_on_chat_message_received)
+	stream_status.stream_online.connect(_on_stream_online)
 	
 	if debug_fill:
 		_debug_loop()
 
 
+func _on_stream_online() -> void:
+	users_clocked_in.clear()
+	count = 0
+
+
 func _on_chat_message_received(chat_message: TwitchChatMessage) -> void:
+	if not stream_status.is_live:
+		return
+	
 	if trigger_string not in chat_message.message.text:
 		return
 	
@@ -102,6 +112,8 @@ func _debug_loop():
 	
 	while is_inside_tree():
 		await get_tree().create_timer(debug_fill_rate, true, false, true).timeout
+		if not stream_status.is_live:
+			continue
 		count += 1
 		var formated_count := format_count(count)
 		clock_in.emit("0", _test_names.pick_random(), false, formated_count)

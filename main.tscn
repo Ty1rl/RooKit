@@ -38,6 +38,24 @@ api = NodePath("../../TwitchService/API")
 subscribe_on_ready = false
 metadata/_custom_type_script = "uid://dcq1bvfrqimqq"
 
+[node name="StreamOnlineEvent" type="Node" parent="Events" unique_id=1546425106 node_paths=PackedStringArray("eventsub")]
+script = ExtResource("3_1bvp3")
+eventsub = NodePath("../../TwitchService/EventSub")
+subscription = 72
+condition = {
+&"broadcaster_user_id": ""
+}
+metadata/_custom_type_script = "uid://bol5ltrjr6ux8"
+
+[node name="StreamOfflineEvent" type="Node" parent="Events" unique_id=1175886997 node_paths=PackedStringArray("eventsub")]
+script = ExtResource("3_1bvp3")
+eventsub = NodePath("../../TwitchService/EventSub")
+subscription = 73
+condition = {
+&"broadcaster_user_id": ""
+}
+metadata/_custom_type_script = "uid://bol5ltrjr6ux8"
+
 [node name="SubscriptionMessageEvent" type="Node" parent="Events" unique_id=1795592896 node_paths=PackedStringArray("eventsub")]
 script = ExtResource("3_1bvp3")
 eventsub = NodePath("../../TwitchService/EventSub")
@@ -65,14 +83,17 @@ condition = {
 }
 metadata/_custom_type_script = "uid://bol5ltrjr6ux8"
 
-[node name="StreamStatus" type="Node" parent="." unique_id=162539045 node_paths=PackedStringArray("main")]
+[node name="StreamStatus" type="Node" parent="." unique_id=162539045 node_paths=PackedStringArray("main", "stream_online_event", "stream_offline_event")]
 script = ExtResource("5_4c57u")
 main = NodePath("..")
+stream_online_event = NodePath("../Events/StreamOnlineEvent")
+stream_offline_event = NodePath("../Events/StreamOfflineEvent")
 metadata/_custom_type_script = "uid://clf0k2rj32rl2"
 
-[node name="PunchClock" type="Node" parent="." unique_id=2059603987 node_paths=PackedStringArray("twitch_chat")]
+[node name="PunchClock" type="Node" parent="." unique_id=2059603987 node_paths=PackedStringArray("twitch_chat", "stream_status")]
 script = ExtResource("4_272bh")
 twitch_chat = NodePath("../Events/TwitchChat")
+stream_status = NodePath("../StreamStatus")
 debug_fill = true
 metadata/_custom_type_script = "uid://riu72l0b14vv"
 
