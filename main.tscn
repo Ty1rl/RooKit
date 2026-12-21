@@ -122,8 +122,9 @@ physics_object_picking_first_only = true
 size = Vector2i(1920, 1080)
 render_target_update_mode = 4
 
-[node name="TTSBot" parent="MainSubViewport" unique_id=689248766 node_paths=PackedStringArray("subscription_message_event") instance=ExtResource("3_h2yge")]
+[node name="TTSBot" parent="MainSubViewport" unique_id=689248766 node_paths=PackedStringArray("subscription_message_event", "bits_used_event") instance=ExtResource("3_h2yge")]
 subscription_message_event = NodePath("../../Events/SubscriptionMessageEvent")
+bits_used_event = NodePath("../../Events/BitsUsedEvent")
 
 [node name="Controls" type="Control" parent="." unique_id=1932269530]
 layout_mode = 3
