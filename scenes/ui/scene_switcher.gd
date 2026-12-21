@@ -45,6 +45,7 @@ func _on_item_selected(index: int) -> void:
 	
 	var scene_name := get_item_text(index)
 	if scene_name == &"Blank":
+		sub_viewport.transparent_bg = true
 		active_scene.queue_free()
 		active_scene = null
 	else:

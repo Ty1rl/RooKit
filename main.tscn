@@ -5,12 +5,12 @@
 [ext_resource type="Script" uid="uid://bol5ltrjr6ux8" path="res://addons/twitcher/eventsub/twitch_event_listener.gd" id="3_1bvp3"]
 [ext_resource type="Script" uid="uid://dcq1bvfrqimqq" path="res://addons/twitcher/chat/twitch_chat.gd" id="3_5vw27"]
 [ext_resource type="PackedScene" uid="uid://gnhgtgwtbrp7" path="res://scenes/tts_bot/tts_bot.tscn" id="3_h2yge"]
-[ext_resource type="Script" uid="uid://riu72l0b14vv" path="res://scenes/panda_corp/punch_clock.gd" id="4_272bh"]
+[ext_resource type="Script" uid="uid://riu72l0b14vv" path="res://scripts/punch_clock.gd" id="4_272bh"]
 [ext_resource type="Script" uid="uid://clf0k2rj32rl2" path="res://scripts/stream_status.gd" id="5_4c57u"]
 [ext_resource type="PackedScene" uid="uid://c622kdn1y80ys" path="res://scenes/tts_bot/tts_controller.tscn" id="5_7mycd"]
 [ext_resource type="PackedScene" uid="uid://btxfuxlctuwyd" path="res://scenes/ui/scene_switcher.tscn" id="5_lquwl"]
 [ext_resource type="Script" uid="uid://bh2ojwyx7ja2h" path="res://scripts/spectator_stream.gd" id="6_kek77"]
-[ext_resource type="Script" uid="uid://b0et1ft4lswvn" path="res://scenes/panda_corp/jade_coin.gd" id="7_dg77c"]
+[ext_resource type="Script" uid="uid://b0et1ft4lswvn" path="res://scripts/jade_coin.gd" id="7_dg77c"]
 [ext_resource type="PackedScene" uid="uid://b5jiag0odlso6" path="res://scenes/ui/status_panel.tscn" id="10_efxa6"]
 [ext_resource type="Texture2D" uid="uid://pynd5x20j00l" path="res://assets/icons/popout.svg" id="12_vivmo"]
 [ext_resource type="Script" uid="uid://bcqvm236amo05" path="res://input_texture.gd" id="12_w48qg"]
@@ -88,6 +88,7 @@ script = ExtResource("5_4c57u")
 main = NodePath("..")
 stream_online_event = NodePath("../Events/StreamOnlineEvent")
 stream_offline_event = NodePath("../Events/StreamOfflineEvent")
+force_live = true
 metadata/_custom_type_script = "uid://clf0k2rj32rl2"
 
 [node name="PunchClock" type="Node" parent="." unique_id=2059603987 node_paths=PackedStringArray("twitch_chat", "stream_status")]
@@ -214,6 +215,7 @@ tts_bot = NodePath("../../../../MainSubViewport/TTSBot")
 
 [node name="PopoutWindow" type="Window" parent="." unique_id=1663016290]
 unique_name_in_owner = true
+transparent_bg = true
 oversampling_override = 1.0
 title = "RooKit - Output"
 initial_position = 2
