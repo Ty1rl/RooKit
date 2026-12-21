@@ -10,5 +10,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_font_sizes/font_size = 12
 theme_override_styles/cursor_unfocused = SubResource("StyleBoxEmpty_4blun")
 script = ExtResource("1_4blun")

@@ -3,49 +3,62 @@
 [ext_resource type="Script" uid="uid://bj4vpgks2yocw" path="res://scenes/ui/status_panel.gd" id="1_x002m"]
 
 [node name="StatusPanel" type="PanelContainer" unique_id=1312458045]
-custom_minimum_size = Vector2(0, 150)
 script = ExtResource("1_x002m")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=613060506]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1617415639]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=613060506]
 layout_mode = 2
 
-[node name="APILabel" type="Label" parent="VBoxContainer" unique_id=1477673256]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=561595062]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=401678005]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 12
+text = "Volume"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="VolumeSlider" type="HSlider" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=795558532]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.1
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer" unique_id=527586575]
+layout_mode = 2
+
+[node name="APILabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1477673256]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
 text = "API: Disconnected"
 
-[node name="StreamLabel" type="Label" parent="VBoxContainer" unique_id=1327949803]
+[node name="StreamLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1327949803]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
 text = "Stream: Offline"
 
-[node name="ViewersLabel" type="Label" parent="VBoxContainer" unique_id=862389366]
+[node name="ViewersLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=862389366]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
 text = "Viewers: 0"
 
-[node name="ClockinLabel" type="Label" parent="VBoxContainer" unique_id=1477229049]
+[node name="ClockinLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1477229049]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
 text = "Clocked In: 0"
 
-[node name="JadeCoinLabel" type="Label" parent="VBoxContainer" unique_id=699743472]
-layout_mode = 2
-theme_override_font_sizes/font_size = 12
-text = "__ JadeCoin ________"
-
-[node name="JadeCoinGainLabel" type="Label" parent="VBoxContainer" unique_id=1196213831]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 12
-text = "Gained: 0"
-
-[node name="JadeCoinTotalLabel" type="Label" parent="VBoxContainer" unique_id=1025405806]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 12
-text = "Total: 0"
+[connection signal="value_changed" from="MarginContainer/VBoxContainer/HBoxContainer/VolumeSlider" to="." method="_on_volume_slider_value_changed"]

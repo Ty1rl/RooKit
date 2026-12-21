@@ -4,22 +4,17 @@ extends Control
 @export var upcoming_count := 1
 @export var history_count := 1
 
-@onready var volume_slider: HSlider = %VolumeSlider
 @onready var pause_button: Button = %PauseButton
 @onready var history_label: RichTextLabel = %HistoryLabel
 @onready var pending_label: RichTextLabel = %PendingLabel
 
 var _queue: TTSQueue
-var _bus_index: int
 
 
 func _ready() -> void:
 	if not tts_bot:
 		printerr("TTSController: tts bot not set")
 		return
-	
-	_bus_index = AudioServer.get_bus_index("Master")
-	volume_slider.value = db_to_linear(AudioServer.get_bus_volume_db(_bus_index))
 	
 	_queue = tts_bot.queue
 	
@@ -57,8 +52,3 @@ func _on_pause_button_toggled(toggled_on: bool) -> void:
 
 func _on_skip_button_pressed() -> void:
 	_queue.skip()
-
-
-func _on_volume_slider_value_changed(value: float) -> void:
-	AudioServer.set_bus_volume_db(_bus_index, linear_to_db(value))
-	SettingsConfig.set_master_volume(value)

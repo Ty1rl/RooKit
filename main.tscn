@@ -110,7 +110,7 @@ grow_vertical = 2
 layout_mode = 2
 
 [node name="SceneSwitcher" parent="Controls/HBoxContainer/SideVBox" unique_id=1533124351 node_paths=PackedStringArray("main", "scene_parent", "twitch_chat", "stream_status", "punch_clock", "jade_coin") instance=ExtResource("5_lquwl")]
-custom_minimum_size = Vector2(150, 0)
+custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 size_flags_vertical = 3
 main = NodePath("../../../..")
@@ -120,11 +120,11 @@ stream_status = NodePath("../../../../StreamStatus")
 punch_clock = NodePath("../../../../PunchClock")
 jade_coin = NodePath("../../../../JadeCoin")
 
-[node name="StatusPanel" parent="Controls/HBoxContainer/SideVBox" unique_id=1312458045 node_paths=PackedStringArray("stream_status", "punch_clock", "jade_coin") instance=ExtResource("10_efxa6")]
+[node name="StatusPanel" parent="Controls/HBoxContainer/SideVBox" unique_id=1312458045 node_paths=PackedStringArray("stream_status", "punch_clock") instance=ExtResource("10_efxa6")]
+custom_minimum_size = Vector2(120, 120)
 layout_mode = 2
 stream_status = NodePath("../../../../StreamStatus")
 punch_clock = NodePath("../../../../PunchClock")
-jade_coin = NodePath("../../../../JadeCoin")
 
 [node name="CenterVBox" type="VBoxContainer" parent="Controls/HBoxContainer" unique_id=1578579191]
 layout_mode = 2
@@ -134,10 +134,10 @@ size_flags_horizontal = 3
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 10
-theme_override_constants/margin_right = 10
-theme_override_constants/margin_bottom = 10
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
 
 [node name="PreviewFrame" type="Control" parent="Controls/HBoxContainer/CenterVBox/PreviewMargin" unique_id=410868137 node_paths=PackedStringArray("preview_viewport_container", "preview_viewport")]
 layout_mode = 2
@@ -163,6 +163,7 @@ render_target_update_mode = 4
 subscription_message_event = NodePath("../../../../../../../../Events/SubscriptionMessageEvent")
 
 [node name="TTSController" parent="Controls/HBoxContainer/CenterVBox" unique_id=1650023206 node_paths=PackedStringArray("tts_bot") instance=ExtResource("5_7mycd")]
+custom_minimum_size = Vector2(0, 120)
 layout_mode = 2
 tts_bot = NodePath("../PreviewMargin/PreviewFrame/PreviewViewportContainer/SpectatorSubViewport/TTSBot")
 
