@@ -1,10 +1,14 @@
 extends Control
 
+const PLAY = preload("uid://d0qo8rjhqjwv3")
+const PAUSE = preload("uid://dwiemhkxefpb6")
+
+
 @export var tts_bot: TTSBot
 @export var upcoming_count := 1
 @export var history_count := 1
 
-@onready var pause_button: Button = %PauseButton
+@onready var play_button: Button = %PlayButton
 @onready var history_label: RichTextLabel = %HistoryLabel
 @onready var pending_label: RichTextLabel = %PendingLabel
 
@@ -38,16 +42,16 @@ func _format(messages: Array) -> String:
 
 func _on_stop_button_pressed() -> void:
 	_queue.skip()
-	pause_button.button_pressed = true
+	play_button.button_pressed = false
 
 
-func _on_pause_button_toggled(toggled_on: bool) -> void:
-	_queue.set_paused(toggled_on)
+func _on_play_button_toggled(toggled_on: bool) -> void:
+	_queue.set_paused(!toggled_on)
 	
 	if toggled_on:
-		pause_button.text = "Play"
+		play_button.icon = PAUSE
 	else:
-		pause_button.text = "Pause"
+		play_button.icon = PLAY
 
 
 func _on_skip_button_pressed() -> void:

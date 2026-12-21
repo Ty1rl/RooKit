@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b5jiag0odlso6"]
 
 [ext_resource type="Script" uid="uid://bj4vpgks2yocw" path="res://scenes/ui/status_panel.gd" id="1_x002m"]
+[ext_resource type="Texture2D" uid="uid://beycrw2n2k608" path="res://assets/icons/speaker.svg" id="2_dvh5f"]
 
 [node name="StatusPanel" type="PanelContainer" unique_id=1312458045]
 script = ExtResource("1_x002m")
@@ -18,13 +19,9 @@ layout_mode = 2
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=561595062]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=401678005]
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=813022600]
 layout_mode = 2
-size_flags_horizontal = 0
-theme_override_font_sizes/font_size = 12
-text = "Volume"
-horizontal_alignment = 1
-vertical_alignment = 2
+texture = ExtResource("2_dvh5f")
 
 [node name="VolumeSlider" type="HSlider" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=795558532]
 unique_name_in_owner = true

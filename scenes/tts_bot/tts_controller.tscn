@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://c622kdn1y80ys"]
 
 [ext_resource type="Script" uid="uid://d2sq028o4matp" path="res://scenes/tts_bot/tts_controller.gd" id="1_raw4j"]
+[ext_resource type="Texture2D" uid="uid://drwipgot6t0fo" path="res://assets/icons/stop.svg" id="2_mq4ua"]
+[ext_resource type="Texture2D" uid="uid://d0qo8rjhqjwv3" path="res://assets/icons/play.svg" id="3_lbgrf"]
+[ext_resource type="Texture2D" uid="uid://cubdbugm5i2bo" path="res://assets/icons/skip.svg" id="3_t4t6b"]
 
 [node name="TTSController" type="PanelContainer" unique_id=1650023206]
 custom_minimum_size = Vector2(0, 117)
@@ -31,24 +34,23 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_font_sizes/font_size = 12
-text = "Stop"
+icon = ExtResource("2_mq4ua")
 
-[node name="PauseButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1665929090]
+[node name="PlayButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1665929090]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_font_sizes/font_size = 12
 toggle_mode = true
-button_pressed = true
-text = "Play"
+icon = ExtResource("3_lbgrf")
 
 [node name="SkipButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1171433365]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_font_sizes/font_size = 12
-text = "Skip >>"
+icon = ExtResource("3_t4t6b")
 
 [node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer" unique_id=465817848]
 layout_mode = 2
@@ -74,5 +76,5 @@ size_flags_horizontal = 3
 theme_override_font_sizes/normal_font_size = 12
 
 [connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/StopButton" to="." method="_on_stop_button_pressed"]
-[connection signal="toggled" from="MarginContainer/VBoxContainer/HBoxContainer/PauseButton" to="." method="_on_pause_button_toggled"]
+[connection signal="toggled" from="MarginContainer/VBoxContainer/HBoxContainer/PlayButton" to="." method="_on_play_button_toggled"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/SkipButton" to="." method="_on_skip_button_pressed"]
