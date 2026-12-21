@@ -6,10 +6,10 @@ extends Node
 ## 1 coin per 100 bits given
 ## Subs 2x all values. 5 year Subs get 3x, 10 Year 4x, 15 Year 5x, etc. 
 
-## The BigNumber objects passed here are the live internal ones.
+## The Big objects passed here are the live internal ones.
 ## Listeners should not mutate it and not store a reference.
-signal total_updated(total: BigNumber, gained: BigNumber)
-signal user_balance_updated(balance: BigNumber, gained: int)
+signal total_updated(total: Big, gained: Big)
+signal user_balance_updated(balance: Big, gained: int)
 
 @export var gift_subscription_event: TwitchEventListener
 @export var bits_used_event: TwitchEventListener
@@ -22,13 +22,20 @@ const CONFIG_PATH := "user://jade_coin.cfg"
 const SAVE_PATH := "user://jade_coin.dat"
 const TEMP_SAVE_PATH := "user://jade_coin.tmp"
 
-const SAVE_VERSION := 3 ## v3: adds user_history. v2: BigNumbers saved as [mantissa, exponent]. v1 plain ints.
+const SAVE_VERSION := 3 ## v3: adds user_history. v2: Big saved as [mantissa, exponent]. v1 plain ints.
 const MAX_USER_HISTORY := 2 ## Balance snapshots kept per user. 2 is the minimum.
 
-var gained: BigNumber = _zero()
-var total: BigNumber = _zero()
+const SHORT_SCALE_SUFFIXES: Array[String] = [
+	"K", "M", "B", "T", "Qa", "Qi", "Sx", "Sp", "Oc", "No", "Dc", "Ud", "Dd", "Td", "Qad", "Qid",
+	"Sxd", "Spd", "Ocd", "Nod", "Vg", "Uvg", "Dvg", "Tvg", "Qavg", "Qivg", "Sxvg", "Spvg", "Ocvg", "Novg",
+	"Tg", "Utg", "Dtg", "Ttg", "Qatg", "Qitg", "Sxtg", "Sptg", "Octg", "Notg", "Qag", "Uqag", "Dqag", "Tqag",
+	"Qaqag", "Qiqag", "Sxqag", "Spqag", "Ocqag", "Noqag", "Qig", "Uqig", "Dqig", "Tqig", "Qaqig", "Qiqig", "Sxqig"
+]
 
-var user_balances: Dictionary[String, BigNumber] = {} ## user_id -> coins
+var gained: Big = Big.new(0)
+var total: Big = Big.new(0)
+
+var user_balances: Dictionary[String, Big] = {} ## user_id -> coins
 var user_history: Dictionary[String, PackedFloat64Array] = {} ## user_id -> balance snapshots flattened as [mantissa, exponent,...]
 
 var _tick_timer := Timer.new() ## Runs only while live, restarts fresh each stream.
@@ -40,6 +47,9 @@ func _notification(what: int) -> void:
 
 
 func _ready() -> void:
+	for i in range(SHORT_SCALE_SUFFIXES.size()):
+		Big.suffixes_aa[i + 1] = SHORT_SCALE_SUFFIXES[i]
+	
 	_load()
 	
 	gift_subscription_event.typed_data_received.connect(_on_gift_subscription)
@@ -60,21 +70,21 @@ func _ready() -> void:
 
 
 ## Returns the live balance object. Don't mutate or store reference to it.
-func get_user_balance(user_id: String) -> BigNumber:
-	var balance: BigNumber = user_balances.get(user_id)
-	return balance if balance != null else _zero()
+func get_user_balance(user_id: String) -> Big:
+	var balance: Big = user_balances.get(user_id)
+	return balance if balance != null else Big.new(0)
 
 
 ## Coins gained during the most recent clock-in.
-func get_current_gain(user_id: String) -> BigNumber:
+func get_current_gain(user_id: String) -> Big:
 	var latest := _snapshot_at(user_id, 0)
-	return get_user_balance(user_id).minus(latest) if latest else _zero()
+	return get_user_balance(user_id).minus(latest) if latest else Big.new(0)
 
 
 ## Coins gained since the previous clock-in.
-func get_previous_gain(user_id: String) -> BigNumber:
+func get_previous_gain(user_id: String) -> Big:
 	var previous := _snapshot_at(user_id, 1)
-	return _snapshot_at(user_id, 0).minus(previous) if previous else _zero()
+	return _snapshot_at(user_id, 0).minus(previous) if previous else Big.new(0)
 
 
 func _on_stream_online() -> void:
@@ -132,12 +142,12 @@ func _autosave_loop() -> void:
 func _credit_user(user_id: String, amount: int) -> int:
 	if amount <= 0:
 		return 0
-	var balance: BigNumber = user_balances.get(user_id)
+	var balance: Big = user_balances.get(user_id)
 	var gain: int = amount * _multiplier(user_id)
 	if balance == null:
-		balance = _zero()
+		balance = Big.new(0)
 		user_balances[user_id] = balance
-	balance.plus_equals(gain)
+	balance.plusEquals(gain)
 	user_balance_updated.emit(balance, gain)
 	return gain
 
@@ -145,8 +155,8 @@ func _credit_user(user_id: String, amount: int) -> int:
 func _update_total(amount: int) -> void:
 	if amount <= 0:
 		return
-	gained.plus_equals(amount)
-	total.plus_equals(amount)
+	gained.plusEquals(amount)
+	total.plusEquals(amount)
 	total_updated.emit(total, gained)
 
 
@@ -157,25 +167,13 @@ func _multiplier(user_id: String) -> int:
 	return 1 if months < 0 else 2 + months / 60
 
 
-## BigNumber.new() defaults to 1.0e0, NOT zero.
-static func _zero() -> BigNumber:
-	var n := BigNumber.new()
-	n.mantissa = 0.0
-	n.exponent = 0
-	return n
-
-
-## Convert history snapshot to a new BigNumber.
-func _snapshot_at(user_id: String, index: int) -> BigNumber:
+## Convert history snapshot to a new Big.
+func _snapshot_at(user_id: String, index: int) -> Big:
 	var history: PackedFloat64Array = user_history.get(user_id, PackedFloat64Array())
 	var i := index * 2
 	if i + 1 >= history.size():
 		return null
-	var n := _zero()
-	n.mantissa = history[i]
-	n.exponent = int(history[i + 1])
-	n.normalize()
-	return n
+	return Big.new(history[i], int(history[i + 1]))
 
 
 ## Pushes a snapshot of the user's balance to the front of their history, dropping the oldest beyond MAX_USER_HISTORY.
@@ -190,20 +188,17 @@ func _record_history(user_id: String) -> void:
 
 
 ## store_var can't serialize objects, so save the raw parts.
-static func _pack(n: BigNumber) -> Array:
+static func _pack(n: Big) -> Array:
 	return [n.mantissa, n.exponent]
 
 
 ## Accepts [mantissa, exponent] (v2) or a plain int/float (v1 saves, old config).
-static func _unpack(value: Variant) -> BigNumber:
-	var n := _zero()
+static func _unpack(value: Variant) -> Big:
 	if value is Array and value.size() == 2:
-		n.mantissa = float(value[0])
-		n.exponent = int(value[1])
-		n.normalize()
-	elif value is int or value is float:
-		n.plus_equals(value)
-	return n
+		return Big.new(float(value[0]), int(value[1]))
+	if value is int or value is float:
+		return Big.new(value)
+	return Big.new(0)
 
 
 func _save() -> void:

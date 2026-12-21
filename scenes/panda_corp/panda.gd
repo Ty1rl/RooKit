@@ -22,8 +22,8 @@ enum States {FOLLOWING, GRABBED, FREE}
 
 var state := States.FOLLOWING
 var username := ""
-var balance: BigNumber = BigNumber.new()
-var previous_gain: BigNumber = BigNumber.new()
+var balance: Big = Big.new(0)
+var previous_gain: Big = Big.new(0)
 var size := 1.0
 var run_direction := 1
 
@@ -36,8 +36,8 @@ func _ready() -> void:
 	user_label.install_effect(_sprite_effect)
 	user_label.text = _sprite_effect.prepare_message("[b]" + username + "[/b]", user_label)
 	
-	var old_balance: BigNumber = balance.minus(previous_gain)
-	coin_label.text = "[img=20]res://scenes/panda_corp/assets/rooJade.png[/img][b]%s[/b]" % old_balance.to_metric_symbol(true)
+	var old_balance: Big = balance.minus(previous_gain)
+	coin_label.text = "[img=20]res://scenes/panda_corp/assets/rooJade.png[/img][b]%s[/b]" % old_balance.toAA(true)
 	
 	# Rigidbodies lose their own scale when unfrozen, so scale the children instead.
 	var factor := scale * size
@@ -120,7 +120,7 @@ func _grab() -> void:
 func _on_animated_sprite_2d_animation_changed() -> void:
 	if animated_sprite.animation == "swipe":
 		await animated_sprite.animation_finished
-		coin_label.text = "[img=20]res://scenes/panda_corp/assets/rooJade.png[/img][b]%s[/b]" % balance.to_metric_symbol(true)
+		coin_label.text = "[img=20]res://scenes/panda_corp/assets/rooJade.png[/img][b]%s[/b]" % balance.toAA(true)
 	
 	if animated_sprite.animation == "enter":
 		user_label.visible = false

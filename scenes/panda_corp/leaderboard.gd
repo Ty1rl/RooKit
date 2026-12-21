@@ -29,7 +29,7 @@ func _update() -> void:
 	var i: int = 0
 	for user in top_five:
 		leader_names.text += "[b]%s[/b]\n" % display_names[i]
-		leader_balances.text += "[b]%s[/b]\n" % jade_coin.get_user_balance(user).to_metric_symbol(true)
+		leader_balances.text += "[b]%s[/b]\n" % jade_coin.get_user_balance(user).toAA(true)
 		i += 1
 
 
@@ -39,15 +39,15 @@ func _get_top(num: int, dict: Dictionary) -> Array[String]:
 		return top
 	
 	for user_id: String in dict:
-		var balance: BigNumber = dict[user_id]
+		var balance: Big = dict[user_id]
 		
 		# List is full and this isn't better than the last place.
-		if top.size() == num and not balance.is_greater_than(dict[top[-1]]):
+		if top.size() == num and not balance.isGreaterThan(dict[top[-1]]):
 			continue
 		
 		# Find the insert position, walk up from the bottom.
 		var i := top.size()
-		while i > 0 and balance.is_greater_than(dict[top[i - 1]]):
+		while i > 0 and balance.isGreaterThan(dict[top[i - 1]]):
 			i -= 1
 		top.insert(i, user_id)
 		
