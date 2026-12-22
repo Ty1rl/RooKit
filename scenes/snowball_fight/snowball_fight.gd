@@ -58,7 +58,7 @@ func _on_start_button_pressed() -> void:
 	director.advance()
 
 
-func _on_auto_check_box_toggled(toggled_on: bool) -> void:
+func _on_auto_button_toggled(toggled_on: bool) -> void:
 	director.auto_advance = toggled_on
 	start_button.disabled = toggled_on
 
