@@ -114,7 +114,6 @@ spectator_sub_viewport = NodePath("../MainSubViewport")
 [node name="MainSubViewport" type="SubViewport" parent="." unique_id=1629419129]
 unique_name_in_owner = true
 transparent_bg = true
-handle_input_locally = false
 physics_object_picking = true
 physics_object_picking_first_only = true
 size = Vector2i(1920, 1080)
@@ -190,11 +189,12 @@ alignment = 1
 
 [node name="PreviewPanel" type="PanelContainer" parent="Controls/HSplit/CenterVSplit/PreviewMargin/PreviewHBox" unique_id=563970306]
 layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="PreviewTexture" type="TextureRect" parent="Controls/HSplit/CenterVSplit/PreviewMargin/PreviewHBox/PreviewPanel" unique_id=1634886636 node_paths=PackedStringArray("target_viewport")]
 layout_mode = 2
 texture = SubResource("ViewportTexture_a28lp")
-expand_mode = 3
+expand_mode = 1
 stretch_mode = 5
 script = ExtResource("12_w48qg")
 target_viewport = NodePath("../../../../../../../MainSubViewport")
@@ -220,6 +220,7 @@ title = "RooKit - Output"
 initial_position = 2
 size = Vector2i(1280, 720)
 visible = false
+min_size = Vector2i(854, 480)
 script = ExtResource("14_w48qg")
 
 [node name="PopoutTexture" type="TextureRect" parent="PopoutWindow" unique_id=2145426097 node_paths=PackedStringArray("target_viewport")]
@@ -229,7 +230,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = SubResource("ViewportTexture_ycdy4")
-expand_mode = 3
+expand_mode = 1
 stretch_mode = 4
 script = ExtResource("12_w48qg")
 target_viewport = NodePath("../../MainSubViewport")

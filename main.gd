@@ -10,11 +10,28 @@ var _auth_window: TwitchAuthWindow
 
 
 func _ready() -> void:
+	_dpi_scaling()
+	
 	var user: TwitchUser = await _setup()
 	if not user:
 		return
 	
 	await _connect_chat(user)
+
+
+func _dpi_scaling() -> void:
+	var window := get_window()
+	var screen := window.current_screen
+	var factor := maxf(1.0, snappedf(DisplayServer.screen_get_dpi(screen) / 96.0, 0.25))
+	if DisplayServer.get_name() in ["macOS", "Wayland"]:
+		factor = DisplayServer.screen_get_scale(screen)
+	
+	window.content_scale_factor = factor
+	window.min_size = Vector2i(Vector2(450, 250) * factor)
+	
+	if window.mode == Window.MODE_WINDOWED:
+		var usable := DisplayServer.screen_get_usable_rect(screen).size
+		window.size = Vector2i(Vector2(window.size) * factor).min(usable)
 
 
 func _setup() -> TwitchUser:
