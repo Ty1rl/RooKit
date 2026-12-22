@@ -13,7 +13,7 @@
 [ext_resource type="Script" uid="uid://b0et1ft4lswvn" path="res://scripts/jade_coin.gd" id="7_dg77c"]
 [ext_resource type="PackedScene" uid="uid://b5jiag0odlso6" path="res://scenes/ui/status_panel.tscn" id="10_efxa6"]
 [ext_resource type="Texture2D" uid="uid://pynd5x20j00l" path="res://assets/icons/popout.svg" id="12_vivmo"]
-[ext_resource type="Script" uid="uid://bcqvm236amo05" path="res://input_texture.gd" id="12_w48qg"]
+[ext_resource type="Script" uid="uid://bcqvm236amo05" path="res://scripts/input_texture.gd" id="12_w48qg"]
 [ext_resource type="Script" uid="uid://6lc3lspvlt1l" path="res://scripts/popout_window.gd" id="14_w48qg"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_a28lp"]
