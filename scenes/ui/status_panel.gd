@@ -26,7 +26,7 @@ func _ready() -> void:
 
 
 func _on_clock_in(_user_id: String, _username: String, _subscribed: bool, _count: String) -> void:
-	clockin_label.text = "Clocked In: " + str(punch_clock.count)
+	clockin_label.text = str(punch_clock.count)
 
 
 func _on_stream_stats_updated(stats: Dictionary) -> void:
@@ -34,16 +34,16 @@ func _on_stream_stats_updated(stats: Dictionary) -> void:
 	var viewer_count: int = stats.get("viewer_count")
 	
 	if stream_status.current_user_id:
-		api_label.text = "API: Connected"
+		api_label.text = "Connected"
 	else:
-		api_label.text = "API: Disconnected"
+		api_label.text = "Disconnected"
 	
 	if is_live:
-		stream_label.text = "Stream: Online"
-		viewers_label.text = "Viewers: " + str(viewer_count)
+		stream_label.text = "Online"
+		viewers_label.text = str(viewer_count)
 	else:
-		stream_label.text = "Stream: Offline"
-		viewers_label.text = "Viewers: 0"
+		stream_label.text = "Offline"
+		viewers_label.text = "0"
 
 
 func _on_volume_slider_value_changed(value: float) -> void:

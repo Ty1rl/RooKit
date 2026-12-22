@@ -2,6 +2,10 @@
 
 [ext_resource type="Script" uid="uid://bj4vpgks2yocw" path="res://scenes/ui/status_panel.gd" id="1_x002m"]
 [ext_resource type="Texture2D" uid="uid://beycrw2n2k608" path="res://assets/icons/speaker.svg" id="2_dvh5f"]
+[ext_resource type="Texture2D" uid="uid://cgqo01tfhnrv1" path="res://assets/icons/signal.svg" id="3_7ugt6"]
+[ext_resource type="Texture2D" uid="uid://byx5gogmqpwcu" path="res://assets/icons/camera.svg" id="4_fcqgw"]
+[ext_resource type="Texture2D" uid="uid://ccev6b0ct8msj" path="res://assets/icons/people.svg" id="5_fcqgw"]
+[ext_resource type="Texture2D" uid="uid://cx7gtorcg7a5" path="res://assets/icons/clock.svg" id="6_6xie1"]
 
 [node name="StatusPanel" type="PanelContainer" unique_id=1312458045]
 script = ExtResource("1_x002m")
@@ -36,30 +40,63 @@ step = 0.01
 
 [node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer" unique_id=527586575]
 layout_mode = 2
+theme_override_constants/separation = 0
 
-[node name="APILabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1477673256]
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1900259401]
+layout_mode = 2
+tooltip_text = "Twitch API"
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1377761226]
+layout_mode = 2
+texture = ExtResource("3_7ugt6")
+
+[node name="APILabel" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1477673256]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
-text = "API: Disconnected"
+text = "Disconnected"
 
-[node name="StreamLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1327949803]
+[node name="HBoxContainer3" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1921468844]
+layout_mode = 2
+tooltip_text = "Stream"
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer3" unique_id=640653095]
+layout_mode = 2
+texture = ExtResource("4_fcqgw")
+
+[node name="StreamLabel" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer3" unique_id=1327949803]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
-text = "Stream: Offline"
+text = "Offline"
 
-[node name="ViewersLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=862389366]
+[node name="HBoxContainer4" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1364722642]
+layout_mode = 2
+tooltip_text = "Viewers"
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer4" unique_id=1479589554]
+layout_mode = 2
+texture = ExtResource("5_fcqgw")
+
+[node name="ViewersLabel" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer4" unique_id=862389366]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
-text = "Viewers: 0"
+text = "0"
 
-[node name="ClockinLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1477229049]
+[node name="HBoxContainer5" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1175097532]
+layout_mode = 2
+tooltip_text = "Clocked-in"
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer5" unique_id=134132596]
+layout_mode = 2
+texture = ExtResource("6_6xie1")
+
+[node name="ClockinLabel" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer5" unique_id=1477229049]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
-text = "Clocked In: 0"
+text = "0"
 
 [connection signal="toggled" from="MarginContainer/VBoxContainer/HBoxContainer/MuteButton" to="." method="_on_mute_button_toggled"]
 [connection signal="value_changed" from="MarginContainer/VBoxContainer/HBoxContainer/VolumeSlider" to="." method="_on_volume_slider_value_changed"]
