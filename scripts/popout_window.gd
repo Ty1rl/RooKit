@@ -3,6 +3,11 @@ extends Window
 @onready var preview: Control = %PreviewMargin
 
 
+func _exit_tree() -> void:
+	if visible:
+		SettingsConfig.save_window("popout_window", self)
+
+
 func _ready() -> void:
 	close_requested.connect(_on_close_requested)
 	
@@ -19,6 +24,7 @@ func _on_popout_button_pressed() -> void:
 
 
 func _restore_popout() -> void:
+	SettingsConfig.load_window("popout_window", self)
 	preview.visible = false
 	show()
 

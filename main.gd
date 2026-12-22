@@ -9,6 +9,10 @@ const TWITCH_AUTH_WINDOW = preload("uid://dath11x8qpyo1")
 var _auth_window: TwitchAuthWindow
 
 
+func _exit_tree() -> void:
+	SettingsConfig.save_window("main_window", get_window())
+
+
 func _ready() -> void:
 	_dpi_scaling()
 	
@@ -29,7 +33,7 @@ func _dpi_scaling() -> void:
 	window.content_scale_factor = factor
 	window.min_size = Vector2i(Vector2(450, 250) * factor)
 	
-	if window.mode == Window.MODE_WINDOWED:
+	if window.mode == Window.MODE_WINDOWED and not SettingsConfig.load_window("main_window", window):
 		var usable := DisplayServer.screen_get_usable_rect(screen).size
 		window.size = Vector2i(Vector2(window.size) * factor).min(usable)
 

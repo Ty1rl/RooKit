@@ -31,6 +31,32 @@ func set_preview_popped_out(value: bool) -> void:
 	_save_settings()
 
 
+func save_window(key: String, window: Window) -> void:
+	if window.mode == Window.MODE_MINIMIZED:
+		return
+	
+	var config := ConfigFile.new()
+	config.load(SETTINGS_PATH)
+	config.set_value(key, "rect", Rect2i(window.position, window.size))
+	config.set_value(key, "mode", window.mode)
+	config.save(SETTINGS_PATH)
+
+
+func load_window(key: String, window: Window) -> bool:
+	var config := ConfigFile.new()
+	if config.load(SETTINGS_PATH) != OK or not config.has_section(key):
+		return false
+	
+	var rect: Rect2i = config.get_value(key, "rect")
+	window.size = rect.size
+	# Skip the position if that monitor is no longer there.
+	if DisplayServer.get_screen_from_rect(rect) != -1:
+		window.initial_position = Window.WINDOW_INITIAL_POSITION_ABSOLUTE
+		window.position = rect.position
+	window.mode = config.get_value(key, "mode")
+	return true
+
+
 func _apply_master_volume() -> void:
 	var bus_index := AudioServer.get_bus_index("Master")
 	if bus_index >= 0:
