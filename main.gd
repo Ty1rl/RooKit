@@ -5,6 +5,11 @@ signal twitch_connected
 const TWITCH_AUTH_WINDOW = preload("uid://dath11x8qpyo1")
 
 @export var twitch_chat: TwitchChat
+@onready var stream_online_event: TwitchEventListener = %StreamOnlineEvent
+@onready var stream_offline_event: TwitchEventListener = %StreamOfflineEvent
+@onready var subscription_message_event: TwitchEventListener = %SubscriptionMessageEvent
+@onready var gift_subscription_event: TwitchEventListener = %GiftSubscriptionEvent
+@onready var bits_used_event: TwitchEventListener = %BitsUsedEvent
 
 var _auth_window: TwitchAuthWindow
 
@@ -21,6 +26,7 @@ func _ready() -> void:
 		return
 	
 	await _connect_chat(user)
+	_connect_events(user)
 
 
 func _dpi_scaling() -> void:
@@ -68,6 +74,26 @@ func _connect_chat(twitch_user: TwitchUser) -> void:
 	
 	twitch_chat.broadcaster_user = twitch_user
 	await twitch_chat.subscribe()
+
+
+func _connect_events(twitch_user: TwitchUser) -> void:
+	var user_id = twitch_user.id
+	var event_condition := {"broadcaster_user_id": user_id}
+	
+	stream_online_event.condition = event_condition
+	stream_online_event.ensure_subscription()
+	
+	stream_offline_event.condition = event_condition
+	stream_offline_event.ensure_subscription()
+	
+	subscription_message_event.condition = event_condition
+	subscription_message_event.ensure_subscription()
+	
+	gift_subscription_event.condition = event_condition
+	gift_subscription_event.ensure_subscription()
+	
+	bits_used_event.condition = event_condition
+	bits_used_event.ensure_subscription()
 
 
 func _on_twitch_service_device_code_requested(device_code: RefCounted) -> void:

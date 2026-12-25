@@ -39,48 +39,43 @@ subscribe_on_ready = false
 metadata/_custom_type_script = "uid://dcq1bvfrqimqq"
 
 [node name="StreamOnlineEvent" type="Node" parent="Events" unique_id=1546425106 node_paths=PackedStringArray("eventsub")]
+unique_name_in_owner = true
 script = ExtResource("3_1bvp3")
 eventsub = NodePath("../../TwitchService/EventSub")
 subscription = 72
-condition = {
-&"broadcaster_user_id": ""
-}
+ensure_subscription_on_ready = false
 metadata/_custom_type_script = "uid://bol5ltrjr6ux8"
 
 [node name="StreamOfflineEvent" type="Node" parent="Events" unique_id=1175886997 node_paths=PackedStringArray("eventsub")]
+unique_name_in_owner = true
 script = ExtResource("3_1bvp3")
 eventsub = NodePath("../../TwitchService/EventSub")
 subscription = 73
-condition = {
-&"broadcaster_user_id": ""
-}
+ensure_subscription_on_ready = false
 metadata/_custom_type_script = "uid://bol5ltrjr6ux8"
 
 [node name="SubscriptionMessageEvent" type="Node" parent="Events" unique_id=1795592896 node_paths=PackedStringArray("eventsub")]
+unique_name_in_owner = true
 script = ExtResource("3_1bvp3")
 eventsub = NodePath("../../TwitchService/EventSub")
 subscription = 18
-condition = {
-&"broadcaster_user_id": ""
-}
+ensure_subscription_on_ready = false
 metadata/_custom_type_script = "uid://bol5ltrjr6ux8"
 
 [node name="GiftSubscriptionEvent" type="Node" parent="Events" unique_id=562207628 node_paths=PackedStringArray("eventsub")]
+unique_name_in_owner = true
 script = ExtResource("3_1bvp3")
 eventsub = NodePath("../../TwitchService/EventSub")
 subscription = 17
-condition = {
-&"broadcaster_user_id": ""
-}
+ensure_subscription_on_ready = false
 metadata/_custom_type_script = "uid://bol5ltrjr6ux8"
 
 [node name="BitsUsedEvent" type="Node" parent="Events" unique_id=1964637135 node_paths=PackedStringArray("eventsub")]
+unique_name_in_owner = true
 script = ExtResource("3_1bvp3")
 eventsub = NodePath("../../TwitchService/EventSub")
 subscription = 80
-condition = {
-&"broadcaster_user_id": ""
-}
+ensure_subscription_on_ready = false
 metadata/_custom_type_script = "uid://bol5ltrjr6ux8"
 
 [node name="StreamStatus" type="Node" parent="." unique_id=162539045 node_paths=PackedStringArray("main", "stream_online_event", "stream_offline_event")]
