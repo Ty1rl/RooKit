@@ -22,6 +22,7 @@ const OFFLINE_STATS := {
 	"stream_id": ""
 }
 const MAX_HISTORY := 60
+const MAX_MISMATCHES := 3 ## Polls in a row that must disagree with is_live before overrides it
 
 var viewer_history := PackedVector2Array()
 var current_user_id: String
@@ -29,9 +30,13 @@ var is_live := false
 
 var _twitch_api: TwitchAPI
 var _poll_timer := Timer.new()
+var _mismatches := 0
 
 
 func _ready() -> void:
+	stream_online_event.typed_data_received.connect(_on_stream_online)
+	stream_offline_event.typed_data_received.connect(_on_stream_offline)
+	
 	await main.twitch_connected
 	
 	var service = TwitchService.instance
@@ -50,27 +55,43 @@ func _ready() -> void:
 	_poll_timer.wait_time = poll_rate
 	_poll_timer.ignore_time_scale = true
 	_poll_timer.process_mode = Node.PROCESS_MODE_ALWAYS
-	_poll_timer.timeout.connect(refresh_stream_stats)
+	_poll_timer.timeout.connect(_poll)
 	add_child(_poll_timer)
 	
-	stream_online_event.typed_data_received.connect(_on_stream_online)
-	stream_offline_event.typed_data_received.connect(_on_stream_offline)
-	
-	# Catch stream if already running
-	if await refresh_stream_stats() or force_live:
+	var live = await refresh_stream_stats() # Catch stream if already live
+	if live == true or force_live:
 		_on_stream_online(null)
+	
+	_poll_timer.start()
 
 
-func refresh_stream_stats() -> bool:
+func _poll() -> void:
+	var live = await refresh_stream_stats()
+	if live == null or live == is_live or force_live:
+		_mismatches = 0
+		return
+	
+	_mismatches += 1
+	if _mismatches < MAX_MISMATCHES:
+		return
+	
+	if live:
+		_on_stream_online(null)
+	else:
+		_on_stream_offline(null)
+
+
+## Returns true if live, false if offline, null if the request failed
+func refresh_stream_stats() -> Variant:
 	var response = await _twitch_api.request("/streams?user_id=%s" % current_user_id, HTTPClient.METHOD_GET)
 	if response.error or response.response_code != 200:
 		printerr("StreamStatus: Twitch API request failed: %s" % response.response_code)
-		return false
+		return null
 	
 	var payload = JSON.parse_string(response.response_data.get_string_from_utf8())
 	if typeof(payload) != TYPE_DICTIONARY:
 		printerr("StreamStatus: Invalid Twitch API response.")
-		return false
+		return null
 	
 	var streams: Array = payload.get("data", [])
 	var stream: Dictionary = streams[0] if not streams.is_empty() else {}
@@ -104,18 +125,20 @@ func get_current_viewer_count(user_id: String) -> int:
 
 
 func _on_stream_online(_data: Variant) -> void:
+	_mismatches = 0
 	if is_live:
 		return
 	is_live = true
+	viewer_history.clear()
 	stream_online.emit()
 	_poll_timer.start()
 	refresh_stream_stats()
 
 
 func _on_stream_offline(_data: Variant) -> void:
+	_mismatches = 0
 	if not is_live:
 		return
 	is_live = false
-	_poll_timer.stop()
 	stream_offline.emit()
 	stream_stats_updated.emit(OFFLINE_STATS.duplicate())

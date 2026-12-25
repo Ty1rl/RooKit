@@ -43,6 +43,9 @@ unique_name_in_owner = true
 script = ExtResource("3_1bvp3")
 eventsub = NodePath("../../TwitchService/EventSub")
 subscription = 72
+condition = {
+&"broadcaster_user_id": ""
+}
 ensure_subscription_on_ready = false
 metadata/_custom_type_script = "uid://bol5ltrjr6ux8"
 
@@ -51,6 +54,9 @@ unique_name_in_owner = true
 script = ExtResource("3_1bvp3")
 eventsub = NodePath("../../TwitchService/EventSub")
 subscription = 73
+condition = {
+&"broadcaster_user_id": ""
+}
 ensure_subscription_on_ready = false
 metadata/_custom_type_script = "uid://bol5ltrjr6ux8"
 
@@ -59,6 +65,9 @@ unique_name_in_owner = true
 script = ExtResource("3_1bvp3")
 eventsub = NodePath("../../TwitchService/EventSub")
 subscription = 18
+condition = {
+&"broadcaster_user_id": ""
+}
 ensure_subscription_on_ready = false
 metadata/_custom_type_script = "uid://bol5ltrjr6ux8"
 
@@ -67,6 +76,9 @@ unique_name_in_owner = true
 script = ExtResource("3_1bvp3")
 eventsub = NodePath("../../TwitchService/EventSub")
 subscription = 17
+condition = {
+&"broadcaster_user_id": ""
+}
 ensure_subscription_on_ready = false
 metadata/_custom_type_script = "uid://bol5ltrjr6ux8"
 
@@ -75,6 +87,9 @@ unique_name_in_owner = true
 script = ExtResource("3_1bvp3")
 eventsub = NodePath("../../TwitchService/EventSub")
 subscription = 80
+condition = {
+&"broadcaster_user_id": ""
+}
 ensure_subscription_on_ready = false
 metadata/_custom_type_script = "uid://bol5ltrjr6ux8"
 
