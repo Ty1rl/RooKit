@@ -19,6 +19,8 @@ var _bus_index: int
 func _ready() -> void:
 	stream_status.stream_stats_updated.connect(_on_stream_stats_updated)
 	punch_clock.clock_in.connect(_on_clock_in)
+	stream_status.api_status_changed.connect(_on_api_status_changed)
+	_on_api_status_changed(stream_status.api_connected)
 	
 	_bus_index = AudioServer.get_bus_index("Master")
 	volume_slider.value = db_to_linear(AudioServer.get_bus_volume_db(_bus_index))
@@ -29,14 +31,13 @@ func _on_clock_in(_user_id: String, _username: String, _subscribed: bool, _count
 	clockin_label.text = str(punch_clock.count)
 
 
+func _on_api_status_changed(connected: bool) -> void:
+	api_label.text = "Connected" if connected else "Disconnected"
+
+
 func _on_stream_stats_updated(stats: Dictionary) -> void:
 	var is_live: bool = stats.get("is_live")
 	var viewer_count: int = stats.get("viewer_count")
-	
-	if stream_status.current_user_id:
-		api_label.text = "Connected"
-	else:
-		api_label.text = "Disconnected"
 	
 	if is_live:
 		stream_label.text = "Online"
@@ -64,4 +65,3 @@ func _on_mute_button_toggled(toggled_on: bool) -> void:
 		mute_button.icon = SPEAKER
 		AudioServer.set_bus_mute(_bus_index, false)
 		SettingsConfig.set_master_muted(false)
-		

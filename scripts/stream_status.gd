@@ -4,6 +4,7 @@ extends Node
 signal stream_online
 signal stream_offline
 signal stream_stats_updated(stats: Dictionary)
+signal api_status_changed(connected: bool)
 
 @export var main: Node
 @export var stream_online_event: TwitchEventListener
@@ -27,6 +28,7 @@ const MAX_MISMATCHES := 3 ## Polls in a row that must disagree with is_live befo
 var viewer_history := PackedVector2Array()
 var current_user_id: String
 var is_live := false
+var api_connected := false
 
 var _twitch_api: TwitchAPI
 var _poll_timer := Timer.new()
@@ -86,12 +88,16 @@ func refresh_stream_stats() -> Variant:
 	var response = await _twitch_api.request("/streams?user_id=%s" % current_user_id, HTTPClient.METHOD_GET)
 	if response.error or response.response_code != 200:
 		printerr("StreamStatus: Twitch API request failed: %s" % response.response_code)
+		_set_api_connected(false)
 		return null
 	
 	var payload = JSON.parse_string(response.response_data.get_string_from_utf8())
 	if typeof(payload) != TYPE_DICTIONARY:
 		printerr("StreamStatus: Invalid Twitch API response.")
+		_set_api_connected(false)
 		return null
+	
+	_set_api_connected(true)
 	
 	var streams: Array = payload.get("data", [])
 	var stream: Dictionary = streams[0] if not streams.is_empty() else {}
@@ -111,6 +117,13 @@ func refresh_stream_stats() -> Variant:
 	
 	stream_stats_updated.emit(stats)
 	return not stream.is_empty()
+
+
+func _set_api_connected(connected: bool) -> void:
+	if api_connected == connected:
+		return
+	api_connected = connected
+	api_status_changed.emit(connected)
 
 
 func get_current_viewer_count(user_id: String) -> int:
