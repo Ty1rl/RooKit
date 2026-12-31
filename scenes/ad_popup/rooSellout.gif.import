@@ -1,0 +1,14 @@
+[remap]
+
+importer="gif.animated.texture.plugin"
+type="SpriteFrames"
+uid="uid://bf4ieucywthje"
+path="res://.godot/imported/rooSellout.gif-ae658386d89bf673951c8cf175361892.res"
+
+[deps]
+
+source_file="res://scenes/ad_popup/rooSellout.gif"
+dest_files=["res://.godot/imported/rooSellout.gif-ae658386d89bf673951c8cf175361892.res"]
+
+[params]
+

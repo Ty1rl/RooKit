@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://btxfuxlctuwyd" path="res://scenes/ui/scene_switcher.tscn" id="5_lquwl"]
 [ext_resource type="Script" uid="uid://bh2ojwyx7ja2h" path="res://scripts/spectator_stream.gd" id="6_kek77"]
 [ext_resource type="Script" uid="uid://b0et1ft4lswvn" path="res://scripts/jade_coin.gd" id="7_dg77c"]
+[ext_resource type="PackedScene" uid="uid://gc7dydr8mysc" path="res://scenes/ad_popup/ad_popup.tscn" id="10_2cqfq"]
 [ext_resource type="PackedScene" uid="uid://b5jiag0odlso6" path="res://scenes/ui/status_panel.tscn" id="10_efxa6"]
 [ext_resource type="Texture2D" uid="uid://pynd5x20j00l" path="res://assets/icons/popout.svg" id="12_vivmo"]
 [ext_resource type="Script" uid="uid://bcqvm236amo05" path="res://scripts/input_texture.gd" id="12_w48qg"]
@@ -93,6 +94,17 @@ condition = {
 ensure_subscription_on_ready = false
 metadata/_custom_type_script = "uid://bol5ltrjr6ux8"
 
+[node name="AdBreakEvent" type="Node" parent="Events" unique_id=1149400258 node_paths=PackedStringArray("eventsub")]
+unique_name_in_owner = true
+script = ExtResource("3_1bvp3")
+eventsub = NodePath("../../TwitchService/EventSub")
+subscription = 6
+condition = {
+&"broadcaster_user_id": ""
+}
+ensure_subscription_on_ready = false
+metadata/_custom_type_script = "uid://bol5ltrjr6ux8"
+
 [node name="StreamStatus" type="Node" parent="." unique_id=162539045 node_paths=PackedStringArray("main", "stream_online_event", "stream_offline_event")]
 script = ExtResource("5_4c57u")
 main = NodePath("..")
@@ -132,6 +144,9 @@ render_target_update_mode = 4
 [node name="TTSBot" parent="MainSubViewport" unique_id=689248766 node_paths=PackedStringArray("subscription_message_event", "bits_used_event") instance=ExtResource("3_h2yge")]
 subscription_message_event = NodePath("../../Events/SubscriptionMessageEvent")
 bits_used_event = NodePath("../../Events/BitsUsedEvent")
+
+[node name="AdPopup" parent="MainSubViewport" unique_id=1558395820 node_paths=PackedStringArray("ad_break_event") instance=ExtResource("10_2cqfq")]
+ad_break_event = NodePath("../../Events/AdBreakEvent")
 
 [node name="Controls" type="Control" parent="." unique_id=1932269530]
 layout_mode = 3

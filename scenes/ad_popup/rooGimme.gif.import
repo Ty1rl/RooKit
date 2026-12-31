@@ -1,0 +1,14 @@
+[remap]
+
+importer="gif.animated.texture.plugin"
+type="SpriteFrames"
+uid="uid://do4yt5lbdn5i"
+path="res://.godot/imported/rooGimme.gif-7c2452420f11fd94209c5803c8974118.res"
+
+[deps]
+
+source_file="res://scenes/ad_popup/rooGimme.gif"
+dest_files=["res://.godot/imported/rooGimme.gif-7c2452420f11fd94209c5803c8974118.res"]
+
+[params]
+

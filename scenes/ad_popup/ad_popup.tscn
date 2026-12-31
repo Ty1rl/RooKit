@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://gc7dydr8mysc"]
+
+[ext_resource type="Script" uid="uid://dnp7ui6q7a0gc" path="res://scenes/ad_popup/ad_popup.gd" id="1_0b2sw"]
+[ext_resource type="SpriteFrames" uid="uid://do4yt5lbdn5i" path="res://scenes/ad_popup/rooGimme.gif" id="2_pelxc"]
+[ext_resource type="SpriteFrames" uid="uid://bf4ieucywthje" path="res://scenes/ad_popup/rooSellout.gif" id="3_dxov0"]
+
+[node name="AdPopup" type="Node" unique_id=1558395820]
+script = ExtResource("1_0b2sw")
+
+[node name="PopupDisplay" type="Node2D" parent="." unique_id=1860441082]
+z_index = 1
+
+[node name="ShownMarker" type="Marker2D" parent="PopupDisplay" unique_id=760712424]
+position = Vector2(960, 1020)
+
+[node name="HiddenMarker" type="Marker2D" parent="PopupDisplay" unique_id=1777432046]
+position = Vector2(960, 1280)
+
+[node name="GimmeSprite" type="AnimatedSprite2D" parent="PopupDisplay" unique_id=2093155434]
+position = Vector2(-450, 0)
+sprite_frames = ExtResource("2_pelxc")
+autoplay = "default"
+
+[node name="SelloutSprite" type="AnimatedSprite2D" parent="PopupDisplay" unique_id=1617300671]
+position = Vector2(450, 0)
+sprite_frames = ExtResource("3_dxov0")
+autoplay = "default"
+
+[node name="Label" type="RichTextLabel" parent="PopupDisplay" unique_id=772372008]
+clip_contents = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -380.5
+offset_top = -80.0
+offset_right = 380.5
+offset_bottom = 46.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.78431374)
+theme_override_constants/shadow_offset_x = 6
+theme_override_constants/shadow_offset_y = 6
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/normal_font_size = 92
+bbcode_enabled = true
+text = "[wave amp=100.0 freq=5.0][b] Ads In Progress [/b][/wave]"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1

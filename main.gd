@@ -10,6 +10,7 @@ const TWITCH_AUTH_WINDOW = preload("uid://dath11x8qpyo1")
 @onready var subscription_message_event: TwitchEventListener = %SubscriptionMessageEvent
 @onready var gift_subscription_event: TwitchEventListener = %GiftSubscriptionEvent
 @onready var bits_used_event: TwitchEventListener = %BitsUsedEvent
+@onready var ad_break_event: TwitchEventListener = %AdBreakEvent
 
 var _auth_window: TwitchAuthWindow
 
@@ -94,6 +95,9 @@ func _connect_events(twitch_user: TwitchUser) -> void:
 	
 	bits_used_event.condition = event_condition
 	bits_used_event.ensure_subscription()
+	
+	ad_break_event.condition = event_condition
+	ad_break_event.ensure_subscription()
 
 
 func _on_twitch_service_device_code_requested(device_code: RefCounted) -> void:
