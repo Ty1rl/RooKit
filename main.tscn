@@ -110,12 +110,14 @@ script = ExtResource("5_4c57u")
 main = NodePath("..")
 stream_online_event = NodePath("../Events/StreamOnlineEvent")
 stream_offline_event = NodePath("../Events/StreamOfflineEvent")
+force_live = true
 metadata/_custom_type_script = "uid://clf0k2rj32rl2"
 
 [node name="PunchClock" type="Node" parent="." unique_id=2059603987 node_paths=PackedStringArray("twitch_chat", "stream_status")]
 script = ExtResource("4_272bh")
 twitch_chat = NodePath("../Events/TwitchChat")
 stream_status = NodePath("../StreamStatus")
+debug_fill = true
 metadata/_custom_type_script = "uid://riu72l0b14vv"
 
 [node name="JadeCoin" type="Node" parent="." unique_id=1769218291 node_paths=PackedStringArray("gift_subscription_event", "bits_used_event", "stream_status", "punch_clock")]

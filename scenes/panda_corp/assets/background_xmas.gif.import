@@ -1,0 +1,14 @@
+[remap]
+
+importer="gif.animated.texture.plugin"
+type="SpriteFrames"
+uid="uid://ceew3j7kdsdiw"
+path="res://.godot/imported/background_xmas.gif-7bcb44b9d568e7641479254b4c8dc9da.res"
+
+[deps]
+
+source_file="res://scenes/panda_corp/assets/background_xmas.gif"
+dest_files=["res://.godot/imported/background_xmas.gif-7bcb44b9d568e7641479254b4c8dc9da.res"]
+
+[params]
+

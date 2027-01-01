@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cf7g3u44tc1gq"]
 
 [ext_resource type="Script" uid="uid://ba0noporuxi5" path="res://scenes/panda_corp/panda.gd" id="1_nm6pj"]
-[ext_resource type="SpriteFrames" uid="uid://d3663gkbas885" path="res://scenes/panda_corp/assets/panda/panda_xmas_frames.tres" id="2_opyow"]
+[ext_resource type="SpriteFrames" uid="uid://bc02x3uot5rr2" path="res://scenes/panda_corp/assets/panda/panda_frames.tres" id="2_opyow"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_207l3"]
 radius = 70.0
@@ -28,9 +28,9 @@ shape = SubResource("CapsuleShape2D_207l3")
 rect = Rect2(-70, -135, 140, 270)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1207780915]
-position = Vector2(-13, -27)
+position = Vector2(0, -33)
 sprite_frames = ExtResource("2_opyow")
-animation = &"idle"
+animation = &"walk"
 
 [node name="LabelsVBox" type="VBoxContainer" parent="." unique_id=638432257]
 anchors_preset = 7

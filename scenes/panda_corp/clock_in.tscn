@@ -9,14 +9,14 @@
 [ext_resource type="Texture2D" uid="uid://3c6gyngqa47x" path="res://scenes/panda_corp/assets/rooJade.png" id="5_ag6eu"]
 [ext_resource type="Script" uid="uid://bk0nn067acjqp" path="res://scripts/path_queue/path_queue.gd" id="5_kh0sq"]
 [ext_resource type="Script" uid="uid://cc1fd2d4ru0cq" path="res://scripts/path_queue/path_checkpoint.gd" id="6_knniy"]
-[ext_resource type="SpriteFrames" uid="uid://ceew3j7kdsdiw" path="res://scenes/panda_corp/assets/BG_XMas.gif" id="6_qsxnq"]
+[ext_resource type="SpriteFrames" uid="uid://dpooq4nji5f8k" path="res://scenes/panda_corp/assets/background.gif" id="7_ag6eu"]
 [ext_resource type="Script" uid="uid://bg1dkxaucw4kg" path="res://scripts/path_queue/checkpoint_step.gd" id="7_m4cbt"]
 [ext_resource type="Script" uid="uid://b0tk6q0smjjb2" path="res://scripts/path_queue/group_checkpoint.gd" id="8_qsxnq"]
 [ext_resource type="Script" uid="uid://bbs7d7m766ovc" path="res://scenes/panda_corp/arrow_label.gd" id="13_jurgp"]
-[ext_resource type="Texture2D" uid="uid://deadyy27a2bbc" path="res://scenes/panda_corp/assets/Fence_XMas.png" id="14_ag6eu"]
 [ext_resource type="Script" uid="uid://vm3l11yof68m" path="res://scripts/line_graph.gd" id="14_kh0sq"]
 [ext_resource type="Script" uid="uid://duqca674401wn" path="res://scenes/panda_corp/graphs.gd" id="14_knniy"]
-[ext_resource type="Texture2D" uid="uid://dy3r24jfi0xru" path="res://scenes/panda_corp/assets/gate_XMas.png" id="15_qsxnq"]
+[ext_resource type="Texture2D" uid="uid://dsenafu1m6qgg" path="res://scenes/panda_corp/assets/fence.png" id="15_ag6eu"]
+[ext_resource type="Texture2D" uid="uid://rjf2pydlgn80" path="res://scenes/panda_corp/assets/gate.png" id="16_ag6eu"]
 [ext_resource type="SpriteFrames" uid="uid://jhdemexpuswv" path="res://scenes/panda_corp/assets/card_jade_frames.tres" id="16_qsxnq"]
 
 [sub_resource type="Curve2D" id="Curve2D_qfqsj"]
@@ -170,7 +170,7 @@ autowrap_mode = 0
 
 [node name="Background" type="AnimatedSprite2D" parent="." unique_id=1200349466]
 position = Vector2(960, 540)
-sprite_frames = ExtResource("6_qsxnq")
+sprite_frames = ExtResource("7_ag6eu")
 autoplay = "default"
 
 [node name="BeastChase" type="Path2D" parent="." unique_id=737303046]
@@ -248,11 +248,11 @@ metadata/_custom_type_script = "uid://bg1dkxaucw4kg"
 
 [node name="Fence" type="Sprite2D" parent="." unique_id=133460768]
 position = Vector2(960, 540)
-texture = ExtResource("14_ag6eu")
+texture = ExtResource("15_ag6eu")
 
 [node name="Gate" type="Sprite2D" parent="." unique_id=864183510]
 position = Vector2(1022, 839)
-texture = ExtResource("15_qsxnq")
+texture = ExtResource("16_ag6eu")
 
 [node name="Card" type="AnimatedSprite2D" parent="." unique_id=935459322]
 position = Vector2(850, 850)

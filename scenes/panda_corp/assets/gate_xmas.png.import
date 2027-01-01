@@ -2,21 +2,22 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b1ybjkmfb127d"
-path="res://.godot/imported/enter_XMas.png-c299ff4d5c20891a6ffd929da1ff3521.ctex"
+uid="uid://dy3r24jfi0xru"
+path="res://.godot/imported/gate_xmas.png-721e70de0dd7f96bdc6d69be72bfeb25.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scenes/panda_corp/assets/panda/enter_XMas.png"
-dest_files=["res://.godot/imported/enter_XMas.png-c299ff4d5c20891a6ffd929da1ff3521.ctex"]
+source_file="res://scenes/panda_corp/assets/gate_xmas.png"
+dest_files=["res://.godot/imported/gate_xmas.png-721e70de0dd7f96bdc6d69be72bfeb25.ctex"]
 
 [params]
 
 compress/mode=0
 compress/high_quality=false
+compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
@@ -25,6 +26,8 @@ compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=false
 mipmaps/limit=-1
+mipmaps/preserve_alpha_test_coverage=false
+mipmaps/alpha_test_threshold=0.5
 roughness/mode=0
 roughness/src_normal=""
 process/channel_remap/red=0

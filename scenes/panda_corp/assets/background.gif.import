@@ -1,0 +1,14 @@
+[remap]
+
+importer="gif.animated.texture.plugin"
+type="SpriteFrames"
+uid="uid://dpooq4nji5f8k"
+path="res://.godot/imported/background.gif-80f9d6dcef3c1b5cb8db57e32eeb09ad.res"
+
+[deps]
+
+source_file="res://scenes/panda_corp/assets/background.gif"
+dest_files=["res://.godot/imported/background.gif-80f9d6dcef3c1b5cb8db57e32eeb09ad.res"]
+
+[params]
+
