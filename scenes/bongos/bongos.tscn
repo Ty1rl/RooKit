@@ -21,6 +21,7 @@ corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
 
 [node name="Bongos" type="Node2D" unique_id=1952295799 node_paths=PackedStringArray("projectile_spawn_point")]
+z_index = 1
 script = ExtResource("1_rnqwc")
 projectile_scene = ExtResource("2_vvq5x")
 projectile_spawn_point = NodePath("Marker2D")

@@ -34,6 +34,7 @@ corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
 [node name="ClockInOverlay" type="Node2D" unique_id=979434531]
+z_index = 1
 script = ExtResource("1_gsdl6")
 season_themes = Array[ExtResource("2_2d6cq")]([ExtResource("3_evjkl")])
 
