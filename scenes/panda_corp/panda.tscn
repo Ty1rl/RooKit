@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://cf7g3u44tc1gq"]
 
 [ext_resource type="Script" uid="uid://ba0noporuxi5" path="res://scenes/panda_corp/panda.gd" id="1_nm6pj"]
+[ext_resource type="Script" uid="uid://q10qv8gjt1v7" path="res://scenes/panda_corp/skins/seasonal_skin.gd" id="2_2oawa"]
 [ext_resource type="SpriteFrames" uid="uid://bc02x3uot5rr2" path="res://scenes/panda_corp/assets/panda/panda_frames.tres" id="2_opyow"]
+[ext_resource type="Resource" uid="uid://c4e32o3wb0i6k" path="res://scenes/panda_corp/skins/xmas_skin.tres" id="3_3egyo"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_207l3"]
 radius = 70.0
@@ -11,6 +13,7 @@ height = 270.0
 lock_rotation = true
 freeze = true
 script = ExtResource("1_nm6pj")
+season_themes = Array[ExtResource("2_2oawa")]([ExtResource("3_3egyo")])
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=863169662]
 shape = SubResource("CapsuleShape2D_207l3")

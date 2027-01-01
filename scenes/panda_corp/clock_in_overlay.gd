@@ -2,9 +2,11 @@ extends Node2D
 
 @export var punch_clock: PunchClock
 @export var jade_coin: JadeCoin
+@export var season_themes: Array[SeasonalSkin]
 
 @onready var path_queue: PathQueue = $PathQueue
 @onready var count_label: RichTextLabel = %CountLabel
+@onready var gate: Sprite2D = $Gate
 
 const panda_scene: PackedScene = preload("uid://cf7g3u44tc1gq")
 
@@ -18,6 +20,22 @@ func _ready() -> void:
 	
 	visible = false
 	slide_out()
+	
+	_apply_seasonal_skin()
+
+
+func _apply_seasonal_skin(forced: SeasonalSkin = null) -> void:
+	var current := forced
+	if current == null:
+		var date := Time.get_date_dict_from_system()
+		for season in season_themes:
+			if season.is_active(date):
+				current = season
+				break
+	if current == null:
+		return
+	
+	gate.texture = current.gate
 
 
 func _on_clock_in(user_id: String, username: String, _subscribed: bool, count: String):

@@ -10,6 +10,7 @@ signal grabbed
 @export var min_throw_force := 60.0
 @export var upright_force := 8.0
 @export var upright_smoothing := 8.0
+@export var season_themes: Array[SeasonalSkin]
 
 @onready var ground_ray: RayCast2D = $GroundRay
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
@@ -39,6 +40,8 @@ func _ready() -> void:
 	var old_balance: Big = balance.minus(previous_gain)
 	coin_label.text = "[img=20]res://scenes/panda_corp/assets/rooJade.png[/img][b]%s[/b]" % old_balance.toAA(true)
 	
+	_apply_seasonal_skin()
+	
 	# Rigidbodies lose their own scale when unfrozen, so scale the children instead.
 	var factor := scale * size
 	scale = Vector2.ONE
@@ -48,6 +51,20 @@ func _ready() -> void:
 			child.position *= factor
 	
 	animated_sprite.play("idle")
+
+
+func _apply_seasonal_skin(forced: SeasonalSkin = null) -> void:
+	var current := forced
+	if current == null:
+		var date := Time.get_date_dict_from_system()
+		for season in season_themes:
+			if season.is_active(date):
+				current = season
+				break
+	if current == null:
+		return
+	
+	animated_sprite.sprite_frames = current.panda
 
 
 func _integrate_forces(physics_state: PhysicsDirectBodyState2D) -> void:

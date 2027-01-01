@@ -1,10 +1,12 @@
 [gd_scene format=3 uid="uid://b2fq8v2ed247x"]
 
 [ext_resource type="Script" uid="uid://dfgbs52nyx6h" path="res://scenes/panda_corp/clock_in.gd" id="1_fgdc2"]
+[ext_resource type="Script" uid="uid://q10qv8gjt1v7" path="res://scenes/panda_corp/skins/seasonal_skin.gd" id="2_40534"]
 [ext_resource type="Texture2D" uid="uid://dhui7wm267ocg" path="res://scenes/panda_corp/assets/graph_board.png" id="2_m4cbt"]
 [ext_resource type="SpriteFrames" uid="uid://ddgy2mwld3eew" path="res://scenes/panda_corp/assets/beast_chase.gif" id="3_8s4qr"]
 [ext_resource type="Script" uid="uid://0qfbvntwgk5e" path="res://scenes/panda_corp/leaderboard.gd" id="3_ag6eu"]
 [ext_resource type="Script" uid="uid://cpill1ocutq1d" path="res://scenes/panda_corp/beast_chase.gd" id="3_jurgp"]
+[ext_resource type="Resource" uid="uid://c4e32o3wb0i6k" path="res://scenes/panda_corp/skins/xmas_skin.tres" id="3_v67if"]
 [ext_resource type="SpriteFrames" uid="uid://b4pa5rbh08tks" path="res://scenes/panda_corp/assets/elevator_frames.tres" id="4_jurgp"]
 [ext_resource type="Texture2D" uid="uid://3c6gyngqa47x" path="res://scenes/panda_corp/assets/rooJade.png" id="5_ag6eu"]
 [ext_resource type="Script" uid="uid://bk0nn067acjqp" path="res://scripts/path_queue/path_queue.gd" id="5_kh0sq"]
@@ -41,6 +43,7 @@ size = Vector2(1920, 84)
 
 [node name="ClockIn" type="Node2D" unique_id=979434531]
 script = ExtResource("1_fgdc2")
+season_themes = Array[ExtResource("2_40534")]([ExtResource("3_v67if")])
 
 [node name="GraphBoard" type="Sprite2D" parent="." unique_id=1882926480]
 position = Vector2(960, 540)
@@ -169,6 +172,7 @@ scroll_active = false
 autowrap_mode = 0
 
 [node name="Background" type="AnimatedSprite2D" parent="." unique_id=1200349466]
+unique_name_in_owner = true
 position = Vector2(960, 540)
 sprite_frames = ExtResource("7_ag6eu")
 autoplay = "default"
@@ -247,10 +251,12 @@ animation = &"closing"
 metadata/_custom_type_script = "uid://bg1dkxaucw4kg"
 
 [node name="Fence" type="Sprite2D" parent="." unique_id=133460768]
+unique_name_in_owner = true
 position = Vector2(960, 540)
 texture = ExtResource("15_ag6eu")
 
 [node name="Gate" type="Sprite2D" parent="." unique_id=864183510]
+unique_name_in_owner = true
 position = Vector2(1022, 839)
 texture = ExtResource("16_ag6eu")
 

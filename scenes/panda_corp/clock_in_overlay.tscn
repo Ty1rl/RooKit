@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://brcxplrppn8u5"]
 
 [ext_resource type="Script" uid="uid://boeeuxvj58mr8" path="res://scenes/panda_corp/clock_in_overlay.gd" id="1_gsdl6"]
+[ext_resource type="Script" uid="uid://q10qv8gjt1v7" path="res://scenes/panda_corp/skins/seasonal_skin.gd" id="2_2d6cq"]
+[ext_resource type="Resource" uid="uid://c4e32o3wb0i6k" path="res://scenes/panda_corp/skins/xmas_skin.tres" id="3_evjkl"]
 [ext_resource type="SpriteFrames" uid="uid://b4pa5rbh08tks" path="res://scenes/panda_corp/assets/elevator_frames.tres" id="4_3rj4q"]
 [ext_resource type="Script" uid="uid://bk0nn067acjqp" path="res://scripts/path_queue/path_queue.gd" id="5_nt3ty"]
 [ext_resource type="Script" uid="uid://cc1fd2d4ru0cq" path="res://scripts/path_queue/path_checkpoint.gd" id="6_xuw33"]
@@ -33,6 +35,7 @@ corner_radius_bottom_left = 8
 
 [node name="ClockInOverlay" type="Node2D" unique_id=979434531]
 script = ExtResource("1_gsdl6")
+season_themes = Array[ExtResource("2_2d6cq")]([ExtResource("3_evjkl")])
 
 [node name="GateBG" type="Sprite2D" parent="." unique_id=73099905]
 position = Vector2(1009, 959)
